@@ -1,12 +1,31 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Headline, Label, Divider, GoldButton, Rise } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
+import { FAQS } from "@/lib/faq-data";
 
-export const metadata: Metadata = { title: "FAQ" };
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.flatMap((category) =>
+    category.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    }))
+  ),
+};
+
+export const metadata = pageMetadata("/faq", "Frequently asked questions about TaqwaaForever on WhatsApp — app, AI content, schools of thought, privacy and membership.", "FAQ");
 
 export default function FaqPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Short hero (80vh) — crescent */}
       <section
         data-shape={1}

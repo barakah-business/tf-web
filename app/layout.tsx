@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Mulish, Amiri } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/Loader";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import ParticleField from "@/components/ParticleField";
+import ParticleField from "@/components/ParticleFieldLazy";
+import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/lib/seo";
 import Motion from "@/components/Motion";
 import Rail from "@/components/Rail";
 import PauseAnimation from "@/components/PauseAnimation";
@@ -32,13 +33,60 @@ const amiri = Amiri({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#04120E",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Taqwaa Forever",
-    template: "%s — Taqwaa Forever",
+    default: DEFAULT_TITLE,
+    template: "%s | TaqwaaForever",
   },
-  description: "Taqwaa Forever",
-  icons: { icon: "/logo-1.png" },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: "TaqwaaForever",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "TaqwaaForever",
+    locale: "en",
+    url: SITE_URL,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "TaqwaaForever" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/opengraph-image.png"],
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "TaqwaaForever",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: "reachus@taqwaaforever.com",
+        contactType: "customer service",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "TaqwaaForever",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -60,6 +108,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <IslamicBackground />
         <ParticleField />
         <PauseAnimation />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
 
         <Motion>
           <Navigation />

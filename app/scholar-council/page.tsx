@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Headline, Label, Divider, ScrubParagraph, AddPlaceholder } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Scholar Council" };
+export const metadata = pageMetadata("/scholar-council", "Trust that is structural: scholar-vetted source material and a five-layer pipeline behind every TaqwaaForever answer.", "Scholar Council & Trust");
 
 const IMAGE_URL = "https://images.hostinger.com/54c1da46-ef47-4cb2-9b98-54b6df955eb5.png";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";

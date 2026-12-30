@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Headline, SmallTitle, Label, Divider, AddPlaceholder, GoldButton, Rise } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Investors" };
+export const metadata = pageMetadata("/investors", "Be part of something bigger than a business — building the future of Islamic digital companionship on WhatsApp.", "Investors");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";

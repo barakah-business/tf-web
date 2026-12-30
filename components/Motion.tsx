@@ -35,13 +35,7 @@ export default function Motion({ children }: { children: ReactNode }) {
     window.addEventListener("tf:loader-done", startScrolling);
     // Returning visit: the loader skips itself and may have dispatched
     // "tf:loader-done" before this effect subscribed — never stay stopped.
-    let visited = false;
-    try {
-      visited = sessionStorage.getItem("tf-visited") === "1";
-    } catch {
-      visited = false;
-    }
-    if (visited || !document.querySelector("[data-loader]")) {
+    if (!document.querySelector("[data-loader]")) {
       startScrolling();
     } else {
       lenis.stop();
@@ -78,131 +72,131 @@ export default function Motion({ children }: { children: ReactNode }) {
 
       let ctx: ReturnType<typeof gsap.context> | undefined;
       try {
-      ctx = gsap.context(() => {
-        // Headlines: words rise from a line mask (1.15s, power4.out, stagger 0.055)
-        gsap.utils.toArray<HTMLElement>('[data-reveal="headline"]').forEach((el) => {
-          const words = el.querySelectorAll(".word-inner");
-          if (!words.length) return;
-          gsap.fromTo(
-            words,
-            { yPercent: 115, y: 0 },
-            {
-              yPercent: 0,
-              y: 0,
-              duration: 1.15,
-              ease: "power4.out",
-              stagger: 0.055,
-              scrollTrigger: { trigger: el, start: "top 88%", once: true },
-            }
-          );
-        });
-
-        // Hero brand/title: always sharp and visible — no blur-in tween.
-        gsap.utils.toArray<HTMLElement>('[data-reveal="title"]').forEach((el) => {
-          gsap.to(el, {
-            opacity: 1,
-            clipPath: "inset(0 0% 0 0)",
-            filter: "blur(0px)",
-            duration: 1.5,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        ctx = gsap.context(() => {
+          // Headlines: words rise from a line mask (1.15s, power4.out, stagger 0.055)
+          gsap.utils.toArray<HTMLElement>('[data-reveal="headline"]').forEach((el) => {
+            const words = el.querySelectorAll(".word-inner");
+            if (!words.length) return;
+            gsap.fromTo(
+              words,
+              { yPercent: 115, y: 0 },
+              {
+                yPercent: 0,
+                y: 0,
+                duration: 1.15,
+                ease: "power4.out",
+                stagger: 0.055,
+                scrollTrigger: { trigger: el, start: "top 88%", once: true },
+              },
+            );
           });
-        });
 
-        // Labels and rows: rise 20px and fade (0.8s, stagger 0.05)
-        ScrollTrigger.batch('[data-reveal="rise"]', {
-          start: "top 92%",
-          once: true,
-          onEnter: (els) =>
-            gsap.to(els, {
+          // Hero brand/title: always sharp and visible — no blur-in tween.
+          gsap.utils.toArray<HTMLElement>('[data-reveal="title"]').forEach((el) => {
+            gsap.to(el, {
               opacity: 1,
-              y: 0,
-              duration: 0.8,
+              clipPath: "inset(0 0% 0 0)",
+              filter: "blur(0px)",
+              duration: 1.5,
               ease: "power3.out",
-              stagger: 0.05,
-            }),
-        });
+              scrollTrigger: { trigger: el, start: "top 90%", once: true },
+            });
+          });
 
-        // Divider lines: draw from the left (1.1s)
-        gsap.utils.toArray<HTMLElement>('[data-reveal="line"]').forEach((el) => {
-          gsap.to(el, {
-            scaleX: 1,
-            duration: 1.1,
-            ease: "power3.inOut",
-            scrollTrigger: { trigger: el, start: "top 94%", once: true },
+          // Labels and rows: rise 20px and fade (0.8s, stagger 0.05)
+          ScrollTrigger.batch('[data-reveal="rise"]', {
+            start: "top 92%",
+            once: true,
+            onEnter: (els) =>
+              gsap.to(els, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: "power3.out",
+                stagger: 0.05,
+              }),
+          });
+
+          // Divider lines: draw from the left (1.1s)
+          gsap.utils.toArray<HTMLElement>('[data-reveal="line"]').forEach((el) => {
+            gsap.to(el, {
+              scaleX: 1,
+              duration: 1.1,
+              ease: "power3.inOut",
+              scrollTrigger: { trigger: el, start: "top 94%", once: true },
+            });
+          });
+
+          // Paragraphs render still and fully readable (no word-by-word brightening).
+
+          // Vertical line that draws as you scroll (roadmap)
+          gsap.utils.toArray<HTMLElement>("[data-draw-line-y]").forEach((el) => {
+            gsap.fromTo(
+              el,
+              { scaleY: 0 },
+              {
+                scaleY: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el.closest("[data-draw-scope]") || el,
+                  start: "top 75%",
+                  end: "bottom 55%",
+                  scrub: true,
+                },
+              },
+            );
+          });
+
+          // Hero scroll fade: applied to a wrapper around the hero content (never the
+          // title itself) via fromTo with an explicit autoAlpha 1 start.
+          gsap.utils.toArray<HTMLElement>("[data-hero-fade]").forEach((el) => {
+            gsap.fromTo(
+              el,
+              { autoAlpha: 1, immediateRender: false },
+              {
+                autoAlpha: 0,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el.closest("[data-pinned]") || el,
+                  start: "80% top",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
+          });
+
+          // Pinned sections: content sticks (240vh, CSS sticky), fades out on release.
+          // The hero (data-hero) is excluded — its fade is handled by the wrapper above.
+          gsap.utils.toArray<HTMLElement>("[data-pinned]").forEach((section) => {
+            if (section.hasAttribute("data-hero")) return;
+            const inner = section.querySelector<HTMLElement>("[data-pinned-inner]");
+            if (!inner) return;
+            ScrollTrigger.create({
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              onUpdate: (self) => {
+                const p = self.progress;
+                const fade = p > 0.82 ? 1 - (p - 0.82) / 0.18 : 1;
+                inner.style.opacity = String(Math.max(0, fade));
+              },
+            });
+          });
+
+          // Footer: fades from transparent to solid
+          gsap.utils.toArray<HTMLElement>("[data-footer]").forEach((footer) => {
+            gsap.fromTo(
+              footer,
+              { backgroundColor: "rgba(2,10,8,0)" },
+              {
+                backgroundColor: "rgba(2,10,8,1)",
+                ease: "none",
+                scrollTrigger: { trigger: footer, start: "top bottom", end: "top 35%", scrub: true },
+              },
+            );
           });
         });
-
-        // Paragraphs render still and fully readable (no word-by-word brightening).
-
-        // Vertical line that draws as you scroll (roadmap)
-        gsap.utils.toArray<HTMLElement>("[data-draw-line-y]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.closest("[data-draw-scope]") || el,
-                start: "top 75%",
-                end: "bottom 55%",
-                scrub: true,
-              },
-            }
-          );
-        });
-
-        // Hero scroll fade: applied to a wrapper around the hero content (never the
-        // title itself) via fromTo with an explicit autoAlpha 1 start.
-        gsap.utils.toArray<HTMLElement>("[data-hero-fade]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { autoAlpha: 1, immediateRender: false },
-            {
-              autoAlpha: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.closest("[data-pinned]") || el,
-                start: "80% top",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        });
-
-        // Pinned sections: content sticks (240vh, CSS sticky), fades out on release.
-        // The hero (data-hero) is excluded — its fade is handled by the wrapper above.
-        gsap.utils.toArray<HTMLElement>("[data-pinned]").forEach((section) => {
-          if (section.hasAttribute("data-hero")) return;
-          const inner = section.querySelector<HTMLElement>("[data-pinned-inner]");
-          if (!inner) return;
-          ScrollTrigger.create({
-            trigger: section,
-            start: "top top",
-            end: "bottom top",
-            onUpdate: (self) => {
-              const p = self.progress;
-              const fade = p > 0.82 ? 1 - (p - 0.82) / 0.18 : 1;
-              inner.style.opacity = String(Math.max(0, fade));
-            },
-          });
-        });
-
-        // Footer: fades from transparent to solid
-        gsap.utils.toArray<HTMLElement>("[data-footer]").forEach((footer) => {
-          gsap.fromTo(
-            footer,
-            { backgroundColor: "rgba(2,10,8,0)" },
-            {
-              backgroundColor: "rgba(2,10,8,1)",
-              ease: "none",
-              scrollTrigger: { trigger: footer, start: "top bottom", end: "top 35%", scrub: true },
-            }
-          );
-        });
-      });
       } catch {
         // Animation setup failed — show all content without JS-driven states.
         document.documentElement.classList.remove("anim-ready");

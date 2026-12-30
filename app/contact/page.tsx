@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { Headline, Label, Divider } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = pageMetadata("/contact", "Contact TaqwaaForever: general inquiries, scholars and contributors, media and press, WhatsApp, or the contact form.", "Contact");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";

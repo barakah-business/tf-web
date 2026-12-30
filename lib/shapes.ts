@@ -1,13 +1,7 @@
 // Procedural point generators for the five decorative shapes.
 // Decorative art only — no people, animals, prophets or angels, and never sacred text.
 
-export const SHAPE_NAMES = [
-  "Eight-Pointed Star",
-  "Crescent",
-  "Mihrab Arch",
-  "Dome & Minarets",
-  "Hanging Lantern",
-] as const;
+export const SHAPE_NAMES = ["Crescent & Lantern", "Tasbih", "Mihrab", "Mosque", "Fanous"] as const;
 
 export type ShapeIndex = 0 | 1 | 2 | 3 | 4;
 
@@ -25,140 +19,234 @@ function zSpread(amount = 0.5) {
   return gauss() * amount;
 }
 
-// 0 — Eight-pointed star: two overlapping squares (one rotated 45°), no spokes or rings.
-// Points sit mostly on the two square outlines so the star silhouette reads clearly,
-// with a lighter fill inside both squares.
-function star(): Pt {
-  const half = 0.82;
-  const rot = rand() < 0.5 ? 0 : Math.PI / 4;
-  const cos = Math.cos(rot);
-  const sin = Math.sin(rot);
-  let x: number;
-  let y: number;
-  if (rand() < 0.68) {
-    // On the outline of the chosen square
-    const side = Math.floor(rand() * 4);
-    const t = rand() * 2 - 1;
-    const jitter = gauss() * 0.02;
-    if (side === 0) { x = t; y = -half + jitter; }
-    else if (side === 1) { x = half + jitter; y = t; }
-    else if (side === 2) { x = t; y = half + jitter; }
-    else { x = -half + jitter; y = t; }
-  } else {
-    // Inside the chosen square
-    x = (rand() * 2 - 1) * half;
-    y = (rand() * 2 - 1) * half;
-  }
-  return [x * cos - y * sin, x * sin + y * cos, zSpread(0.3)];
+// Each shape is a set of crisp strokes, sampled by length so outlines stay sharp.
+type P = [number, number];
+type Stroke = P[];
+
+const arc = (cx: number, cy: number, rx: number, ry: number, a0 = 0, a1 = Math.PI * 2, n = 48): Stroke =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const a = a0 + ((a1 - a0) * i) / n;
+    return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] as P;
+  });
+
+/** Pointed arch: left foot, up to the apex, down to the right foot. */
+function arch(cx: number, foot: number, spring: number, w: number): Stroke {
+  const k = w * 0.55;
+  const top = Math.acos(k / (w + k));
+  const right = arc(cx - k, spring, w + k, w + k, 0, top, 24);
+  const left = arc(cx + k, spring, w + k, w + k, Math.PI - top, Math.PI, 24);
+  return [[cx - w, foot], ...left.reverse(), ...right.reverse(), [cx + w, foot]];
 }
 
-// 1 — Crescent (big disc minus offset disc)
-function crescent(): Pt {
-  for (let tries = 0; tries < 40; tries++) {
-    const a = rand() * Math.PI * 2;
-    const r = Math.sqrt(rand()) * 1.0;
-    const x = Math.cos(a) * r;
-    const y = Math.sin(a) * r;
-    const dx = x - 0.38;
-    const dy = y - 0.22;
-    if (dx * dx + dy * dy > 0.78 * 0.78) {
-      return [x, y, zSpread(0.35)];
+/** Hanging fanous lantern, centred on cx,cy and scaled by k. */
+function fanous(cx: number, cy: number, k: number, chainTop: number): Stroke[] {
+  const at = (pts: Stroke): Stroke => pts.map(([x, y]) => [cx + x * k, cy + y * k] as P);
+  return [
+    [
+      [cx, chainTop],
+      [cx, cy + 0.98 * k],
+    ],
+    at(arc(0, 0.9, 0.08, 0.08)),
+    at(arch(0, 0.45, 0.52, 0.34)),
+    at([
+      [-0.46, 0.45],
+      [0.46, 0.45],
+      [0.4, 0.34],
+      [-0.4, 0.34],
+      [-0.46, 0.45],
+    ]),
+    at([
+      [-0.4, 0.34],
+      [-0.55, -0.1],
+      [-0.34, -0.68],
+      [0.34, -0.68],
+      [0.55, -0.1],
+      [0.4, 0.34],
+    ]),
+    at([
+      [-0.18, 0.34],
+      [-0.25, -0.1],
+      [-0.15, -0.68],
+    ]),
+    at([
+      [0.18, 0.34],
+      [0.25, -0.1],
+      [0.15, -0.68],
+    ]),
+    at(arch(0, -0.55, -0.05, 0.14)),
+    at([
+      [-0.34, -0.68],
+      [-0.42, -0.82],
+      [0.42, -0.82],
+      [0.34, -0.68],
+    ]),
+    at([
+      [-0.2, -0.82],
+      [0, -1.08],
+      [0.2, -0.82],
+    ]),
+  ];
+}
+
+function crescentStrokes(): Stroke[] {
+  const outer = arc(0, 0, 1.25, 1.25, 0, Math.PI * 2, 160);
+  const inner = arc(0.45, 0.22, 1.0, 1.0, 0, Math.PI * 2, 160);
+  const rim = outer.filter(([x, y]) => Math.hypot(x - 0.45, y - 0.22) >= 1.0);
+  const bite = inner.filter(([x, y]) => Math.hypot(x, y) <= 1.25);
+  const runs: Stroke[] = [];
+  for (const pts of [rim, bite]) {
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1],
+        b = pts[i];
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.15) runs.push([a, b]);
     }
   }
-  return [0.9, 0, 0];
+  return [...runs, ...fanous(0.48, 0.02, 0.42, 1.0)];
 }
 
-// 2 — Mihrab arch: thick pointed-arch frame with sparse inner dust
-function archHalfWidth(y: number, w: number) {
-  if (y < 0.25) return w;
-  const t = Math.min(1, Math.max(0, (y - 0.25) / 0.95));
-  return w * Math.max(0, 1 - Math.pow(t, 1.6));
-}
-
-function mihrab(): Pt {
-  const y = -1.15 + rand() * 2.35; // -1.15 .. 1.2
-  const outer = archHalfWidth(y, 0.85);
-  if (rand() < 0.78) {
-    // Frame band between outer and inner arch
-    const inner = archHalfWidth(y, 0.58);
-    const x = inner + rand() * Math.max(0.001, outer - inner);
-    return [(rand() < 0.5 ? -1 : 1) * x, y, zSpread(0.3)];
+function tasbihStrokes(): Stroke[] {
+  const out: Stroke[] = [arc(0, 0.25, 0.9, 0.95, 0, Math.PI * 2, 96)];
+  for (let i = 1; i < 34; i++) {
+    const a = -Math.PI / 2 + (i / 34) * Math.PI * 2;
+    const x = Math.cos(a) * 0.9,
+      y = 0.25 + Math.sin(a) * 0.95;
+    out.push(arc(x, y, 0.075, 0.075, 0, Math.PI * 2, 16), arc(x, y, 0.038, 0.038, 0, Math.PI * 2, 10));
   }
-  // Sparse dust inside the niche
-  const inner = archHalfWidth(y, 0.58);
-  return [(rand() * 2 - 1) * inner, y, zSpread(0.45) - 0.15];
+  out.push(arc(0, -0.72, 0.13, 0.13), arc(0, -0.97, 0.06, 0.12), [
+    [0, -1.09],
+    [0, -1.17],
+  ]);
+  for (let i = -4; i <= 4; i++)
+    out.push([
+      [0, -1.17],
+      [i * 0.055, -1.55 + Math.abs(i) * 0.015],
+    ]);
+  return out;
 }
 
-// 3 — Dome with minarets
-function dome(): Pt {
-  const pick = rand();
-  if (pick < 0.48) {
-    // Dome: upper half-disc, denser near shell
-    const a = rand() * Math.PI; // 0..PI upper
-    const r = 0.35 + 0.65 * Math.pow(rand(), 0.5);
-    return [Math.cos(a) * r * 0.95, -0.15 + Math.sin(a) * r * 0.95, zSpread(0.35)];
+function mihrabStrokes(): Stroke[] {
+  const out = [
+    arch(0, -1.2, 0.15, 0.95),
+    arch(0, -1.2, 0.15, 0.82),
+    arch(0, -1.2, 0.05, 0.56),
+    [
+      [-1.12, -1.2],
+      [-1.12, 1.45],
+      [1.12, 1.45],
+      [1.12, -1.2],
+    ] as Stroke,
+    [
+      [-1.3, -1.2],
+      [1.3, -1.2],
+    ] as Stroke,
+    [
+      [-1.3, -1.3],
+      [1.3, -1.3],
+    ] as Stroke,
+  ];
+  for (const x of [-0.69, 0.69])
+    out.push(
+      [
+        [x - 0.17, 0.05],
+        [x + 0.17, 0.05],
+      ],
+      [
+        [x - 0.17, -1.05],
+        [x + 0.17, -1.05],
+      ],
+    );
+  return [...out, ...fanous(0, 0.12, 0.32, 0.93)];
+}
+
+function mosqueStrokes(): Stroke[] {
+  const out: Stroke[] = [
+    arch(0, -0.15, 0.15, 0.62),
+    [
+      [-0.72, -0.15],
+      [0.72, -0.15],
+    ],
+    [
+      [-0.95, -1.1],
+      [-0.95, -0.3],
+      [0.95, -0.3],
+      [0.95, -1.1],
+    ],
+    [
+      [-1.55, -1.1],
+      [1.55, -1.1],
+    ],
+    arch(0, -1.1, -0.75, 0.24),
+    [
+      [0, 0.93],
+      [0, 1.12],
+    ],
+    arc(0, 1.24, 0.12, 0.12, Math.PI * 0.35, Math.PI * 1.85, 24),
+  ];
+  for (const s of [-1, 1]) {
+    out.push(
+      arch(s * 0.58, -1.1, -0.8, 0.14),
+      arch(s * 0.72, -0.3, -0.2, 0.22),
+      [
+        [s * 1.15 - 0.09, -1.1],
+        [s * 1.15 - 0.09, 0.62],
+      ],
+      [
+        [s * 1.15 + 0.09, -1.1],
+        [s * 1.15 + 0.09, 0.62],
+      ],
+      [
+        [s * 1.15 - 0.18, 0.2],
+        [s * 1.15 + 0.18, 0.2],
+      ],
+      [
+        [s * 1.15 - 0.16, 0.62],
+        [s * 1.15 + 0.16, 0.62],
+      ],
+      arch(s * 1.15, 0.62, 0.72, 0.12),
+      [
+        [s * 1.15, 0.92],
+        [s * 1.15, 1.12],
+      ],
+    );
   }
-  if (pick < 0.58) {
-    // Finial spike
+  return out;
+}
+
+function sampler(strokes: Stroke[]): () => Pt {
+  const segs: [P, P][] = [];
+  const ends: number[] = [];
+  let total = 0;
+  for (const s of strokes) {
+    for (let i = 1; i < s.length; i++) {
+      segs.push([s[i - 1], s[i]]);
+      total += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
+      ends.push(total);
+    }
+  }
+  return () => {
+    const r = rand() * total;
+    let lo = 0,
+      hi = ends.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (ends[mid] < r) lo = mid + 1;
+      else hi = mid;
+    }
+    const [a, b] = segs[lo];
     const t = rand();
-    return [gauss() * 0.03, 0.8 + t * 0.55, zSpread(0.15)];
-  }
-  if (pick < 0.8) {
-    // Base building band
-    return [(rand() * 2 - 1) * 0.98, -1.05 + rand() * 0.75, zSpread(0.35)];
-  }
-  // Minarets (left / right)
-  const side = rand() < 0.5 ? -1 : 1;
-  const kind = rand();
-  if (kind < 0.7) {
-    // Shaft
-    return [side * 1.12 + (rand() * 2 - 1) * 0.07, -1.05 + rand() * 1.8, zSpread(0.25)];
-  }
-  if (kind < 0.85) {
-    // Balcony
-    return [side * 1.12 + (rand() * 2 - 1) * 0.16, 0.55 + rand() * 0.12, zSpread(0.25)];
-  }
-  // Conical cap
-  const t = rand();
-  const half = 0.16 * (1 - t);
-  return [side * 1.12 + (rand() * 2 - 1) * half, 0.7 + t * 0.45, zSpread(0.25)];
+    const spread = rand() < 0.88 ? 0.012 : 0.07; // crisp line plus a soft halo
+    return [a[0] + (b[0] - a[0]) * t + gauss() * spread, a[1] + (b[1] - a[1]) * t + gauss() * spread, zSpread(0.1)];
+  };
 }
 
-// 4 — Hanging lantern
-function lantern(): Pt {
-  const pick = rand();
-  if (pick < 0.12) {
-    // Hanging chain
-    return [gauss() * 0.02, 1.45 - rand() * 0.65, zSpread(0.1)];
-  }
-  if (pick < 0.22) {
-    // Top cap + ring
-    const a = rand() * Math.PI * 2;
-    if (rand() < 0.4) return [Math.cos(a) * 0.16, 0.82 + Math.sin(a) * 0.1, zSpread(0.12)];
-    return [(rand() * 2 - 1) * 0.34, 0.68 + rand() * 0.12, zSpread(0.15)];
-  }
-  if (pick < 0.88) {
-    // Lantern body: tapered chamber, denser at edges
-    const y = 0.65 - rand() * 1.35; // 0.65 .. -0.7
-    const half = 0.42 * (0.72 + 0.28 * Math.sin(Math.min(1, Math.max(0, (y + 0.7) / 1.35)) * Math.PI));
-    const edge = rand() < 0.75;
-    const x = edge
-      ? (rand() < 0.5 ? -1 : 1) * half * (0.8 + rand() * 0.2)
-      : (rand() * 2 - 1) * half;
-    return [x, y, zSpread(0.3)];
-  }
-  // Bottom point + drop finial
-  const t = rand();
-  return [gauss() * 0.05 * (1 - t), -0.7 - t * 0.35, zSpread(0.12)];
-}
-
-const GENERATORS = [star, crescent, mihrab, dome, lantern];
+// 0 crescent with lantern, 1 tasbih, 2 mihrab with lamp, 3 mosque, 4 fanous
+const GENERATORS = [crescentStrokes(), tasbihStrokes(), mihrabStrokes(), mosqueStrokes(), fanous(0, 0.05, 1.3, 1.6)].map(sampler);
 
 export function generateShape(shape: ShapeIndex, count: number): Float32Array {
   const out = new Float32Array(count * 3);
   const gen = GENERATORS[shape];
   // Scale so shapes read at a similar visual size on screen
-  const scale = shape === 3 ? 1.55 : 1.8;
+  const scale = 1.8;
   for (let i = 0; i < count; i++) {
     const [x, y, z] = gen();
     out[i * 3] = x * scale;
@@ -170,8 +258,8 @@ export function generateShape(shape: ShapeIndex, count: number): Float32Array {
 
 // Per-shape background glow tint (RGB triplet used by the fixed radial glow)
 export const SHAPE_GLOW: Array<[number, number, number]> = [
-  [217, 179, 108], // star — gold
-  [242, 220, 166], // crescent — light gold
+  [217, 179, 108], // crescent — gold
+  [242, 220, 166], // tasbih — light gold
   [47, 166, 122], // mihrab — emerald
   [217, 179, 108], // dome — gold
   [242, 200, 120], // lantern — warm gold

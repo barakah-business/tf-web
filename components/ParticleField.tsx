@@ -31,6 +31,7 @@ uniform float uMorph;
 uniform float uTime;
 uniform float uPixelRatio;
 uniform vec3 uMouse;
+uniform float uBold;
 
 varying float vAlpha;
 varying vec3 vColor;
@@ -38,7 +39,7 @@ varying float vBright;
 
 vec3 shapePos(float idx) {
   // Modulo 5 so morph values can keep rising past the lantern and wrap
-  // back to the star (pages with more steps than shapes repeat the cycle).
+  // back to the crescent (pages with more steps than shapes repeat the cycle).
   float m = mod(idx, 5.0);
   if (m < 0.5) return aP0;
   if (m < 1.5) return aP1;
@@ -65,6 +66,9 @@ void main() {
   pos.y += cos(uTime * 0.5 + aPhase * 4.7 + pos.x * 1.6) * 0.03;
   pos.z += sin(uTime * 0.45 + aPhase * 9.4) * 0.03;
 
+  // Thicker strokes beside side-aligned content
+  pos.xy += vec2(sin(aPhase * 91.7), cos(aRand * 73.3)) * 0.05 * uBold;
+
   // Cursor parts the cloud
   vec3 toP = pos - uMouse;
   float dist = length(toP);
@@ -85,7 +89,7 @@ void main() {
   float dof = exp(-focal * 0.22);
 
   float size = (0.4 + aBright * 1.7) * twinkle * flicker;
-  gl_PointSize = clamp(size * uPixelRatio * (20.0 / -mv.z), 1.0, 7.0 * uPixelRatio);
+  gl_PointSize = clamp(size * (1.0 + 0.6 * uBold) * uPixelRatio * (20.0 / -mv.z), 1.0, 9.0 * uPixelRatio);
   gl_Position = projectionMatrix * mv;
 
   // Dim particles near the centre of the screen so they stay behind text.
@@ -100,7 +104,7 @@ void main() {
   col = mix(col, lightGold, clamp(aBright, 0.0, 1.0) * 0.8);
 
   vColor = col * (0.5 + 0.4 * dof) * flicker * (1.0 + influence * 0.9);
-  vAlpha = (0.08 + 0.3 * dof) * twinkle * (0.5 + aBright * 0.8) * (1.0 + influence * 1.2) * mix(1.0, 0.35, centerDim);
+  vAlpha = (0.08 + 0.3 * dof) * twinkle * (0.5 + aBright * 0.8) * (1.0 + influence * 1.2) * mix(1.0, 0.45, centerDim * (1.0 - uBold)) * (1.0 + 1.2 * uBold);
   vBright = aBright + influence;
 }
 `;
@@ -115,7 +119,7 @@ void main() {
   vec2 uv = gl_PointCoord - 0.5;
   float d = length(uv);
   float disc = smoothstep(0.5, 0.05, d);
-  float alpha = disc * vAlpha * 0.35;
+  float alpha = disc * vAlpha * 0.6;
   if (alpha < 0.003) discard;
   gl_FragColor = vec4(vColor, alpha);
 }
@@ -184,6 +188,7 @@ export default function ParticleField() {
       uTime: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) },
       uMouse: { value: new THREE.Vector3(999, 999, 0) },
+      uBold: { value: 0 },
     };
 
     const mat = new THREE.ShaderMaterial({
@@ -229,9 +234,11 @@ export default function ParticleField() {
     // desktop — opposite the text (or centred above it); phones — above the text.
     const desiredForSide = (side: string | undefined) => {
       if (!isDesktop()) return { x: 0, y: 1.35, s: 0.72 };
-      if (side === "right") return { x: -2.9, y: 0.15, s: 1 };
-      if (side === "center") return { x: 0, y: 1.05, s: 0.92 };
-      return { x: 2.9, y: 0.15, s: 1 };
+      const x = 4.69 * camera.aspect * 0.48; // middle of the empty half
+      const sc = Math.min(1.15, x / 2.8);
+      if (side === "right") return { x: -x, y: 0, s: sc };
+      if (side === "left") return { x, y: 0, s: sc };
+      return { x: 0, y: 0.1, s: 0.92 };
     };
     let desiredPos = desiredForSide(undefined);
 
@@ -293,6 +300,14 @@ export default function ParticleField() {
       group.position.y += (desiredPos.y - group.position.y) * kp;
       const nextScale = group.scale.x + (desiredPos.s - group.scale.x) * kp;
       group.scale.setScalar(nextScale);
+      // Bold only while side-aligned content is in the middle of the screen
+      const mid = window.innerHeight * 0.5;
+      const boldHere = Array.from(document.querySelectorAll<HTMLElement>("[data-shape]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return el.dataset.textSide !== "center" && r.top < mid && r.bottom > mid;
+      });
+      const boldTarget = boldHere ? (isDesktop() ? 1 : 0.3) : 0;
+      uniforms.uBold.value += (boldTarget - uniforms.uBold.value) * kp;
       // Smooth the scroll value so the morph glides (frame-rate independent lerp)
       const k = reduced ? 1 : 1 - Math.exp(-dt * 3.2);
       stateRef.current.morph += (stateRef.current.target - stateRef.current.morph) * k;
@@ -315,10 +330,8 @@ export default function ParticleField() {
       }
       camera.position.x = mouse.x * 0.55;
       camera.position.y = mouse.y * 0.35;
-      // Desktop: look slightly left/below the shape so it sits beside text.
-      // Phone: look well below it so the shape sits above the text.
-      const lookY = isDesktop() ? group.position.y - 0.1 : group.position.y - 1.15;
-      camera.lookAt(group.position.x * 0.8, lookY, 0);
+      // The camera stays centred so the shape remains on its own side
+      camera.lookAt(0, isDesktop() ? 0 : -0.2, 0);
 
       // Mouse world position on the shape plane (for cursor parting)
       const vec = new THREE.Vector3(mouse.tx, mouse.ty, 0.5).unproject(camera);
@@ -326,11 +339,7 @@ export default function ParticleField() {
       const distToPlane = (0 - camera.position.z) / dir.z;
       const hit = camera.position.clone().add(dir.multiplyScalar(distToPlane));
       // Convert into group-local coordinates
-      uniforms.uMouse.value.set(
-        (hit.x - group.position.x) / group.scale.x,
-        (hit.y - group.position.y) / group.scale.y,
-        hit.z
-      );
+      uniforms.uMouse.value.set((hit.x - group.position.x) / group.scale.x, (hit.y - group.position.y) / group.scale.y, hit.z);
 
       renderer.render(scene, camera);
     };
@@ -362,12 +371,5 @@ export default function ParticleField() {
     // Single canvas for the whole app lifetime; shape state handled via refs/DOM sections.
   }, []);
 
-  return (
-    <div
-      ref={mountRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
-      style={{ contain: "strict" }}
-    />
-  );
+  return <div ref={mountRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] overflow-hidden" style={{ contain: "strict" }} />;
 }

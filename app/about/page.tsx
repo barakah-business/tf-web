@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import WordStrip from "@/components/WordStrip";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata = pageMetadata("/about", "Carrying timeless wisdom into daily life — reconnecting Muslims on WhatsApp with the eternal wisdom of Islam.", "About & Vision");
 
 const STORY_IMAGE_URL = "https://images.hostinger.com/dd2ab630-61a0-493a-b92b-3efb486b044c.png";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
@@ -42,17 +43,7 @@ const VALUES = [
   },
 ];
 
-function PinnedSection({
-  shape,
-  rail,
-  textSide,
-  children,
-}: {
-  shape: number;
-  rail: string;
-  textSide: "left" | "right";
-  children: ReactNode;
-}) {
+function PinnedSection({ shape, rail, textSide, children }: { shape: number; rail: string; textSide: "left" | "right"; children: ReactNode }) {
   const textCol = <div className="min-w-0 pt-[24svh] lg:pt-0">{children}</div>;
 
   return (
@@ -100,6 +91,8 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience"]} />
+
       {/* Pinned: Our Story (mihrab, text left) */}
       <PinnedSection shape={2} rail="Our Story" textSide="left">
         <Label className="mb-6">Our Story</Label>
@@ -120,12 +113,7 @@ export default function AboutPage() {
         <figure className="mx-auto max-w-4xl">
           <div className="border border-gold/20 bg-deep p-2 md:p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={STORY_IMAGE_URL}
-              alt="Golden Arabic calligraphy"
-              loading="lazy"
-              className="h-auto w-full"
-            />
+            <img src={STORY_IMAGE_URL} alt="Golden Arabic calligraphy" loading="lazy" className="h-auto w-full" />
           </div>
           <figcaption className="label mt-5 text-center">Golden Arabic calligraphy</figcaption>
         </figure>
@@ -154,9 +142,7 @@ export default function AboutPage() {
             <div key={item.term}>
               <div data-reveal="rise" className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4">
                 <span className="w-32 shrink-0 font-display text-2xl font-light text-goldlight">{item.term}</span>
-                <p className="min-w-[220px] flex-1 text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
-                  {item.definition}
-                </p>
+                <p className="min-w-[220px] flex-1 text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{item.definition}</p>
               </div>
               <Divider />
             </div>
@@ -165,22 +151,14 @@ export default function AboutPage() {
       </PinnedSection>
 
       {/* Our Values — fact rows with drawing lines */}
-      <section
-        data-shape={3}
-        data-text-side="left"
-        data-rail="Our Values"
-        className="relative overflow-hidden px-5 py-28 md:px-10 md:py-40"
-      >
+      <section data-shape={3} data-text-side="left" data-rail="Our Values" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-40">
         <div className="mx-auto max-w-[1600px]">
           <Label className="mb-6">Our Values</Label>
 
           <div className="mt-14">
             {VALUES.map((value, i) => (
               <div key={i}>
-                <div
-                  data-reveal="rise"
-                  className="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between md:gap-10 md:py-8"
-                >
+                <div data-reveal="rise" className="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between md:gap-10 md:py-8">
                   <span className="flex items-baseline gap-5">
                     <span className="font-display text-xl font-light italic text-gold">{i + 1}</span>
                     <span className="font-display text-2xl font-light leading-snug text-cream md:text-4xl">
@@ -189,9 +167,7 @@ export default function AboutPage() {
                     </span>
                   </span>
                   {value.description ? (
-                    <p className="max-w-md text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
-                      {value.description}
-                    </p>
+                    <p className="max-w-md text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{value.description}</p>
                   ) : null}
                 </div>
                 <Divider />

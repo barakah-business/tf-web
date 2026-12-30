@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import WordStrip from "@/components/WordStrip";
 
-export const metadata: Metadata = { title: "Partners" };
+export const metadata = pageMetadata("/partners", "Build a Legacy of Faith. Create Lasting Impact as the exclusive TaqwaaForever City Partner in your city.", "City Partners");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
-const COMMUNITY_IMAGE_URL =
-  "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/a465fc7f438707a623cc56a8b821cef5.png";
-const WHATSAPP_IMAGE_URL =
-  "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/46e9efd90a8541bde0a6915059a3f6a9.png";
+const COMMUNITY_IMAGE_URL = "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/a465fc7f438707a623cc56a8b821cef5.png";
+const WHATSAPP_IMAGE_URL = "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/46e9efd90a8541bde0a6915059a3f6a9.png";
 
 /**
  * Partner logos, uploaded by the site owner and shown unaltered on ivory tiles.
@@ -50,17 +49,7 @@ const IDEAL_FOR = [
   "Individuals who believe in combining purpose with innovation",
 ];
 
-function PinnedBlock({
-  shape,
-  rail,
-  textSide,
-  children,
-}: {
-  shape: number;
-  rail: string;
-  textSide: "left" | "right";
-  children: ReactNode;
-}) {
+function PinnedBlock({ shape, rail, textSide, children }: { shape: number; rail: string; textSide: "left" | "right"; children: ReactNode }) {
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
@@ -88,9 +77,7 @@ function PhraseRows({ items, large = false }: { items: string[]; large?: boolean
     <div className="grid gap-x-12 border-b border-gold/15 md:grid-cols-2">
       {items.map((item) => (
         <div key={item} data-reveal="rise" className="border-t border-gold/15 py-4">
-          <p className={large ? "font-display text-2xl font-light text-cream" : "font-light text-cream/85 md:text-lg"}>
-            {item}
-          </p>
+          <p className={large ? "font-display text-2xl font-light text-cream" : "font-light text-cream/85 md:text-lg"}>{item}</p>
         </div>
       ))}
     </div>
@@ -132,6 +119,8 @@ export default function PartnersPage() {
           <div aria-hidden="true" className="hidden lg:block" />
         </div>
       </section>
+
+      <WordStrip words={["شكر", "Gratitude", "أمل", "Hope", "رحمة", "Mercy"]} reverse />
 
       {/* Pinned: Introduction (dome held, text left) */}
       <PinnedBlock shape={3} rail="Introduction" textSide="left">
@@ -220,13 +209,8 @@ export default function PartnersPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="max-w-3xl">
             <Label className="mb-6">Exclusive Leadership in Your City</Label>
-            <ScrubParagraph
-              text="Every TaqwaaForever City Partner receives an exclusive territory to develop the TaqwaaForever ecosystem within their city. You will have the opportunity to build local partnerships, engage community organizations, support merchants, and expand the platform with the assistance of Zone Partners and a structured growth network."
-            />
-            <ScrubParagraph
-              text="Together, we can build a trusted digital community that serves people for years to come."
-              className="mt-6"
-            />
+            <ScrubParagraph text="Every TaqwaaForever City Partner receives an exclusive territory to develop the TaqwaaForever ecosystem within their city. You will have the opportunity to build local partnerships, engage community organizations, support merchants, and expand the platform with the assistance of Zone Partners and a structured growth network." />
+            <ScrubParagraph text="Together, we can build a trusted digital community that serves people for years to come." className="mt-6" />
           </div>
         </div>
       </section>
@@ -236,11 +220,7 @@ export default function PartnersPage() {
         <div className="mx-auto max-w-[1600px]">
           <Label className="mb-10">Build Something That Lasts</Label>
           <div className="max-w-3xl">
-            {[
-              "Businesses — create income.",
-              "Communities — create belonging.",
-              "Purpose — creates legacy.",
-            ].map((line) => (
+            {["Businesses — create income.", "Communities — create belonging.", "Purpose — creates legacy."].map((line) => (
               <div key={line} data-reveal="rise" className="border-t border-gold/15 py-5 last:border-b">
                 <p className="font-display text-3xl font-light text-cream md:text-4xl">{line}</p>
               </div>
@@ -306,11 +286,7 @@ export default function PartnersPage() {
             <Label className="mb-10">Our Partners</Label>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
               {PARTNER_LOGOS.map((logo) => (
-                <div
-                  key={logo.src}
-                  data-reveal="rise"
-                  className="flex items-center justify-center bg-[#F5EFE0] px-6 py-10"
-                >
+                <div key={logo.src} data-reveal="rise" className="flex items-center justify-center bg-[#F5EFE0] px-6 py-10">
                   {/* Logos are shown exactly as supplied — no filters or recolouring */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={logo.src} alt={logo.alt} className="max-h-16 w-auto object-contain" />

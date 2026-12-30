@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
-import { Rosette, ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
+import { ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
+import WordStrip from "@/components/WordStrip";
+import { pageMetadata } from "@/lib/seo";
 const WHATSAPP_URL = "https://wa.me/0000000000";
 
+export const metadata = pageMetadata("", "Faith companion powered by AI for personalized daily guidance on WhatsApp — scholar-validated wisdom from the Qur'an and authentic Hadith.");
 /** Hero brand name: always sharp and visible, normal tracking. */
 function BrandGather() {
   return (
@@ -18,17 +21,7 @@ function BrandGather() {
 }
 
 /** Shared shell for the three pinned sections (crescent / mihrab / dome). */
-function PinnedShell({
-  shape,
-  rail,
-  textSide,
-  children,
-}: {
-  shape: number;
-  rail: string;
-  textSide: "left" | "right";
-  children: ReactNode;
-}) {
+function PinnedShell({ shape, rail, textSide, children }: { shape: number; rail: string; textSide: "left" | "right"; children: ReactNode }) {
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
@@ -86,34 +79,18 @@ const STEPS = [
 export default function Home() {
   return (
     <>
-      {/* 1 — Hero: 220vh pinned, star shape above, brand gathers in */}
-      <section
-        data-shape={0}
-        data-text-side="center"
-        data-rail="Intro"
-        data-pinned
-        data-hero
-        className="relative"
-        style={{ height: "220vh" }}
-      >
+      {/* 1 — Hero: 220vh pinned, crescent above, brand gathers in */}
+      <section data-shape={0} data-text-side="center" data-rail="Intro" data-pinned data-hero className="relative" style={{ height: "220vh" }}>
         <div data-pinned-inner className="pinned-sticky flex flex-col items-center justify-center px-5 md:px-10">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[36%] z-0 -translate-x-1/2 -translate-y-1/2"
-          >
-            <Rosette className="h-[30rem] w-[30rem] max-w-[92vw] md:h-[36rem] md:w-[36rem]" />
-          </div>
           <div data-hero-fade className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
             <BrandGather />
             <div className="mt-8 max-w-3xl">
               <Headline text="Faith, one message away" accent="Faith" />
             </div>
-            <Rise className="mt-8 font-display text-2xl font-light italic text-goldlight md:text-3xl">
-              Your Faith Companion, One Message Away!
-            </Rise>
+            <Rise className="mt-8 font-display text-2xl font-light italic text-goldlight md:text-3xl">Your Faith Companion, One Message Away!</Rise>
             <p className="mx-auto mt-6 max-w-xl text-center text-[15px] font-light leading-relaxed text-cream/85 md:text-base">
-              TaqwaaForever is a faith companion powered by AI for personalized daily guidance — delivered straight
-              to your WhatsApp. Scholar-validated wisdom from the Qur&apos;an and authentic Hadith, shaped for real life.
+              TaqwaaForever is a faith companion powered by AI for personalized daily guidance — delivered straight to your WhatsApp.
+              Scholar-validated wisdom from the Qur&apos;an and authentic Hadith, shaped for real life.
             </p>
             <div data-hero-cta>
               <Rise className="mt-8 flex flex-wrap justify-center gap-4">
@@ -134,59 +111,50 @@ export default function Home() {
         </div>
       </section>
 
+      <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience"]} />
+
       {/*
         WhatsApp chat preview. The card is solid and still — no particles or
         scroll effects behind its text.
       */}
-      <section
-        data-shape={1}
-        data-text-side="center"
-        data-rail="WhatsApp Preview"
-        className="relative overflow-hidden px-5 py-28 md:px-10 md:py-36"
-      >
-        <div className="mx-auto max-w-[1600px]">
-          <Label className="mb-10 text-center">WhatsApp Chat Preview</Label>
-          <div
-            className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] border border-gold/25"
-            style={{ backgroundColor: "#0A1F17" }}
-          >
-            <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4" style={{ backgroundColor: "#0B2E23" }}>
-              <span aria-hidden="true" className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gold">
-                <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
-              </span>
-              <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
-                <span className="font-medium">TaqwaaForever</span>
-                <span className="flex items-center gap-1.5 text-sm font-light text-cream/75">
-                  <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald" />
-                  — online
+      <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-36">
+        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-2">
+          <div className="min-w-0 pt-[24svh] lg:pt-0">
+            <Label className="mb-10 text-center">WhatsApp Chat Preview</Label>
+            <div className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] border border-gold/25" style={{ backgroundColor: "#0A1F17" }}>
+              <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4" style={{ backgroundColor: "#0B2E23" }}>
+                <span aria-hidden="true" className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gold">
+                  <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
                 </span>
-              </p>
-            </div>
+                <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
+                  <span className="font-medium">TaqwaaForever</span>
+                  <span className="flex items-center gap-1.5 text-sm font-light text-cream/75">
+                    <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald" />— online
+                  </span>
+                </p>
+              </div>
 
-            <div className="space-y-3 px-5 py-6">
-              <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                Assalamu alaikum. How are you feeling today?
-              </p>
-              <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                Honestly a bit overwhelmed with work.
-              </p>
-              <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                May Allah ease it for you. The Prophet ﷺ taught us that after hardship comes ease. Would you like a
-                short reflection on patience?
-              </p>
-              <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                Yes please.
-              </p>
-            </div>
+              <div className="space-y-3 px-5 py-6">
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
+                  Assalamu alaikum. How are you feeling today?
+                </p>
+                <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
+                  Honestly a bit overwhelmed with work.
+                </p>
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
+                  May Allah ease it for you. The Prophet ﷺ taught us that after hardship comes ease. Would you like a short reflection on patience?
+                </p>
+                <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
+                  Yes please.
+                </p>
+              </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
-              <span className="text-[15px] font-light text-cream/70">Message</span>
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-base text-deep"
-              >
-                ↑
-              </span>
+              <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
+                <span className="text-[15px] font-light text-cream/70">Message</span>
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-base text-deep">
+                  ↑
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -198,12 +166,8 @@ export default function Home() {
           {FEATURES.map((feature) => (
             <div key={feature.title} data-reveal="rise">
               <span aria-hidden="true" className="mb-6 inline-block h-2.5 w-2.5 rotate-45 bg-gold" />
-              <h2 className="font-display text-2xl font-light leading-snug text-cream md:text-[1.7rem]">
-                {feature.title}
-              </h2>
-              <p className="mt-3 max-w-sm text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
-                {feature.text}
-              </p>
+              <h2 className="font-display text-2xl font-light leading-snug text-cream md:text-[1.7rem]">{feature.title}</h2>
+              <p className="mt-3 max-w-sm text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{feature.text}</p>
             </div>
           ))}
         </div>
@@ -257,9 +221,7 @@ export default function Home() {
                 <span className="w-12 shrink-0 font-display text-3xl font-light italic text-gold">{step.number}</span>
                 <div className="min-w-0">
                   <h3 className="font-display text-2xl font-light leading-snug text-cream">{step.title}</h3>
-                  <p className="mt-1.5 text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
-                    {step.text}
-                  </p>
+                  <p className="mt-1.5 text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{step.text}</p>
                 </div>
               </div>
               <Divider />
@@ -273,21 +235,24 @@ export default function Home() {
       {/* Scholar validation statement (dome held) */}
       <section
         data-shape={3}
-        data-text-side="center"
+        data-text-side="right"
         data-rail="Scholar Validation"
         className="relative flex min-h-[90svh] items-center overflow-hidden px-5 py-28 md:px-10"
       >
-        <div className="mx-auto max-w-4xl text-center">
-          <Label className="mb-10">Scholar Validation Statement</Label>
-          <blockquote className="font-display text-3xl font-light leading-snug text-cream md:text-5xl">
-            “Scholars determine the truth. AI and human creators determine the format.”
-          </blockquote>
-          <p className="mx-auto mt-10 max-w-2xl text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
-            Every piece of content — text, image, audio, or video — is vetted by qualified scholars before it ever
-            reaches you.
-          </p>
+        <div className="mx-auto grid w-full max-w-[1600px] lg:grid-cols-2">
+          <div className="min-w-0 pt-[24svh] text-center lg:col-start-2 lg:pt-0">
+            <Label className="mb-10">Scholar Validation Statement</Label>
+            <blockquote className="font-display text-3xl font-light leading-snug text-cream md:text-5xl">
+              “Scholars determine the truth. AI and human creators determine the format.”
+            </blockquote>
+            <p className="mx-auto mt-10 max-w-2xl text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
+              Every piece of content — text, image, audio, or video — is vetted by qualified scholars before it ever reaches you.
+            </p>
+          </div>
         </div>
       </section>
+
+      <WordStrip words={["شكر", "Gratitude", "أمل", "Hope", "رحمة", "Mercy"]} reverse />
 
       {/* 5 — Final CTA: lantern */}
       <section

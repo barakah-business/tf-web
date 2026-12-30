@@ -4,41 +4,15 @@ import { usePathname } from "next/navigation";
 
 const GOLD = "#D9B36C";
 
-/** Points of a square outline (half-side s) centred at cx,cy, rotated by `rot` radians. */
-function squarePoints(cx: number, cy: number, s: number, rot: number): string {
-  const cos = Math.cos(rot);
-  const sin = Math.sin(rot);
-  return [
-    [-s, -s],
-    [s, -s],
-    [s, s],
-    [-s, s],
-  ]
-    .map(([x, y]) => `${(cx + x * cos - y * sin).toFixed(1)},${(cy + x * sin + y * cos).toFixed(1)}`)
-    .join(" ");
-}
-
-/** Eight-pointed star = two overlapping squares, centred at cx,cy. */
-function star8(cx: number, cy: number, s: number) {
-  return (
-    <>
-      <polygon points={squarePoints(cx, cy, s, 0)} />
-      <polygon points={squarePoints(cx, cy, s, Math.PI / 4)} />
-    </>
-  );
-}
-
 function diamond(cx: number, cy: number, r: number): string {
   return `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`;
 }
 
 /**
- * Seamless star-and-cross tile for one breakpoint size.
- * Stars sit at the tile centre and corners (quarter stars wrap seamlessly);
- * small diamonds at edge midpoints form the cross lattice between them.
+ * Seamless overlapping-circle tile for one breakpoint size.
+ * Circles on the corners and centre form a petal lattice.
  */
 function TileSvg({ id, size, className }: { id: string; size: number; className?: string }) {
-  const s = size * 0.165;
   const d = size * 0.094;
   const c = size / 2;
   return (
@@ -46,11 +20,15 @@ function TileSvg({ id, size, className }: { id: string; size: number; className?
       <defs>
         <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">
           <g fill="none" stroke={GOLD} strokeWidth="1">
-            {star8(c, c, s)}
-            {star8(0, 0, s)}
-            {star8(size, 0, s)}
-            {star8(0, size, s)}
-            {star8(size, size, s)}
+            {[
+              [0, 0],
+              [size, 0],
+              [0, size],
+              [size, size],
+              [c, c],
+            ].map(([x, y]) => (
+              <circle key={`${x}-${y}`} cx={x} cy={y} r={c} />
+            ))}
             <polygon points={diamond(c, 0, d)} />
             <polygon points={diamond(c, size, d)} />
             <polygon points={diamond(0, c, d)} />
@@ -105,8 +83,7 @@ export default function IslamicBackground() {
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 80% 65% at 50% 38%, #0A3B28 0%, #04120E 72%)",
+          background: "radial-gradient(ellipse 80% 65% at 50% 38%, #0A3B28 0%, #04120E 72%)",
         }}
       />
       <TileSvg id="tf-tile-desktop" size={160} className="absolute inset-0 hidden md:block" />
@@ -115,45 +92,12 @@ export default function IslamicBackground() {
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 62% 55% at 50% 42%, rgba(4,18,14,0.55) 0%, rgba(4,18,14,0) 78%)",
+          background: "radial-gradient(ellipse 62% 55% at 50% 42%, rgba(4,18,14,0.55) 0%, rgba(4,18,14,0) 78%)",
         }}
       />
       <VineStrip side="left" />
       <VineStrip side="right" />
     </div>
-  );
-}
-
-/** Large 8/16-point rosette (hero). */
-export function Rosette({ className = "" }: { className?: string }) {
-  const cx = 200;
-  const cy = 200;
-  const ring = (r: number, inner: number, count: number) =>
-    Array.from({ length: count * 2 }, (_, i) => {
-      const rad = (i / (count * 2)) * Math.PI * 2;
-      const rr = i % 2 === 0 ? r : inner;
-      return `${(cx + Math.cos(rad) * rr).toFixed(1)},${(cy + Math.sin(rad) * rr).toFixed(1)}`;
-    }).join(" ");
-  const diamonds = Array.from({ length: 8 }, (_, i) => {
-    const rad = (i / 8) * Math.PI * 2;
-    return diamond(cx + Math.cos(rad) * 132, cy + Math.sin(rad) * 132, 9);
-  });
-  return (
-    <svg aria-hidden="true" viewBox="0 0 400 400" className={className} fill="none" stroke={GOLD} strokeWidth="1">
-      <g opacity="0.32">
-        <circle cx={cx} cy={cy} r="192" />
-        <polygon points={ring(192, 158, 16)} />
-        <circle cx={cx} cy={cy} r="150" />
-        {star8(cx, cy, 104)}
-        <circle cx={cx} cy={cy} r="72" />
-        {diamonds.map((points, i) => (
-          <polygon key={i} points={points} />
-        ))}
-        <polygon points={diamond(cx, cy, 26)} />
-        <circle cx={cx} cy={cy} r="4" fill={GOLD} stroke="none" />
-      </g>
-    </svg>
   );
 }
 
@@ -207,13 +151,7 @@ export function ClosingLanterns() {
             <polygon points={diamond(x, top + 100, 6)} />
           </g>
         ))}
-        <path
-          d="M1092 18 A24 24 0 1 0 1092 66 A18 18 0 1 1 1092 18 Z"
-          fill={GOLD}
-          stroke="none"
-          opacity="0.6"
-          transform="translate(0,-2)"
-        />
+        <path d="M1092 18 A24 24 0 1 0 1092 66 A18 18 0 1 1 1092 18 Z" fill={GOLD} stroke="none" opacity="0.6" transform="translate(0,-2)" />
       </g>
     </svg>
   );
