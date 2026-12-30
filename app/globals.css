@@ -1,26 +1,243 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #04120e;
+  --color-deep: #020a08;
+  --color-cream: #f5efe0;
+  --color-gold: #d9b36c;
+  --color-goldlight: #f2dca6;
+  --color-emerald: #2fa67a;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-mulish), system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --glow: 217, 179, 108;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: #020a08;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #04120e;
+  color: #f5efe0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+/* Body copy minimums: 16px phone / 17px desktop, weight 400.
+   Labels (short section labels) keep their own 12px size below. */
+p {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  p {
+    font-size: 17px !important;
+  }
+}
+
+/* Clearly visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #d9b36c;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #d9b36c;
+  color: #020a08;
+}
+
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+.label {
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 500 !important;
+}
+
+.arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Fixed background layers */
+.bg-glow {
+  background:
+    radial-gradient(ellipse 90% 60% at 72% 38%, rgba(var(--glow), 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 20% 85%, rgba(var(--glow), 0.07), transparent 65%);
+  transition: opacity 0.8s ease;
+}
+
+.film-grain {
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+.vignette {
+  background: radial-gradient(ellipse 105% 90% at 50% 50%, transparent 55%, rgba(2, 10, 8, 0.55) 100%);
+}
+
+/* Word masks for headline rise */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+html.anim-ready .word-inner {
+  transform: translateY(115%);
+}
+
+/* Initial states only applied when JS motion is ready (never hides content without JS / reduced motion) */
+html.anim-ready [data-reveal="rise"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+html.anim-ready [data-reveal="title"] {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  filter: blur(8px);
+}
+html.anim-ready [data-reveal="line"] {
+  transform: scaleX(0);
+}
+/* Brand name is always sharp: no blur-in, no wide tracking (see BrandGather). */
+
+/* FAQ answer open/close */
+.faq-answer {
+  display: grid;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vertical line that draws with scroll (roadmap) */
+html.anim-ready [data-draw-line-y] {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Nav link underline draw */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: #d9b36c;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Gold pill button arrow slide */
+.btn-arrow {
+  display: inline-flex;
+  overflow: hidden;
+  width: 1.1em;
+  height: 1em;
+  align-items: center;
+}
+.btn-arrow-track {
+  display: inline-flex;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.gold-btn {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+}
+.gold-btn:hover {
+  transform: scale(1.04);
+}
+.gold-btn:hover .btn-arrow-track {
+  transform: translateX(-1.1em);
+}
+
+/* Footer wordmark outline */
+.wordmark-outline {
+  -webkit-text-stroke: 1px rgba(217, 179, 108, 0.22);
+  color: transparent;
+}
+
+.strip-outline {
+  -webkit-text-stroke: 1px rgba(217, 179, 108, 0.85);
+  color: transparent;
+}
+
+/* Pinned sections */
+.pinned-section {
+  height: 240vh;
+  position: relative;
+}
+.pinned-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer {
+    transition: none !important;
+  }
+  html.anim-ready .word-inner,
+  html.anim-ready [data-reveal="rise"],
+  html.anim-ready [data-reveal="title"],
+  html.anim-ready [data-reveal="line"],
+  html.anim-ready [data-reveal="scrub-words"] .sw {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+  .gold-btn:hover,
+  .btn-arrow-track {
+    transform: none;
+  }
 }
