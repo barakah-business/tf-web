@@ -72,6 +72,9 @@ function FaqRow({
   );
 }
 
+/**
+ * Interactive FAQ browser with category filters, keyword search, and accessible accordion rows.
+ */
 export default function FaqAccordion() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
@@ -132,8 +135,8 @@ export default function FaqAccordion() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="[ADD: search questions]"
-            className="w-full border-b border-gold/40 bg-transparent pb-3 font-display text-xl font-light italic text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none"
+            placeholder="Search questions..."
+            className="w-full border-b border-gold/40 bg-transparent pb-3 font-body text-xl font-light italic text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none"
           />
         </div>
       </div>
@@ -149,14 +152,14 @@ export default function FaqAccordion() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="[ADD: search questions]"
-            className="w-full border-b border-gold/40 bg-transparent pb-3 font-display text-xl font-light italic text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none"
+            placeholder="Search questions..."
+            className="w-full border-b border-gold/40 bg-transparent pb-3 font-body text-xl font-light italic text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none"
           />
         </div>
 
         {visibleCount === 0 ? (
-          <p className="border border-dashed border-gold/40 bg-gold/5 px-5 py-6 text-base font-light text-goldlight">
-            [ADD: no-results message — shown when a search matches nothing]
+          <p className="border border-gold/25 bg-gold/5 px-5 py-6 text-base font-light text-cream/80">
+            No questions matched your search. Try a different keyword or reach out on the Contact page.
           </p>
         ) : (
           visible.map((group) => (

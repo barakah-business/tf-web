@@ -20,6 +20,9 @@ function DetailRow({ label, children }: { label: string; children: ReactNode }) 
   );
 }
 
+/**
+ * Contact page displaying inquiry channels, the message form, and the closing TaqwaForever statement.
+ */
 export default function ContactPage() {
   return (
     <>
@@ -84,15 +87,15 @@ export default function ContactPage() {
       {/* Closing statement */}
       <section data-rail="TaqwaForever" className="relative px-5 py-24 text-center md:px-10 md:py-32">
         <div className="mx-auto max-w-3xl">
-          <p data-reveal="rise" className="font-display text-4xl font-light text-cream md:text-5xl">
+          <h2 data-reveal="rise" className="font-display text-4xl font-light text-cream md:text-5xl">
             Taqwa<span className="italic text-gold">Forever</span>
-          </p>
+          </h2>
           <p data-reveal="rise" className="mt-8 text-base font-light leading-relaxed text-cream/85 md:text-lg">
             A faith companion for the way we actually live today. Mashallah.
           </p>
           <p
             data-reveal="rise"
-            className="mt-4 font-display text-2xl font-light italic leading-snug text-goldlight md:text-3xl"
+            className="mt-4 font-body text-2xl font-light italic leading-snug text-goldlight md:text-3xl"
           >
             Scholars determine the truth. AI and human creators determine the format.
           </p>

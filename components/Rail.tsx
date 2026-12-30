@@ -14,7 +14,10 @@ export default function Rail() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-rail]"));
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-rail]")).filter((s) => {
+        const r = s.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      });
       if (!sections.length) {
         setVisible(false);
         return;

@@ -77,8 +77,8 @@ export default function FaqPage() {
         className="relative flex min-h-[80svh] items-center overflow-hidden px-5 py-24 md:px-10"
       >
         <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center text-center">
-          <Label className="mb-6">[ADD: still have questions label]</Label>
-          <Headline as="h2" text="[ADD: closing headline]" />
+          <Label className="mb-6">Still have questions?</Label>
+          <Headline as="h2" text="We're just one message away." accent="message" />
           <Rise className="mt-12">
             <GoldButton href="/contact">Contact</GoldButton>
           </Rise>
