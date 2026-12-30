@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { DomeSkyline } from "./IslamicBackground";
 
 const CONTACT_LINKS = [
   { label: "General Inquiries", href: "mailto:reachus@taqwaaforever.com" },
@@ -16,14 +19,19 @@ const EXPLORE_LINKS = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
   return (
     <footer data-footer className="relative overflow-hidden" style={{ backgroundColor: "rgba(2,10,8,0)" }}>
       <div className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
-            <p className="font-display text-3xl font-light tracking-wide text-cream">
-              Taqwaa<span className="italic text-gold">Forever</span>
-            </p>
+            <Image
+              src="/logo.png"
+              alt="TaqwaaForever"
+              width={3600}
+              height={1398}
+              className="h-14 w-auto"
+            />
             <p className="mt-5 max-w-sm text-[15px] font-light leading-relaxed text-cream/70 md:text-base">
               A faith companion for the way we actually live today. Scholars determine the truth. AI and human
               creators determine the format.
@@ -61,6 +69,8 @@ export default function Footer() {
           © 2026 TaqwaaForever - A Barakah Business Communications Pvt Ltd Venture. All rights reserved.
         </div>
       </div>
+
+      {pathname === "/" ? <DomeSkyline /> : null}
 
       <div
         aria-hidden="true"

@@ -8,6 +8,7 @@ import ParticleField from "@/components/ParticleField";
 import Motion from "@/components/Motion";
 import Rail from "@/components/Rail";
 import PauseAnimation from "@/components/PauseAnimation";
+import IslamicBackground from "@/components/IslamicBackground";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
     template: "%s — Taqwaa Forever",
   },
   description: "Taqwaa Forever",
+  icons: { icon: "/logo-1.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
 
+        <IslamicBackground />
         <ParticleField />
         <PauseAnimation />
 

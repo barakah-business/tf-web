@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 const ARABIC_INDIC = "٠١٢٣٤٥٦٧٨٩";
@@ -86,9 +87,7 @@ export default function Loader() {
       className="fixed inset-0 z-[100] flex items-end justify-between bg-deep px-6 pb-8 md:px-12 md:pb-10"
       style={{ backgroundColor: "#020A08" }}
     >
-      <div className="font-display text-2xl font-light tracking-wide text-cream md:text-3xl">
-        Taqwaa<span className="italic text-gold">Forever</span>
-      </div>
+      <Image src="/logo.png" alt="" width={3600} height={1398} className="h-12 w-auto md:h-14" />
       <span
         ref={countRef}
         lang="ar"

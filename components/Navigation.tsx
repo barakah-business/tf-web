@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 export const NAV_LINKS = [
@@ -103,7 +104,7 @@ export default function Navigation() {
             className="flex min-h-11 items-center font-display text-xl font-light text-cream md:text-2xl"
             aria-label="TaqwaaForever home"
           >
-            Taqwaa<span className="italic text-gold">Forever</span>
+            <Image src="/logo.png" alt="" width={3600} height={1398} priority className="h-10 w-auto md:h-11" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 min-[1400px]:flex">

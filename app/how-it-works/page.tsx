@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
 
 export const metadata: Metadata = { title: "How It Works" };
@@ -86,11 +87,8 @@ function ChatPreview() {
       style={{ backgroundColor: "#0A1F17" }}
     >
       <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4" style={{ backgroundColor: "#0B2E23" }}>
-        <span
-          aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold font-display text-xl font-light text-deep"
-        >
-          T
+        <span aria-hidden="true" className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gold">
+          <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
         </span>
         <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
           <span className="font-medium">TaqwaaForever</span>

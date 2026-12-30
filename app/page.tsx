@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import { Rosette, ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
 const WHATSAPP_URL = "https://wa.me/0000000000";
 
 /** Hero brand name: always sharp and visible, normal tracking. */
@@ -95,7 +97,13 @@ export default function Home() {
         style={{ height: "220vh" }}
       >
         <div data-pinned-inner className="pinned-sticky flex flex-col items-center justify-center px-5 md:px-10">
-          <div data-hero-fade className="flex w-full max-w-4xl flex-col items-center text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[36%] z-0 -translate-x-1/2 -translate-y-1/2"
+          >
+            <Rosette className="h-[30rem] w-[30rem] max-w-[92vw] md:h-[36rem] md:w-[36rem]" />
+          </div>
+          <div data-hero-fade className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
             <BrandGather />
             <div className="mt-8 max-w-3xl">
               <Headline text="Faith, one message away" accent="Faith" />
@@ -143,11 +151,8 @@ export default function Home() {
             style={{ backgroundColor: "#0A1F17" }}
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4" style={{ backgroundColor: "#0B2E23" }}>
-              <span
-                aria-hidden="true"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold font-display text-xl font-light text-deep"
-              >
-                T
+              <span aria-hidden="true" className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gold">
+                <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
               </span>
               <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
                 <span className="font-medium">TaqwaaForever</span>
@@ -203,6 +208,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ArchDivider />
 
       {/* 2 — Pinned: Why TaqwaaForever (crescent, text left) */}
       <PinnedShell shape={1} rail="Why TaqwaaForever" textSide="left">
@@ -261,6 +268,8 @@ export default function Home() {
         </div>
       </PinnedShell>
 
+      <ArchDivider />
+
       {/* Scholar validation statement (dome held) */}
       <section
         data-shape={3}
@@ -287,7 +296,10 @@ export default function Home() {
         data-rail="Lantern"
         className="relative flex min-h-[100svh] items-center overflow-hidden px-5 py-28 md:px-10"
       >
-        <div className="mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0">
+          <ClosingLanterns />
+        </div>
+        <div className="relative z-10 mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] lg:pt-0">
             <Headline as="h2" text="Faith, once carried only in mosques and texts, is now a conversation away." accent="conversation" />
             <Rise className="mt-12">
