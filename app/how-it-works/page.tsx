@@ -13,7 +13,7 @@ const STEPS = [
   {
     number: "01",
     title: "Start on WhatsApp",
-    text: "No app to download. No account to create. Simply message TaqwaaForever on WhatsApp and begin.",
+    text: "No app to download. No account to create. Simply message TaqwaForever on WhatsApp and begin.",
   },
   {
     number: "02",
@@ -91,7 +91,7 @@ function ChatPreview() {
           <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
         </span>
         <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
-          <span className="font-medium">TaqwaaForever</span>
+          <span className="font-medium">TaqwaForever</span>
           <span className="flex items-center gap-1.5 text-sm font-light text-cream/75">
             <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald" />
             — online

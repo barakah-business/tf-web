@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
 import WordStrip from "@/components/WordStrip";
 
-export const metadata = pageMetadata("/partners", "Build a Legacy of Faith. Create Lasting Impact as the exclusive TaqwaaForever City Partner in your city.", "City Partners");
+export const metadata = pageMetadata("/partners", "Build a Legacy of Faith. Create Lasting Impact as the exclusive TaqwaForever City Partner in your city.", "City Partners");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
@@ -112,7 +112,7 @@ export default function PartnersPage() {
             <Headline text="Build a Legacy of Faith. Create Lasting Impact." accent="Legacy" />
             <Divider className="mt-8 w-24" />
             <ScrubParagraph
-              text="More than a business — a mission with purpose. Become the exclusive TaqwaaForever City Partner and help build a trusted digital community that serves people for years to come."
+              text="More than a business — a mission with purpose. Become the exclusive TaqwaForever City Partner and help build a trusted digital community that serves people for years to come."
               className="mt-8 max-w-md"
             />
           </div>
@@ -130,7 +130,7 @@ export default function PartnersPage() {
           className="max-w-md"
         />
         <ScrubParagraph
-          text="TaqwaaForever was created with a simple yet powerful vision — to use technology, artificial intelligence, and authentic content to help people strengthen their connection with faith, learn every day, support one another, and build stronger communities."
+          text="TaqwaForever was created with a simple yet powerful vision — to use technology, artificial intelligence, and authentic content to help people strengthen their connection with faith, learn every day, support one another, and build stronger communities."
           className="mt-6 max-w-md"
         />
         <ScrubParagraph text="Today, you have the opportunity to become part of that vision." className="mt-6 max-w-md" />
@@ -144,10 +144,10 @@ export default function PartnersPage() {
       {/* Pinned: Your Role (lantern, text right) */}
       <PinnedBlock shape={4} rail="Your Role" textSide="right">
         <Label className="mb-6">Your Role</Label>
-        <Headline as="h2" text="Become the Exclusive TaqwaaForever City Partner" accent="Exclusive" />
+        <Headline as="h2" text="Become the Exclusive TaqwaForever City Partner" accent="Exclusive" />
         <Divider className="mt-8 w-24" />
         <ScrubParagraph
-          text="As a TaqwaaForever City Partner, you won't simply represent a technology platform — you will help establish a digital ecosystem that serves individuals, families, community organizations, educators, scholars, merchants, and service providers across your city."
+          text="As a TaqwaForever City Partner, you won't simply represent a technology platform — you will help establish a digital ecosystem that serves individuals, families, community organizations, educators, scholars, merchants, and service providers across your city."
           className="mt-8 max-w-md"
         />
         <ScrubParagraph
@@ -156,10 +156,10 @@ export default function PartnersPage() {
         />
       </PinnedBlock>
 
-      {/* Why TaqwaaForever */}
-      <section data-rail="Why TaqwaaForever" className="relative px-5 py-24 md:px-10 md:py-32">
+      {/* Why TaqwaForever */}
+      <section data-rail="Why TaqwaForever" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1600px]">
-          <Label className="mb-6">Why TaqwaaForever</Label>
+          <Label className="mb-6">Why TaqwaForever</Label>
           <Headline as="h2" text="One intelligent platform. Built for long-term community impact." accent="platform" />
           <div className="mt-14 max-w-5xl">
             <PhraseRows items={WHY_ITEMS} />
@@ -171,7 +171,7 @@ export default function PartnersPage() {
       <PinnedBlock shape={5} rail="A Meaningful Opportunity" textSide="left">
         <Label className="mb-6">A Meaningful Opportunity</Label>
         <ScrubParagraph
-          text="Every generation is presented with opportunities to contribute to something greater than themselves. TaqwaaForever is an invitation to help build a platform that encourages learning, strengthens values, supports communities, and creates opportunities for local organizations and businesses to thrive together."
+          text="Every generation is presented with opportunities to contribute to something greater than themselves. TaqwaForever is an invitation to help build a platform that encourages learning, strengthens values, supports communities, and creates opportunities for local organizations and businesses to thrive together."
           className="max-w-md"
         />
         <ScrubParagraph
@@ -209,7 +209,7 @@ export default function PartnersPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="max-w-3xl">
             <Label className="mb-6">Exclusive Leadership in Your City</Label>
-            <ScrubParagraph text="Every TaqwaaForever City Partner receives an exclusive territory to develop the TaqwaaForever ecosystem within their city. You will have the opportunity to build local partnerships, engage community organizations, support merchants, and expand the platform with the assistance of Zone Partners and a structured growth network." />
+            <ScrubParagraph text="Every TaqwaForever City Partner receives an exclusive territory to develop the TaqwaForever ecosystem within their city. You will have the opportunity to build local partnerships, engage community organizations, support merchants, and expand the platform with the assistance of Zone Partners and a structured growth network." />
             <ScrubParagraph text="Together, we can build a trusted digital community that serves people for years to come." className="mt-6" />
           </div>
         </div>
@@ -227,7 +227,7 @@ export default function PartnersPage() {
             ))}
           </div>
           <ScrubParagraph
-            text="TaqwaaForever brings these together by combining technology, service, and community-building into one shared mission. If you believe technology can be used to create positive impact while building a sustainable business, TaqwaaForever is designed for people like you."
+            text="TaqwaForever brings these together by combining technology, service, and community-building into one shared mission. If you believe technology can be used to create positive impact while building a sustainable business, TaqwaForever is designed for people like you."
             className="mt-10 max-w-3xl"
           />
         </div>
@@ -271,7 +271,7 @@ export default function PartnersPage() {
             className="mx-auto mt-8 max-w-2xl text-left"
           />
           <p data-reveal="rise" className="mt-8 font-display text-2xl font-light italic text-goldlight">
-            Your city could be the next chapter in the TaqwaaForever journey.
+            Your city could be the next chapter in the TaqwaForever journey.
           </p>
           <Rise className="mt-12">
             <GoldButton href={WHATSAPP_URL}>Connect on WhatsApp</GoldButton>

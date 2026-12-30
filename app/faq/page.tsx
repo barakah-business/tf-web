@@ -15,7 +15,7 @@ const faqJsonLd = {
   ),
 };
 
-export const metadata = pageMetadata("/faq", "Frequently asked questions about TaqwaaForever on WhatsApp — app, AI content, schools of thought, privacy and membership.", "FAQ");
+export const metadata = pageMetadata("/faq", "Frequently asked questions about TaqwaForever on WhatsApp — app, AI content, schools of thought, privacy and membership.", "FAQ");
 
 export default function FaqPage() {
   return (

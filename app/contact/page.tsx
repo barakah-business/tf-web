@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Headline, Label, Divider } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata = pageMetadata("/contact", "Contact TaqwaaForever: general inquiries, scholars and contributors, media and press, WhatsApp, or the contact form.", "Contact");
+export const metadata = pageMetadata("/contact", "Contact TaqwaForever: general inquiries, scholars and contributors, media and press, WhatsApp, or the contact form.", "Contact");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
@@ -82,10 +82,10 @@ export default function ContactPage() {
       </section>
 
       {/* Closing statement */}
-      <section data-rail="TaqwaaForever" className="relative px-5 py-24 text-center md:px-10 md:py-32">
+      <section data-rail="TaqwaForever" className="relative px-5 py-24 text-center md:px-10 md:py-32">
         <div className="mx-auto max-w-3xl">
           <p data-reveal="rise" className="font-display text-4xl font-light text-cream md:text-5xl">
-            Taqwaa<span className="italic text-gold">Forever</span>
+            Taqwa<span className="italic text-gold">Forever</span>
           </p>
           <p data-reveal="rise" className="mt-8 text-base font-light leading-relaxed text-cream/85 md:text-lg">
             A faith companion for the way we actually live today. Mashallah.

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TaqwaaForever",
-    short_name: "TaqwaaForever",
+    name: "TaqwaForever",
+    short_name: "TaqwaForever",
     description: "Faith companion powered by AI for personalized daily guidance on WhatsApp.",
     start_url: "/",
     display: "standalone",

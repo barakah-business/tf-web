@@ -83,7 +83,7 @@ export default function AboutPage() {
             <Headline text="Carrying timeless wisdom into daily life." accent="wisdom" />
             <Divider className="mt-8 w-24" />
             <ScrubParagraph
-              text="In a world filled with constant distractions, challenges, and uncertainty, TaqwaaForever was created to reconnect every Muslim on WhatsApp with the eternal wisdom of Islam, inspiring hearts, nurturing faith, and guiding every step toward a life of purpose, peace, and closeness to Allah."
+              text="In a world filled with constant distractions, challenges, and uncertainty, TaqwaForever was created to reconnect every Muslim on WhatsApp with the eternal wisdom of Islam, inspiring hearts, nurturing faith, and guiding every step toward a life of purpose, peace, and closeness to Allah."
               className="mt-8 max-w-md"
             />
           </div>
@@ -98,12 +98,12 @@ export default function AboutPage() {
         <Label className="mb-6">Our Story</Label>
         <Headline
           as="h2"
-          text="TaqwaaForever was created with a vision to connect everyone with the wisdom and knowledge of faith — to help them face each day with more confidence and belief."
+          text="TaqwaForever was created with a vision to connect everyone with the wisdom and knowledge of faith — to help them face each day with more confidence and belief."
           accent="vision"
         />
         <Divider className="mt-8 w-24" />
         <ScrubParagraph
-          text="From students to employees, from professionals to top-level executives, from an ordinary person to a business tycoon — life throws its own challenges every single day. TaqwaaForever envisions being the scholar-vetted, Qur'an and Hadith solution source, delivered through its AI companion, for each and every user."
+          text="From students to employees, from professionals to top-level executives, from an ordinary person to a business tycoon — life throws its own challenges every single day. TaqwaForever envisions being the scholar-vetted, Qur'an and Hadith solution source, delivered through its AI companion, for each and every user."
           className="mt-8 max-w-md"
         />
       </PinnedSection>

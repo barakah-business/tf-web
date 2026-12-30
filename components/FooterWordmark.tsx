@@ -27,8 +27,8 @@ function Names({ fill }: { fill: string }) {
       <text x="600" y="200" textAnchor="middle" direction="rtl" lang="ar" style={{ fontFamily: "var(--font-arabic)", fontSize: 130 }}>
         تقوى
       </text>
-      <text x="50" y="455" textLength="1100" lengthAdjust="spacing" style={{ fontFamily: "var(--font-display)", fontSize: 230, fontWeight: 400 }}>
-        TAQWAA
+      <text x="600" y="455" textAnchor="middle" style={{ fontFamily: "var(--font-display)", fontSize: 320, fontWeight: 400 }}>
+        TAQWA
       </text>
     </g>
   );

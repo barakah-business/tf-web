@@ -41,19 +41,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: DEFAULT_TITLE,
-    template: "%s | TaqwaaForever",
+    template: "%s | TaqwaForever",
   },
   description: DEFAULT_DESCRIPTION,
-  applicationName: "TaqwaaForever",
+  applicationName: "TaqwaForever",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "TaqwaaForever",
+    siteName: "TaqwaForever",
     locale: "en",
     url: SITE_URL,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "TaqwaaForever" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "TaqwaForever" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -69,7 +69,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "TaqwaaForever",
+      name: "TaqwaForever",
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       contactPoint: {
@@ -82,7 +82,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "TaqwaaForever",
+      name: "TaqwaForever",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
     },

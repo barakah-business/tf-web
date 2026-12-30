@@ -102,7 +102,7 @@ export default function Navigation() {
           <Link
             href="/"
             className="flex min-h-11 items-center font-display text-xl font-light text-cream md:text-2xl"
-            aria-label="TaqwaaForever home"
+            aria-label="TaqwaForever home"
           >
             <Image src="/logo.png" alt="" width={3600} height={1398} priority className="h-10 w-auto md:h-11" />
           </Link>

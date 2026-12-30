@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Headline, Label, Divider, ScrubParagraph, AddPlaceholder } from "@/components/ui";
 
-export const metadata = pageMetadata("/scholar-council", "Trust that is structural: scholar-vetted source material and a five-layer pipeline behind every TaqwaaForever answer.", "Scholar Council & Trust");
+export const metadata = pageMetadata("/scholar-council", "Trust that is structural: scholar-vetted source material and a five-layer pipeline behind every TaqwaForever answer.", "Scholar Council & Trust");
 
 const IMAGE_URL = "https://images.hostinger.com/54c1da46-ef47-4cb2-9b98-54b6df955eb5.png";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
@@ -198,7 +198,7 @@ export default function ScholarCouncilPage() {
           <div className="max-w-3xl">
             <Label className="mb-6">What This Means for You</Label>
             <ScrubParagraph
-              text="When TaqwaaForever explains the significance of Ramadan, reflects on a verse from the Qur'an, or tells a story about patience drawn from the lives of the Prophets, that content has already been reviewed and approved by a qualified scholar — before AI ever delivered it to you."
+              text="When TaqwaForever explains the significance of Ramadan, reflects on a verse from the Qur'an, or tells a story about patience drawn from the lives of the Prophets, that content has already been reviewed and approved by a qualified scholar — before AI ever delivered it to you."
             />
           </div>
 

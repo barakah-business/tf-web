@@ -11,11 +11,11 @@ export const metadata = pageMetadata("", "Faith companion powered by AI for pers
 function BrandGather() {
   return (
     <p
-      aria-label="TaqwaaForever"
+      aria-label="TaqwaForever"
       className="text-center font-display font-light uppercase tracking-[0.02em] text-cream"
       style={{ fontSize: "clamp(1.6rem, 4.5vw, 3.4rem)", lineHeight: 1.15 }}
     >
-      TaqwaaForever
+      TaqwaForever
     </p>
   );
 }
@@ -62,7 +62,7 @@ const STEPS = [
   {
     number: "01",
     title: "Message on WhatsApp",
-    text: "Say salaam to TaqwaaForever — no app, no account.",
+    text: "Say salaam to TaqwaForever — no app, no account.",
   },
   {
     number: "02",
@@ -89,7 +89,7 @@ export default function Home() {
             </div>
             <Rise className="mt-8 font-display text-2xl font-light italic text-goldlight md:text-3xl">Your Faith Companion, One Message Away!</Rise>
             <p className="mx-auto mt-6 max-w-xl text-center text-[15px] font-light leading-relaxed text-cream/85 md:text-base">
-              TaqwaaForever is a faith companion powered by AI for personalized daily guidance — delivered straight to your WhatsApp.
+              TaqwaForever is a faith companion powered by AI for personalized daily guidance — delivered straight to your WhatsApp.
               Scholar-validated wisdom from the Qur&apos;an and authentic Hadith, shaped for real life.
             </p>
             <div data-hero-cta>
@@ -127,7 +127,7 @@ export default function Home() {
                   <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
                 </span>
                 <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
-                  <span className="font-medium">TaqwaaForever</span>
+                  <span className="font-medium">TaqwaForever</span>
                   <span className="flex items-center gap-1.5 text-sm font-light text-cream/75">
                     <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald" />— online
                   </span>
@@ -175,16 +175,16 @@ export default function Home() {
 
       <ArchDivider />
 
-      {/* 2 — Pinned: Why TaqwaaForever (crescent, text left) */}
-      <PinnedShell shape={1} rail="Why TaqwaaForever" textSide="left">
+      {/* 2 — Pinned: Why TaqwaForever (crescent, text left) */}
+      <PinnedShell shape={1} rail="Why TaqwaForever" textSide="left">
         <Rise className="mb-6 flex items-baseline gap-4">
           <span className="font-display text-3xl font-light italic text-gold">I.</span>
-          <Label className="mb-0">Why TaqwaaForever</Label>
+          <Label className="mb-0">Why TaqwaForever</Label>
         </Rise>
         <Headline as="h2" text="Wisdom for wherever life is testing you." accent="Wisdom" />
         <Divider className="mt-8 w-24" />
         <ScrubParagraph
-          text="In today’s stressful and competitive age, everyone — from students to executives, from an ordinary person to a business tycoon — faces challenges every single day. TaqwaaForever brings the wisdom of faith to wherever life is currently testing you, through a companion that’s always one message away."
+          text="In today’s stressful and competitive age, everyone — from students to executives, from an ordinary person to a business tycoon — faces challenges every single day. TaqwaForever brings the wisdom of faith to wherever life is currently testing you, through a companion that’s always one message away."
           className="mt-8 max-w-md"
         />
       </PinnedShell>
@@ -198,7 +198,7 @@ export default function Home() {
         <Headline as="h2" text="Real-life storytelling — helpful, not preachy." accent="preachy" />
         <Divider className="mt-8 w-24" />
         <ScrubParagraph
-          text="TaqwaaForever’s content is different from the devotional content already available online. It’s real-life storytelling — knowledgeable, usable, relatable to whatever you’re actually facing today. Helpful and guided, never preachy."
+          text="TaqwaForever’s content is different from the devotional content already available online. It’s real-life storytelling — knowledgeable, usable, relatable to whatever you’re actually facing today. Helpful and guided, never preachy."
           className="mt-8 max-w-md"
         />
         <Rise className="mt-10">

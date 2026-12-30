@@ -26,7 +26,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
-            <Image src="/logo.png" alt="TaqwaaForever" width={3600} height={1398} className="h-14 w-auto" />
+            <Image src="/logo.png" alt="TaqwaForever" width={3600} height={1398} className="h-14 w-auto" />
             <p className="mt-5 max-w-sm text-[15px] font-light leading-relaxed text-cream/70 md:text-base">
               A faith companion for the way we actually live today. Scholars determine the truth. AI and human creators determine the format.
             </p>
@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 border-t border-gold/10 py-6 text-base text-cream/75">
-          © 2026 TaqwaaForever - A Barakah Business Communications Pvt Ltd Venture. All rights reserved.
+          © 2026 TaqwaForever - A Barakah Business Communications Pvt Ltd Venture. All rights reserved.
         </div>
       </div>
 

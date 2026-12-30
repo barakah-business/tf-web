@@ -96,7 +96,7 @@ export default function InvestorsPage() {
             <Headline text="Be part of something bigger than a business." accent="bigger" />
             <Divider className="mt-8 w-24" />
             <p data-reveal="rise" className="mt-8 max-w-md text-[15px] font-light leading-relaxed text-cream/80 md:text-base">
-              TaqwaaForever is building the future of Islamic digital companionship by combining timeless Islamic
+              TaqwaForever is building the future of Islamic digital companionship by combining timeless Islamic
               wisdom with the convenience of WhatsApp, helping Muslims strengthen their connection with faith every
               day.
             </p>
@@ -128,7 +128,7 @@ export default function InvestorsPage() {
           <Headline as="h2" text="A category with no direct competitor. Alhamdulillah." accent="competitor" />
           <p data-reveal="rise" className="mt-8 max-w-2xl text-base font-light leading-relaxed text-cream/80 md:text-lg">
             There is currently no WhatsApp-native, scholar-validated, AI-powered Islamic spiritual companion
-            operating at scale — anywhere. TaqwaaForever is positioned to define this category before anyone else
+            operating at scale — anywhere. TaqwaForever is positioned to define this category before anyone else
             enters it.
           </p>
 
