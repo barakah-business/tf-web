@@ -3,19 +3,60 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import * as THREE from "three";
-import { generateShape, SHAPE_GLOW, type ShapeIndex } from "@/lib/shapes";
+import {
+  generateShape,
+  loadShapeData,
+  readParticleTheme,
+  type ParticleTheme,
+  type RgbTriplet,
+  type ShapeIndex,
+} from "@/lib/shapes";
 
 const ROUTE_SHAPE: Record<string, ShapeIndex> = {
   "/": 0,
   "/about": 1,
-  "/how-it-works": 2,
+  "/how-it-works": 0,
   "/scholar-council": 2,
-  "/membership": 4,
-  "/faq": 0,
-  "/partners": 1,
-  "/investors": 2,
-  "/contact": 3,
+  "/membership": 0,
+  "/faq": 1,
+  "/partners": 3,
+  "/investors": 0,
+  "/contact": 4,
 };
+
+const ROUTE_SIDE: Record<string, "center" | "left" | "right"> = {
+  "/": "center",
+  "/about": "left",
+  "/how-it-works": "left",
+  "/scholar-council": "left",
+  "/membership": "left",
+  "/faq": "left",
+  "/partners": "left",
+  "/investors": "left",
+  "/contact": "center",
+};
+
+/**
+ * Converts a `0..255` sRGB triplet into a Three.js `Vector3` (`0..1`) without linear-space
+ * conversion, matching `ShaderMaterial`'s direct sRGB `gl_FragColor` output.
+ *
+ * @param rgb - Source RGB triplet (`0..255`).
+ * @returns Normalized sRGB `Vector3`.
+ */
+function rgbToSrgbVec3(rgb: RgbTriplet): THREE.Vector3 {
+  return new THREE.Vector3(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+}
+
+/**
+ * Compares two RGB triplets for exact channel equality.
+ *
+ * @param a - First RGB triplet.
+ * @param b - Second RGB triplet.
+ * @returns `true` if all three channels match.
+ */
+function rgbEqual(a: RgbTriplet, b: RgbTriplet): boolean {
+  return a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+}
 
 const VERT = /* glsl */ `
 attribute vec3 aP0;
@@ -32,14 +73,17 @@ uniform float uTime;
 uniform float uPixelRatio;
 uniform vec3 uMouse;
 uniform float uBold;
+uniform vec3 uColorPrimary;
+uniform vec3 uColorHighlight;
+uniform vec3 uColorAccent;
+uniform float uLoadFade;
 
 varying float vAlpha;
 varying vec3 vColor;
 varying float vBright;
 
 vec3 shapePos(float idx) {
-  // Modulo 5 so morph values can keep rising past the lantern and wrap
-  // back to the crescent (pages with more steps than shapes repeat the cycle).
+  // Modulo 5 so morph values wrap cleanly across the five shapes.
   float m = mod(idx, 5.0);
   if (m < 0.5) return aP0;
   if (m < 1.5) return aP1;
@@ -61,13 +105,13 @@ void main() {
   vec3 radial = normalize(pos + vec3(0.0001));
   pos += radial * sin(3.14159 * t) * 0.55;
 
-  // Gentle wobble
-  pos.x += sin(uTime * 0.6 + aPhase * 6.2831 + pos.y * 1.8) * 0.035;
-  pos.y += cos(uTime * 0.5 + aPhase * 4.7 + pos.x * 1.6) * 0.03;
-  pos.z += sin(uTime * 0.45 + aPhase * 9.4) * 0.03;
+  // Keep X/Y nearly locked so fine text & logo strokes stay razor sharp; breathe gently in Z
+  pos.x += sin(uTime * 0.6 + aPhase * 6.2831 + pos.y * 1.8) * 0.003;
+  pos.y += cos(uTime * 0.5 + aPhase * 4.7 + pos.x * 1.6) * 0.003;
+  pos.z += sin(uTime * 0.45 + aPhase * 9.4) * 0.012;
 
-  // Thicker strokes beside side-aligned content
-  pos.xy += vec2(sin(aPhase * 91.7), cos(aRand * 73.3)) * 0.05 * uBold;
+  // No lateral scatter beside side-aligned content so interior typography stays legible
+  pos.xy += vec2(0.0);
 
   // Cursor parts the cloud
   vec3 toP = pos - uMouse;
@@ -76,11 +120,7 @@ void main() {
   pos += normalize(toP + vec3(0.0001)) * influence * 0.38;
 
   // Twinkle
-  float twinkle = 0.72 + 0.28 * sin(uTime * (0.8 + aRand * 1.6) + aPhase * 40.0);
-
-  // Lantern flicker when the lantern shape is active (modulo for wrap-around cycles)
-  float lanternAmt = smoothstep(3.6, 4.0, mod(uMorph, 5.0));
-  float flicker = 1.0 + lanternAmt * 0.22 * sin(uTime * 11.0 + aPhase * 60.0) * sin(uTime * 5.3 + aPhase * 20.0);
+  float twinkle = 0.78 + 0.22 * sin(uTime * (0.8 + aRand * 1.6) + aPhase * 40.0);
 
   vec4 mv = modelViewMatrix * vec4(pos, 1.0);
 
@@ -88,23 +128,20 @@ void main() {
   float focal = abs(-mv.z - 9.0);
   float dof = exp(-focal * 0.22);
 
-  float size = (0.4 + aBright * 1.7) * twinkle * flicker;
-  gl_PointSize = clamp(size * (1.0 + 0.6 * uBold) * uPixelRatio * (20.0 / -mv.z), 1.0, 9.0 * uPixelRatio);
+  // Fine, crisp dust points so tiny interior typography & logos stay sharp
+  float size = (0.24 + aBright * 0.8) * twinkle;
+  gl_PointSize = clamp(size * (1.0 + 0.08 * uBold) * uPixelRatio * (18.0 / -mv.z), 1.0, 3.6 * uPixelRatio);
   gl_Position = projectionMatrix * mv;
 
-  // Dim particles near the centre of the screen so they stay behind text.
+  // Gentle dimming near the centre of the screen so the hero shape stays visible yet behind text.
   vec2 ndc = gl_Position.xy / max(gl_Position.w, 0.0001);
   float centerDim = smoothstep(1.05, 0.15, length(vec2(ndc.x * 0.75, ndc.y)));
 
-  // Mostly warm gold dust, a minority emerald, bright motes in light gold
-  vec3 gold = vec3(0.85, 0.70, 0.42);
-  vec3 lightGold = vec3(0.95, 0.86, 0.65);
-  vec3 emerald = vec3(0.18, 0.65, 0.48);
-  vec3 col = aRand < 0.06 ? emerald : gold;
-  col = mix(col, lightGold, clamp(aBright, 0.0, 1.0) * 0.8);
+  vec3 col = aRand < 0.06 ? uColorAccent : uColorPrimary;
+  col = mix(col, uColorHighlight, clamp(aBright, 0.0, 1.0) * 0.85);
 
-  vColor = col * (0.5 + 0.4 * dof) * flicker * (1.0 + influence * 0.9);
-  vAlpha = (0.08 + 0.3 * dof) * twinkle * (0.5 + aBright * 0.8) * (1.0 + influence * 1.2) * mix(1.0, 0.45, centerDim * (1.0 - uBold)) * (1.0 + 1.2 * uBold);
+  vColor = col * (0.82 + 0.45 * dof) * (1.0 + influence * 0.9);
+  vAlpha = uLoadFade * (0.24 + 0.42 * dof) * twinkle * (0.65 + aBright * 0.8) * (1.0 + influence * 1.1) * mix(1.0, 0.78, centerDim * (1.0 - uBold)) * (1.0 + 0.5 * uBold);
   vBright = aBright + influence;
 }
 `;
@@ -118,8 +155,8 @@ varying float vBright;
 void main() {
   vec2 uv = gl_PointCoord - 0.5;
   float d = length(uv);
-  float disc = smoothstep(0.5, 0.05, d);
-  float alpha = disc * vAlpha * 0.6;
+  float disc = smoothstep(0.5, 0.08, d);
+  float alpha = disc * vAlpha * 0.82;
   if (alpha < 0.003) discard;
   gl_FragColor = vec4(vColor, alpha);
 }
@@ -129,15 +166,28 @@ export default function ParticleField() {
   const mountRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const initialShape = ROUTE_SHAPE[pathname ?? "/"] ?? 0;
-  const stateRef = useRef<{ morph: number; target: number }>({ morph: initialShape, target: initialShape });
+  const stateRef = useRef<{
+    morph: number;
+    target: number;
+    routeShape: ShapeIndex;
+    routeSide: "center" | "left" | "right";
+  }>({
+    morph: initialShape,
+    target: initialShape,
+    routeShape: initialShape,
+    routeSide: ROUTE_SIDE[pathname ?? "/"] ?? "left",
+  });
   const shapeKey = pathname ?? "/";
 
-  // Route change: start the new page's shape from the previous one (morphs across pages)
+  // Route change: update the authoritative target shape & side so the particle cloud
+  // smoothly morphs and glides to the new page's hero (hidden cached routes are filtered out).
   useEffect(() => {
-    const el = document.querySelector<HTMLElement>("[data-shape]");
-    const first = el ? Number(el.dataset.shape || initialShape) : initialShape;
-    stateRef.current.target = first;
-  }, [shapeKey, initialShape]);
+    const nextShape = ROUTE_SHAPE[shapeKey] ?? 0;
+    const nextSide = ROUTE_SIDE[shapeKey] ?? "left";
+    stateRef.current.routeShape = nextShape;
+    stateRef.current.routeSide = nextSide;
+    stateRef.current.target = nextShape;
+  }, [shapeKey]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -183,12 +233,18 @@ export default function ParticleField() {
     geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
     geo.setAttribute("aBright", new THREE.BufferAttribute(brights, 1));
 
+    let activeTheme: ParticleTheme = readParticleTheme();
+
     const uniforms = {
       uMorph: { value: stateRef.current.morph },
       uTime: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) },
       uMouse: { value: new THREE.Vector3(999, 999, 0) },
       uBold: { value: 0 },
+      uColorPrimary: { value: rgbToSrgbVec3(activeTheme.primary) },
+      uColorHighlight: { value: rgbToSrgbVec3(activeTheme.highlight) },
+      uColorAccent: { value: rgbToSrgbVec3(activeTheme.accent) },
+      uLoadFade: { value: 0.0 },
     };
 
     const mat = new THREE.ShaderMaterial({
@@ -226,33 +282,42 @@ export default function ParticleField() {
       mouse.ty = -((e.clientY / window.innerHeight) * 2 - 1);
     };
     window.addEventListener("mousemove", onMouse, { passive: true });
-    window.addEventListener("mouseout", () => {
+    const onMouseOut = () => {
       uniforms.uMouse.value.set(999, 999, 0);
-    });
+    };
+    window.addEventListener("mouseout", onMouseOut);
 
     // Where the shape sits, from the active section's data-text-side:
     // desktop — opposite the text (or centred above it); phones — above the text.
     const desiredForSide = (side: string | undefined) => {
       if (!isDesktop()) return { x: 0, y: 1.35, s: 0.72 };
-      const x = 4.69 * camera.aspect * 0.48; // middle of the empty half
-      const sc = Math.min(1.15, x / 2.8);
+      const x = 4.69 * camera.aspect * 0.5; // centred cleanly in the empty half
+      const sc = Math.min(1.05, x / 3.0);
       if (side === "right") return { x: -x, y: 0, s: sc };
       if (side === "left") return { x, y: 0, s: sc };
       return { x: 0, y: 0.1, s: 0.92 };
     };
     let desiredPos = desiredForSide(undefined);
 
-    // Morph target from scroll: starts when next section top hits 130% viewport, ends at 20%
+    // Helper: exclude hidden/cached route sections (e.g. Next.js <Activity> display:none trees)
+    const visibleShapeSections = () =>
+      Array.from(document.querySelectorAll<HTMLElement>("[data-shape]")).filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      });
+
+    // Morph target from scroll: only starts once the next section actually enters view
+    // (top < 95% viewport height) so hero shapes stay 100% intact at scrollY = 0.
     const computeMorphState = (): { value: number; side: string | undefined } => {
-      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-shape]"));
-      if (sections.length === 0) return { value: stateRef.current.target, side: undefined };
+      const sections = visibleShapeSections();
+      if (sections.length === 0) return { value: stateRef.current.routeShape, side: stateRef.current.routeSide };
       const vh = window.innerHeight;
       let value = Number(sections[0].dataset?.shape || 0);
       let active: HTMLElement = sections[0];
       for (let i = 1; i < sections.length; i++) {
         const top = sections[i].getBoundingClientRect().top;
-        const p = Math.min(1, Math.max(0, (vh * 1.3 - top) / (vh * 1.1)));
-        if (p <= 0) break; // later sections not reached yet — stay on current shape
+        const p = Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.75)));
+        if (p <= 0) break; // later sections not in view yet — stay cleanly on current shape
         const prev = Number(sections[i - 1].dataset?.shape || 0);
         const cur = Number(sections[i].dataset?.shape || 0);
         value = prev + (cur - prev) * p;
@@ -262,9 +327,56 @@ export default function ParticleField() {
       return { value, side: active.dataset?.textSide };
     };
     stateRef.current.target = computeMorphState().value;
+    const activeInitialShape = (((Math.round(stateRef.current.target) % 5) + 5) % 5) as ShapeIndex;
 
     let lastGlowIdx = -1;
+    let loadFadeTarget = 0;
+    let lastThemeSyncAt = performance.now();
     const timer = new THREE.Timer();
+
+    /**
+     * Re-reads CSS particle color and glow variables, updating shader uniforms and
+     * invalidating `lastGlowIdx` if any glow tint changed.
+     *
+     * @returns `true` if either particle colors or glow tints changed.
+     */
+    const syncThemeFromCss = (): boolean => {
+      const nextTheme = readParticleTheme();
+      const colorsChanged =
+        !rgbEqual(nextTheme.primary, activeTheme.primary) ||
+        !rgbEqual(nextTheme.highlight, activeTheme.highlight) ||
+        !rgbEqual(nextTheme.accent, activeTheme.accent);
+      const glowsChanged = nextTheme.glows.some((g, i) => !rgbEqual(g, activeTheme.glows[i]));
+
+      if (!colorsChanged && !glowsChanged) {
+        return false;
+      }
+
+      if (colorsChanged) {
+        uniforms.uColorPrimary.value.set(
+          nextTheme.primary[0] / 255,
+          nextTheme.primary[1] / 255,
+          nextTheme.primary[2] / 255,
+        );
+        uniforms.uColorHighlight.value.set(
+          nextTheme.highlight[0] / 255,
+          nextTheme.highlight[1] / 255,
+          nextTheme.highlight[2] / 255,
+        );
+        uniforms.uColorAccent.value.set(
+          nextTheme.accent[0] / 255,
+          nextTheme.accent[1] / 255,
+          nextTheme.accent[2] / 255,
+        );
+      }
+
+      if (glowsChanged) {
+        lastGlowIdx = -1;
+      }
+
+      activeTheme = nextTheme;
+      return true;
+    };
 
     // Pause-animation control (components/PauseAnimation.tsx)
     let paused = false;
@@ -291,10 +403,11 @@ export default function ParticleField() {
       const dt = paused ? 0 : Math.min(timer.getDelta(), 0.05);
       const elapsed = paused ? pauseStartedAt - pausedTotal : timer.getElapsed() - pausedTotal;
 
+      const now = performance.now();
       const morphState = computeMorphState();
       stateRef.current.target = morphState.value;
       desiredPos = desiredForSide(morphState.side);
-      // Glide the shape to beside/above the active section's text
+      // Smoothly glide position and morph shape across both scroll and route transitions
       const kp = reduced ? 1 : 1 - Math.exp(-dt * 2.5);
       group.position.x += (desiredPos.x - group.position.x) * kp;
       group.position.y += (desiredPos.y - group.position.y) * kp;
@@ -302,24 +415,32 @@ export default function ParticleField() {
       group.scale.setScalar(nextScale);
       // Bold only while side-aligned content is in the middle of the screen
       const mid = window.innerHeight * 0.5;
-      const boldHere = Array.from(document.querySelectorAll<HTMLElement>("[data-shape]")).some((el) => {
+      const boldHere = visibleShapeSections().some((el) => {
         const r = el.getBoundingClientRect();
         return el.dataset.textSide !== "center" && r.top < mid && r.bottom > mid;
       });
       const boldTarget = boldHere ? (isDesktop() ? 1 : 0.3) : 0;
       uniforms.uBold.value += (boldTarget - uniforms.uBold.value) * kp;
-      // Smooth the scroll value so the morph glides (frame-rate independent lerp)
+      // Smooth the scroll/route value so the morph glides (frame-rate independent lerp)
       const k = reduced ? 1 : 1 - Math.exp(-dt * 3.2);
       stateRef.current.morph += (stateRef.current.target - stateRef.current.morph) * k;
       uniforms.uMorph.value = stateRef.current.morph;
       uniforms.uTime.value = reduced ? 0 : elapsed;
+
+      const kFade = reduced ? 1 : 1 - Math.exp(-dt * 8.0);
+      uniforms.uLoadFade.value += (loadFadeTarget - uniforms.uLoadFade.value) * kFade;
+
+      if (now - lastThemeSyncAt >= 500) {
+        lastThemeSyncAt = now;
+        syncThemeFromCss();
+      }
 
       // Glow tint follows the current shape
       const rawIdx = Math.round(stateRef.current.morph);
       const idx = ((rawIdx % 5) + 5) % 5;
       if (idx !== lastGlowIdx) {
         lastGlowIdx = idx;
-        const [r, g, b] = SHAPE_GLOW[idx];
+        const [r, g, b] = activeTheme.glows[idx];
         document.documentElement.style.setProperty("--glow", `${r}, ${g}, ${b}`);
       }
 
@@ -344,6 +465,87 @@ export default function ParticleField() {
       renderer.render(scene, camera);
     };
 
+    /**
+     * Handles DOM/style mutations that may alter `--particle-*` CSS custom properties,
+     * debounced so Next.js route-transition `<head>` updates don't trigger repeated
+     * `getComputedStyle` layout thrashing.
+     */
+    let themeDebounce = 0;
+    const onThemeMutation = () => {
+      if (!alive) return;
+      if (themeDebounce) return;
+      themeDebounce = window.setTimeout(() => {
+        themeDebounce = 0;
+        if (!alive) return;
+        const changed = syncThemeFromCss();
+        if (reduced && changed) {
+          renderFrame();
+        }
+      }, 150);
+    };
+
+    const rootObserver = new MutationObserver(onThemeMutation);
+    rootObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
+
+    const headObserver = new MutationObserver(onThemeMutation);
+    headObserver.observe(document.head, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      characterData: true,
+    });
+
+    const controller = new AbortController();
+
+    /**
+     * Fetches a binary shape asset and updates the corresponding geometry buffer attribute
+     * in place, revealing the particle cloud once the initially visible shape finishes.
+     *
+     * @param s - Shape index (`0` through `4`) to fetch.
+     */
+    const loadSingleShape = async (s: ShapeIndex): Promise<void> => {
+      try {
+        const data = await loadShapeData(s, count, controller.signal);
+        if (!alive || controller.signal.aborted) return;
+        const attr = geo.getAttribute(`aP${s}`) as THREE.BufferAttribute | undefined;
+        if (attr) {
+          (attr.array as Float32Array).set(data);
+          attr.needsUpdate = true;
+        }
+        if (s === activeInitialShape) {
+          loadFadeTarget = 1;
+        }
+        if (reduced) {
+          renderFrame();
+        }
+      } catch (err) {
+        if (controller.signal.aborted || (err instanceof DOMException && err.name === "AbortError")) {
+          return;
+        }
+        console.warn(`Failed to load shape ${s}, keeping fallback buffer:`, err);
+        if (s === activeInitialShape && alive) {
+          loadFadeTarget = 1;
+          if (reduced) {
+            renderFrame();
+          }
+        }
+      }
+    };
+
+    /**
+     * Prioritizes loading `activeInitialShape` first, then loads the remaining shapes in parallel.
+     */
+    const loadAllShapes = async (): Promise<void> => {
+      await loadSingleShape(activeInitialShape);
+      if (!alive || controller.signal.aborted) return;
+      const remaining = ([0, 1, 2, 3, 4] as ShapeIndex[]).filter((s) => s !== activeInitialShape);
+      await Promise.allSettled(remaining.map((s) => loadSingleShape(s)));
+    };
+    void loadAllShapes();
+
     if (reduced) {
       // Static single frame, no motion
       renderFrame();
@@ -358,15 +560,22 @@ export default function ParticleField() {
 
     return () => {
       alive = false;
+      controller.abort();
+      rootObserver.disconnect();
+      headObserver.disconnect();
+      if (themeDebounce) clearTimeout(themeDebounce);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouse);
+      window.removeEventListener("mouseout", onMouseOut);
       window.removeEventListener("tf:animation-pause", onPauseChange as EventListener);
       timer.dispose();
       geo.dispose();
       mat.dispose();
       renderer.dispose();
-      mount.removeChild(renderer.domElement);
+      if (renderer.domElement.parentNode === mount) {
+        mount.removeChild(renderer.domElement);
+      }
     };
     // Single canvas for the whole app lifetime; shape state handled via refs/DOM sections.
   }, []);

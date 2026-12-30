@@ -17,6 +17,9 @@ export const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+/**
+ * Fixed site header with primary desktop links, contextual WhatsApp CTA, and accessible mobile drawer.
+ */
 export default function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -101,7 +104,7 @@ export default function Navigation() {
         <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 md:h-20 md:px-10">
           <Link
             href="/"
-            className="flex min-h-11 items-center font-display text-xl font-light text-cream md:text-2xl"
+            className="flex min-h-11 items-center font-body text-xl font-light text-cream md:text-2xl"
             aria-label="TaqwaForever home"
           >
             <Image src="/logo.png" alt="" width={3600} height={1398} priority className="h-10 w-auto md:h-11" />
@@ -169,7 +172,7 @@ export default function Navigation() {
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={`flex min-h-11 items-center py-2 font-display text-4xl font-light transition-[opacity,transform] duration-500 ${
+              className={`flex min-h-11 items-center py-2 font-body text-4xl font-light transition-[opacity,transform] duration-500 ${
                 pathname === link.href ? "text-gold" : "text-cream"
               } ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
               style={{ transitionDelay: open ? `${i * 45}ms` : "0ms" }}

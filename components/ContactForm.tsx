@@ -30,6 +30,9 @@ function validate(fields: Fields): FieldErrors {
   return errors;
 }
 
+/**
+ * Client-side validated contact form submitting inquiries to `/api/contact`.
+ */
 export default function ContactForm() {
   const [fields, setFields] = useState<Fields>(INITIAL);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -84,7 +87,7 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div role="status" className="border border-gold/30 bg-gold/5 px-7 py-10">
-        <p className="font-display text-3xl font-light text-cream">Message sent</p>
+        <h3 className="font-display text-3xl font-light text-cream">Message sent</h3>
         <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
           Thank you — your message has been sent. We&apos;ll reply to the email address you gave.
         </p>

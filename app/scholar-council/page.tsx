@@ -99,6 +99,9 @@ function ScholarRow({ scholar, index }: { scholar: ScholarEntry; index: number }
   );
 }
 
+/**
+ * Scholar Council & Trust page explaining the five-layer scholarly validation pipeline and council directory.
+ */
 export default function ScholarCouncilPage() {
   return (
     <>
@@ -151,7 +154,7 @@ export default function ScholarCouncilPage() {
       {/* Statement */}
       <section data-rail="Scholars Determine the Truth" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-4xl text-center">
-          <blockquote className="font-display text-3xl font-light leading-snug text-cream md:text-5xl">
+          <blockquote className="font-body text-3xl font-light leading-snug text-cream md:text-5xl">
             Scholars determine the truth. AI determines the format.
           </blockquote>
           <ScrubParagraph

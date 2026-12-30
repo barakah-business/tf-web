@@ -67,6 +67,9 @@ function PinnedSection({ shape, rail, textSide, children }: { shape: number; rai
   );
 }
 
+/**
+ * About & Vision page presenting TaqwaForever's story, mission, terminology, and core values.
+ */
 export default function AboutPage() {
   return (
     <>
@@ -141,7 +144,7 @@ export default function AboutPage() {
           {WORD_MEANINGS.map((item) => (
             <div key={item.term}>
               <div data-reveal="rise" className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4">
-                <span className="w-32 shrink-0 font-display text-2xl font-light text-goldlight">{item.term}</span>
+                <h3 className="w-32 shrink-0 font-display text-2xl font-light text-goldlight">{item.term}</h3>
                 <p className="min-w-[220px] flex-1 text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{item.definition}</p>
               </div>
               <Divider />
@@ -159,13 +162,13 @@ export default function AboutPage() {
             {VALUES.map((value, i) => (
               <div key={i}>
                 <div data-reveal="rise" className="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between md:gap-10 md:py-8">
-                  <span className="flex items-baseline gap-5">
+                  <div className="flex items-baseline gap-5">
                     <span className="font-display text-xl font-light italic text-gold">{i + 1}</span>
-                    <span className="font-display text-2xl font-light leading-snug text-cream md:text-4xl">
+                    <h3 className="font-display text-2xl font-light leading-snug text-cream md:text-4xl">
                       {value.name}
                       {value.description ? " —" : ""}
-                    </span>
-                  </span>
+                    </h3>
+                  </div>
                   {value.description ? (
                     <p className="max-w-md text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{value.description}</p>
                   ) : null}

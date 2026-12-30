@@ -77,7 +77,7 @@ function PhraseRows({ items, large = false }: { items: string[]; large?: boolean
     <div className="grid gap-x-12 border-b border-gold/15 md:grid-cols-2">
       {items.map((item) => (
         <div key={item} data-reveal="rise" className="border-t border-gold/15 py-4">
-          <p className={large ? "font-display text-2xl font-light text-cream" : "font-light text-cream/85 md:text-lg"}>{item}</p>
+          <p className={large ? "font-body text-2xl font-light text-cream" : "font-light text-cream/85 md:text-lg"}>{item}</p>
         </div>
       ))}
     </div>
@@ -96,6 +96,9 @@ function FramedImage({ src, caption }: { src: string; caption: string }) {
   );
 }
 
+/**
+ * City Partners page presenting the TaqwaForever City Partner Program, commitment, and inquiry CTA.
+ */
 export default function PartnersPage() {
   return (
     <>
@@ -222,7 +225,7 @@ export default function PartnersPage() {
           <div className="max-w-3xl">
             {["Businesses — create income.", "Communities — create belonging.", "Purpose — creates legacy."].map((line) => (
               <div key={line} data-reveal="rise" className="border-t border-gold/15 py-5 last:border-b">
-                <p className="font-display text-3xl font-light text-cream md:text-4xl">{line}</p>
+                <p className="font-body text-3xl font-light text-cream md:text-4xl">{line}</p>
               </div>
             ))}
           </div>
@@ -237,9 +240,9 @@ export default function PartnersPage() {
       <section data-rail="Is This Opportunity for You?" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1600px]">
           <Label className="mb-6">Is This Opportunity for You?</Label>
-          <p data-reveal="rise" className="font-display text-2xl font-light italic text-goldlight md:text-3xl">
+          <h3 data-reveal="rise" className="font-display text-2xl font-light italic text-goldlight md:text-3xl">
             The City Partner Program is ideal for
-          </p>
+          </h3>
           <div className="mt-12 max-w-5xl">
             <PhraseRows items={IDEAL_FOR} large />
           </div>
@@ -270,7 +273,7 @@ export default function PartnersPage() {
             text="If you believe you can contribute to building a stronger, more connected faith-based community through technology, we would be delighted to learn more about you. Connect with our team on WhatsApp to discover how the City Partner Program works, discuss your city, and explore whether this opportunity is the right fit for you."
             className="mx-auto mt-8 max-w-2xl text-left"
           />
-          <p data-reveal="rise" className="mt-8 font-display text-2xl font-light italic text-goldlight">
+          <p data-reveal="rise" className="mt-8 font-body text-2xl font-light italic text-goldlight">
             Your city could be the next chapter in the TaqwaForever journey.
           </p>
           <Rise className="mt-12">

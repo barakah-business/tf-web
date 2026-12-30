@@ -7,13 +7,36 @@
   --color-gold: #d9b36c;
   --color-goldlight: #f2dca6;
   --color-emerald: #2fa67a;
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-body: var(--font-mulish), system-ui, sans-serif;
+  /* Single source of truth for site-wide typography: --font-display (headings) and --font-body (body text). */
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-lato), system-ui, sans-serif;
+  --font-sans: var(--font-body);
   --font-arabic: var(--font-amiri), serif;
 }
 
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
 :root {
-  --glow: 217, 179, 108;
+  /* Particle system palette & per-shape ambient glow tints (golden tones only) */
+  --particle-color-primary: #d9b36c;
+  --particle-color-highlight: #f2dca6;
+  --particle-color-accent: #c49645;
+  --particle-glow-0: 217, 179, 108;
+  --particle-glow-1: 235, 206, 142;
+  --particle-glow-2: 212, 168, 92;
+  --particle-glow-3: 242, 220, 166;
+  --particle-glow-4: 228, 188, 114;
+
+  --glow: var(--particle-glow-0);
 }
 
 html {
@@ -77,8 +100,8 @@ select:focus-visible,
 .h-display {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2rem, 4.2vw, 4rem);
-  line-height: 1.04;
+  font-size: clamp(1.8rem, 3.4vw, 3.15rem);
+  line-height: 1.08;
   letter-spacing: 0.01em;
 }
 

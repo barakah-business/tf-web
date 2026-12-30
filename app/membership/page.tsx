@@ -76,6 +76,7 @@ const PLANS: Plan[] = [
   },
 ];
 
+/** Renders an individual subscription plan tier card with price display and included benefits. */
 function PlanCard({ plan }: { plan: Plan }) {
   return (
     <article
@@ -92,7 +93,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       <h3 className="font-display text-3xl font-light leading-tight text-cream">{plan.name}</h3>
 
       <p className="label mt-8">Price</p>
-      <p className="mt-3 font-display text-5xl font-light leading-none text-cream">{plan.price}</p>
+      <div className="mt-3 font-display text-5xl font-light leading-none text-cream">{plan.price}</div>
 
       <p className="mx-auto mt-6 max-w-sm text-[15px] font-light leading-relaxed text-cream/75">{plan.description}</p>
 
@@ -113,6 +114,9 @@ function PlanCard({ plan }: { plan: Plan }) {
   );
 }
 
+/**
+ * Membership page displaying subscription plans, rationale, and membership terms.
+ */
 export default function MembershipPage() {
   return (
     <>
@@ -199,10 +203,13 @@ export default function MembershipPage() {
       >
         <div className="mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] lg:pt-0">
-            <Label className="mb-6">[ADD: closing label]</Label>
-            <Headline as="h2" text="[ADD: closing headline]" />
+            <Label className="mb-6">Begin Today</Label>
+            <Headline as="h2" text="Guidance shaped for your everyday life." accent="everyday" />
             <Divider className="mt-8 w-24" />
-            <ScrubParagraph text="[ADD: closing paragraph — to be provided]" className="mt-8 max-w-md" />
+            <ScrubParagraph
+              text="Start on WhatsApp with no app to install. Receive scholar-validated daily reflections rooted in the Qur'an and authentic Hadith whenever you need them."
+              className="mt-8 max-w-md"
+            />
             <Rise className="mt-10">
               <GoldButton href={WHATSAPP_URL}>Choose Your Path</GoldButton>
             </Rise>

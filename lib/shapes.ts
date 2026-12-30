@@ -1,9 +1,35 @@
-// Procedural point generators for the five decorative shapes.
-// Decorative art only — no people, animals, prophets or angels, and never sacred text.
+/**
+ * Shape metadata, CSS particle theme parsing, procedural fallback generators,
+ * and binary point-cloud loader for the five decorative Three.js shapes.
+ * Decorative art only — no people, animals, prophets or angels, and never sacred text.
+ */
 
-export const SHAPE_NAMES = ["Crescent & Lantern", "Tasbih", "Mihrab", "Mosque", "Fanous"] as const;
+export const SHAPE_NAMES = ["Mosque", "Islamic Chat", "Tasbih", "TaqwaForever App", "Crescent & Star"] as const;
 
 export type ShapeIndex = 0 | 1 | 2 | 3 | 4;
+
+/** RGB color channel triplet with integer values clamped to `0..255`. */
+export type RgbTriplet = [number, number, number];
+
+/** Runtime particle palette and per-shape ambient glow tints read from CSS custom properties. */
+export interface ParticleTheme {
+  /** Base gold particle color (`--particle-color-primary`). */
+  primary: RgbTriplet;
+  /** Highlight color for bright motes (`--particle-color-highlight`). */
+  highlight: RgbTriplet;
+  /** Accent particle color (`--particle-color-accent`). */
+  accent: RgbTriplet;
+  /** Per-shape `--glow` RGB triplets for shapes `0` through `4`. */
+  glows: [RgbTriplet, RgbTriplet, RgbTriplet, RgbTriplet, RgbTriplet];
+}
+
+const DEFAULT_PRIMARY: RgbTriplet = [217, 179, 108];
+const DEFAULT_HIGHLIGHT: RgbTriplet = [242, 220, 166];
+const DEFAULT_ACCENT: RgbTriplet = [196, 150, 69];
+
+const TFSH_MAGIC = [0x54, 0x46, 0x53, 0x48] as const;
+const TFSH_HEADER_BYTES = 16;
+const TFSH_VERSION = 1;
 
 type Pt = [number, number, number];
 
@@ -239,9 +265,16 @@ function sampler(strokes: Stroke[]): () => Pt {
   };
 }
 
-// 0 crescent with lantern, 1 tasbih, 2 mihrab with lamp, 3 mosque, 4 fanous
+// Fallback procedural generators retained for synchronous initialization / fetch errors
 const GENERATORS = [crescentStrokes(), tasbihStrokes(), mihrabStrokes(), mosqueStrokes(), fanous(0, 0.05, 1.3, 1.6)].map(sampler);
 
+/**
+ * Synchronously generates a fallback 3D point-cloud buffer for a given shape index.
+ *
+ * @param shape - Shape index (`0` through `4`).
+ * @param count - Number of particles to generate.
+ * @returns Interleaved `[x, y, z, ...]` coordinates of length `count * 3`.
+ */
 export function generateShape(shape: ShapeIndex, count: number): Float32Array {
   const out = new Float32Array(count * 3);
   const gen = GENERATORS[shape];
@@ -256,11 +289,287 @@ export function generateShape(shape: ShapeIndex, count: number): Float32Array {
   return out;
 }
 
-// Per-shape background glow tint (RGB triplet used by the fixed radial glow)
+/**
+ * Per-shape background glow tint defaults (golden RGB triplets used by `--glow`).
+ */
 export const SHAPE_GLOW: Array<[number, number, number]> = [
-  [217, 179, 108], // crescent — gold
-  [242, 220, 166], // tasbih — light gold
-  [47, 166, 122], // mihrab — emerald
-  [217, 179, 108], // dome — gold
-  [242, 200, 120], // lantern — warm gold
+  [217, 179, 108], // 0: Mosque — gold
+  [235, 206, 142], // 1: Islamic Chat — warm champagne gold
+  [212, 168, 92], // 2: Tasbih — amber gold
+  [242, 220, 166], // 3: TaqwaForever App — light gold
+  [228, 188, 114], // 4: Crescent & Star — radiant gold
 ];
+
+/**
+ * Clamps a numeric color channel value to an integer in `[0, 255]`.
+ *
+ * @param value - Raw numeric channel value.
+ * @returns Clamped integer in `0..255`.
+ */
+function clampByte(value: number): number {
+  return Math.min(255, Math.max(0, Math.round(value)));
+}
+
+/**
+ * Parses a single CSS numeric or percentage RGB channel token into `0..255`.
+ *
+ * @param token - Raw CSS token (e.g. `"217"`, `"50%"`).
+ * @returns Clamped integer channel value, or `null` if invalid.
+ */
+function parseChannelToken(token: string): number | null {
+  const trimmed = token.trim();
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+))(%?)$/.exec(trimmed);
+  if (!match) return null;
+  const num = Number(match[1]);
+  if (!Number.isFinite(num)) return null;
+  return match[2] === "%" ? clampByte((num / 100) * 255) : clampByte(num);
+}
+
+/**
+ * Validates a CSS alpha token (number or percentage).
+ *
+ * @param token - Raw alpha token (e.g. `"0.5"`, `"50%"`).
+ * @returns `true` if the token is a valid finite alpha value.
+ */
+function isValidAlphaToken(token: string): boolean {
+  const trimmed = token.trim();
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+))%?$/.exec(trimmed);
+  if (!match) return false;
+  return Number.isFinite(Number(match[1]));
+}
+
+/**
+ * Internal color parser with bounded `var(--...)` recursion to prevent cycles.
+ *
+ * @param raw - Raw CSS color string.
+ * @param fallback - Fallback RGB triplet when parsing fails.
+ * @param resolveVar - Optional callback resolving a CSS custom property name.
+ * @param allowVar - Whether `var(--...)` resolution is permitted at this step.
+ * @returns Parsed RGB triplet clamped to `0..255`.
+ */
+function parseCssColorInternal(
+  raw: string,
+  fallback: RgbTriplet,
+  resolveVar: ((name: string) => string) | undefined,
+  allowVar: boolean,
+): RgbTriplet {
+  const trimmed = raw.trim();
+  if (!trimmed) return [fallback[0], fallback[1], fallback[2]];
+
+  const varMatch = /^var\(\s*(--[^\s,)]+)\s*(?:,\s*(.+))?\)$/i.exec(trimmed);
+  if (varMatch) {
+    if (allowVar && resolveVar) {
+      const resolved = resolveVar(varMatch[1]).trim();
+      if (resolved) {
+        return parseCssColorInternal(resolved, fallback, resolveVar, false);
+      }
+    }
+    if (varMatch[2]) {
+      return parseCssColorInternal(varMatch[2], fallback, resolveVar, false);
+    }
+    return [fallback[0], fallback[1], fallback[2]];
+  }
+
+  const hex3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(trimmed);
+  if (hex3) {
+    return [
+      parseInt(hex3[1] + hex3[1], 16),
+      parseInt(hex3[2] + hex3[2], 16),
+      parseInt(hex3[3] + hex3[3], 16),
+    ];
+  }
+
+  const hex6 = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(trimmed);
+  if (hex6) {
+    return [
+      parseInt(hex6[1], 16),
+      parseInt(hex6[2], 16),
+      parseInt(hex6[3], 16),
+    ];
+  }
+
+  const rgbFunc = /^rgba?\(\s*([^)]+)\s*\)$/i.exec(trimmed);
+  if (rgbFunc) {
+    const inner = rgbFunc[1].trim();
+    if (inner.includes("/")) {
+      const slashParts = inner.split("/");
+      if (slashParts.length !== 2) return [fallback[0], fallback[1], fallback[2]];
+      const rgbTokens = slashParts[0].trim().split(/\s+/);
+      if (rgbTokens.length !== 3 || !isValidAlphaToken(slashParts[1])) {
+        return [fallback[0], fallback[1], fallback[2]];
+      }
+      const r = parseChannelToken(rgbTokens[0]);
+      const g = parseChannelToken(rgbTokens[1]);
+      const b = parseChannelToken(rgbTokens[2]);
+      if (r === null || g === null || b === null) {
+        return [fallback[0], fallback[1], fallback[2]];
+      }
+      return [r, g, b];
+    }
+
+    const parts = inner.includes(",") ? inner.split(",") : inner.split(/\s+/);
+    if (parts.length !== 3 && !(inner.includes(",") && parts.length === 4)) {
+      return [fallback[0], fallback[1], fallback[2]];
+    }
+    if (parts.length === 4 && !isValidAlphaToken(parts[3])) {
+      return [fallback[0], fallback[1], fallback[2]];
+    }
+    const r = parseChannelToken(parts[0]);
+    const g = parseChannelToken(parts[1]);
+    const b = parseChannelToken(parts[2]);
+    if (r === null || g === null || b === null) {
+      return [fallback[0], fallback[1], fallback[2]];
+    }
+    return [r, g, b];
+  }
+
+  const tripletParts = trimmed.split(",");
+  if (tripletParts.length === 3) {
+    const r = parseChannelToken(tripletParts[0]);
+    const g = parseChannelToken(tripletParts[1]);
+    const b = parseChannelToken(tripletParts[2]);
+    if (r !== null && g !== null && b !== null) {
+      return [r, g, b];
+    }
+  }
+
+  return [fallback[0], fallback[1], fallback[2]];
+}
+
+/**
+ * Parses a CSS color value or `"r, g, b"` triplet into a clamped `0..255` RGB triplet.
+ * Supports one-level `var(--...)` resolution (cycle-safe), `#rgb`, `#rrggbb`,
+ * comma- or space-separated `rgb(...)` / `rgba(...)` (including `/ alpha`), and `"r, g, b"`.
+ *
+ * @param raw - Raw CSS property value to parse.
+ * @param fallback - Fallback RGB triplet returned when `raw` is empty or invalid.
+ * @param resolveVar - Optional lookup function for resolving CSS custom property references.
+ * @returns Parsed RGB triplet with integer channels clamped to `0..255`.
+ */
+export function parseCssColorToRgb(
+  raw: string,
+  fallback: RgbTriplet,
+  resolveVar?: (name: string) => string,
+): RgbTriplet {
+  return parseCssColorInternal(raw, fallback, resolveVar, true);
+}
+
+/**
+ * Builds a default golden {@link ParticleTheme} matching `SHAPE_GLOW` and `app/globals.css`.
+ *
+ * @returns Fresh default {@link ParticleTheme} instance.
+ */
+function createDefaultParticleTheme(): ParticleTheme {
+  return {
+    primary: [...DEFAULT_PRIMARY],
+    highlight: [...DEFAULT_HIGHLIGHT],
+    accent: [...DEFAULT_ACCENT],
+    glows: [
+      [...SHAPE_GLOW[0]],
+      [...SHAPE_GLOW[1]],
+      [...SHAPE_GLOW[2]],
+      [...SHAPE_GLOW[3]],
+      [...SHAPE_GLOW[4]],
+    ],
+  };
+}
+
+/**
+ * Reads particle colors and per-shape ambient glow tints from `:root` CSS custom properties
+ * (`--particle-color-primary`, `--particle-color-highlight`, `--particle-color-accent`,
+ * and `--particle-glow-0`..`--particle-glow-4`), falling back to golden defaults in SSR or
+ * when variables are missing.
+ *
+ * @returns Resolved {@link ParticleTheme} for Three.js shader uniforms and `--glow`.
+ */
+export function readParticleTheme(): ParticleTheme {
+  const defaults = createDefaultParticleTheme();
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return defaults;
+  }
+
+  const computed = window.getComputedStyle(document.documentElement);
+  const resolveVar = (name: string): string => computed.getPropertyValue(name);
+
+  return {
+    primary: parseCssColorToRgb(resolveVar("--particle-color-primary"), defaults.primary, resolveVar),
+    highlight: parseCssColorToRgb(resolveVar("--particle-color-highlight"), defaults.highlight, resolveVar),
+    accent: parseCssColorToRgb(resolveVar("--particle-color-accent"), defaults.accent, resolveVar),
+    glows: [
+      parseCssColorToRgb(resolveVar("--particle-glow-0"), defaults.glows[0], resolveVar),
+      parseCssColorToRgb(resolveVar("--particle-glow-1"), defaults.glows[1], resolveVar),
+      parseCssColorToRgb(resolveVar("--particle-glow-2"), defaults.glows[2], resolveVar),
+      parseCssColorToRgb(resolveVar("--particle-glow-3"), defaults.glows[3], resolveVar),
+      parseCssColorToRgb(resolveVar("--particle-glow-4"), defaults.glows[4], resolveVar),
+    ],
+  };
+}
+
+/**
+ * Fetches and decodes a quantized `.bin` particle shape (`/shapes/shape-{0..4}.bin`)
+ * using strict little-endian `DataView` parsing into an interleaved `Float32Array`.
+ *
+ * @param shape - Shape index (`0` through `4`).
+ * @param count - Desired number of particles (wraps `i % pointCount` when `count > pointCount`).
+ * @param signal - Optional `AbortSignal` to cancel the underlying network request.
+ * @returns Interleaved `[x, y, z, ...]` world-space positions of length `count * 3`.
+ * @throws Error if the HTTP response is not OK or the binary header/payload fails validation.
+ */
+export async function loadShapeData(
+  shape: ShapeIndex,
+  count: number,
+  signal?: AbortSignal,
+): Promise<Float32Array> {
+  const res = await fetch(`/shapes/shape-${shape}.bin`, { signal });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch shape ${shape}: HTTP ${res.status}`);
+  }
+
+  const buffer = await res.arrayBuffer();
+  if (buffer.byteLength < TFSH_HEADER_BYTES) {
+    throw new Error(`Shape ${shape} binary header truncated (${buffer.byteLength} bytes)`);
+  }
+
+  const view = new DataView(buffer);
+  for (let i = 0; i < TFSH_MAGIC.length; i++) {
+    if (view.getUint8(i) !== TFSH_MAGIC[i]) {
+      throw new Error(`Shape ${shape} binary has invalid magic header`);
+    }
+  }
+
+  const version = view.getUint32(4, true);
+  if (version !== TFSH_VERSION) {
+    throw new Error(`Shape ${shape} binary has unsupported version ${version}`);
+  }
+
+  const pointCount = view.getUint32(8, true);
+  if (pointCount === 0) {
+    throw new Error(`Shape ${shape} binary has zero pointCount`);
+  }
+
+  const worldMax = view.getFloat32(12, true);
+  if (!Number.isFinite(worldMax) || worldMax <= 0) {
+    throw new Error(`Shape ${shape} binary has invalid worldMax (${worldMax})`);
+  }
+
+  const requiredBytes = TFSH_HEADER_BYTES + pointCount * 4;
+  if (buffer.byteLength < requiredBytes) {
+    throw new Error(
+      `Shape ${shape} binary payload truncated (got ${buffer.byteLength} bytes, expected >= ${requiredBytes})`,
+    );
+  }
+
+  const targetCount = Math.max(0, Math.floor(count));
+  const out = new Float32Array(targetCount * 3);
+  for (let i = 0; i < targetCount; i++) {
+    const srcIdx = i % pointCount;
+    const byteOffset = TFSH_HEADER_BYTES + srcIdx * 4;
+    const qx = view.getInt16(byteOffset, true);
+    const qy = view.getInt16(byteOffset + 2, true);
+    out[i * 3] = (qx / 32767) * worldMax;
+    out[i * 3 + 1] = (qy / 32767) * worldMax;
+    out[i * 3 + 2] = zSpread(0.1);
+  }
+
+  return out;
+}

@@ -75,6 +75,9 @@ function FramedImage({ src, caption }: { src: string; caption: string }) {
   );
 }
 
+/**
+ * Investors page outlining the market opportunity, growth vision, timing rationale, and inquiry details.
+ */
 export default function InvestorsPage() {
   return (
     <>
@@ -137,11 +140,11 @@ export default function InvestorsPage() {
               <div key={i} data-reveal="rise" className="border-t border-gold/15 py-6 last:border-b">
                 {point.lead ? (
                   <p className="text-base font-light leading-relaxed text-cream/80 md:text-lg">
-                    <span className="font-display text-2xl font-light text-cream">{point.lead} — </span>
+                    <span className="font-body text-2xl font-light text-cream">{point.lead} — </span>
                     {point.text}
                   </p>
                 ) : (
-                  <p className="font-display text-2xl font-light leading-snug text-cream md:text-3xl">{point.text}</p>
+                  <p className="font-body text-2xl font-light leading-snug text-cream md:text-3xl">{point.text}</p>
                 )}
               </div>
             ))}
@@ -187,7 +190,7 @@ export default function InvestorsPage() {
                   aria-hidden="true"
                   className="absolute -left-12 top-1.5 h-[15px] w-[15px] rotate-45 border border-gold bg-ink"
                 />
-                <p className="font-display text-2xl font-light leading-snug text-cream md:text-3xl">{point.title}</p>
+                <h3 className="font-display text-2xl font-light leading-snug text-cream md:text-3xl">{point.title}</h3>
                 <p className="mt-2.5 max-w-xl text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
                   {point.text}
                 </p>
@@ -208,7 +211,7 @@ export default function InvestorsPage() {
           <div className="mt-16 grid gap-px border border-gold/20 bg-gold/20 sm:grid-cols-3">
             {FIGURES.map((n) => (
               <div key={n} data-reveal="rise" className="bg-ink px-7 py-9">
-                <p className="font-display text-4xl font-light text-cream md:text-5xl">[ADD: figure]</p>
+                <div className="font-display text-4xl font-light text-cream md:text-5xl">[ADD: figure]</div>
                 <p className="mt-4 text-sm font-light text-cream/70">[ADD: figure {n} label]</p>
                 <p className="label mt-3">[ADD: figure {n} date]</p>
               </div>

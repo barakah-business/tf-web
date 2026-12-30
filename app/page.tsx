@@ -10,13 +10,13 @@ export const metadata = pageMetadata("", "Faith companion powered by AI for pers
 /** Hero brand name: always sharp and visible, normal tracking. */
 function BrandGather() {
   return (
-    <p
+    <div
       aria-label="TaqwaForever"
-      className="text-center font-display font-light uppercase tracking-[0.02em] text-cream"
-      style={{ fontSize: "clamp(1.6rem, 4.5vw, 3.4rem)", lineHeight: 1.15 }}
+      className="text-center font-display font-light uppercase tracking-[0.08em] text-cream"
+      style={{ fontSize: "clamp(0.95rem, 1.15vw, 1.0625rem)", lineHeight: 1.2 }}
     >
       TaqwaForever
-    </p>
+    </div>
   );
 }
 
@@ -76,6 +76,9 @@ const STEPS = [
   },
 ];
 
+/**
+ * TaqwaForever home landing page with hero, WhatsApp preview, features, narrative sections, and scholar validation.
+ */
 export default function Home() {
   return (
     <>
@@ -84,10 +87,10 @@ export default function Home() {
         <div data-pinned-inner className="pinned-sticky flex flex-col items-center justify-center px-5 md:px-10">
           <div data-hero-fade className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
             <BrandGather />
-            <div className="mt-8 max-w-3xl">
+            <div className="mt-8 max-w-4xl">
               <Headline text="Faith, one message away" accent="Faith" />
             </div>
-            <Rise className="mt-8 font-display text-2xl font-light italic text-goldlight md:text-3xl">Your Faith Companion, One Message Away!</Rise>
+            <Rise className="mt-8 font-body text-2xl font-light italic text-goldlight md:text-3xl">Your Faith Companion, One Message Away!</Rise>
             <p className="mx-auto mt-6 max-w-xl text-center text-[15px] font-light leading-relaxed text-cream/85 md:text-base">
               TaqwaForever is a faith companion powered by AI for personalized daily guidance — delivered straight to your WhatsApp.
               Scholar-validated wisdom from the Qur&apos;an and authentic Hadith, shaped for real life.
@@ -242,7 +245,7 @@ export default function Home() {
         <div className="mx-auto grid w-full max-w-[1600px] lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] text-center lg:col-start-2 lg:pt-0">
             <Label className="mb-10">Scholar Validation Statement</Label>
-            <blockquote className="font-display text-3xl font-light leading-snug text-cream md:text-5xl">
+            <blockquote className="font-body text-3xl font-light leading-snug text-cream md:text-5xl">
               “Scholars determine the truth. AI and human creators determine the format.”
             </blockquote>
             <p className="mx-auto mt-10 max-w-2xl text-[15px] font-light leading-relaxed text-cream/75 md:text-base">

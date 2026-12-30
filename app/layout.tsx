@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Mulish, Amiri } from "next/font/google";
+import { Montserrat, Lato, Amiri } from "next/font/google";
 import "./globals.css";
 import Loader from "@/components/Loader";
 import Navigation from "@/components/Navigation";
@@ -11,18 +11,22 @@ import Rail from "@/components/Rail";
 import PauseAnimation from "@/components/PauseAnimation";
 import IslamicBackground from "@/components/IslamicBackground";
 
-const cormorant = Cormorant_Garamond({
+/**
+ * Self-hosted Google Font variables exposed on `<html>` and mapped to site-wide
+ * `--font-display` (Montserrat) and `--font-body` (Lato) tokens in `app/globals.css`.
+ */
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const mulish = Mulish({
+const lato = Lato({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-mulish",
+  weight: ["300", "400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-lato",
   display: "swap",
 });
 
@@ -89,11 +93,14 @@ const structuredData = {
   ],
 };
 
+/**
+ * Root application layout mounting global font variables, metadata, chrome, and motion context.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${mulish.variable} ${amiri.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${lato.variable} ${amiri.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ink font-body text-cream">
         <Loader />
