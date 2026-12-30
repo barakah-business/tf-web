@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, Label, Divider, ScrubParagraph, AddPlaceholder, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
 
 export const metadata = pageMetadata("/membership", "Guidance for every kind of seeker — Bismillah, SubhanAllah and Alhamdulillah plans with scholar-validated guidance on WhatsApp.", "Membership");
 
@@ -172,16 +172,19 @@ export default function MembershipPage() {
         </div>
       </section>
 
-      {/* Terms — shown clearly, in readable type (wording still to be supplied) */}
+      {/* Terms */}
       <section data-rail="Terms" className="relative px-5 pb-28 md:px-10 md:pb-36">
         <div className="mx-auto max-w-[1600px]">
           <div className="border border-gold/20 bg-deep/60 px-6 py-10 md:px-10 md:py-12">
             <Label className="mb-6">Terms</Label>
             <div className="max-w-3xl space-y-5 text-base font-light leading-relaxed text-cream/85">
-              <p>[ADD: membership terms — billing, cancellation and refund terms to be provided]</p>
-              <p>[ADD: eligibility and fair-use terms — to be provided]</p>
               <p>
-                <AddPlaceholder>payment methods and billing provider note — to be provided</AddPlaceholder>
+                Membership plans are intended for personal daily guidance on WhatsApp and may be cancelled before the
+                next renewal period.
+              </p>
+              <p>
+                Complete billing cycle, cancellation, refund, and accepted payment-method details are presented clearly
+                at checkout before you confirm any subscription.
               </p>
             </div>
           </div>

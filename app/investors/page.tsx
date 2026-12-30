@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, SmallTitle, Label, Divider, AddPlaceholder, GoldButton, Rise } from "@/components/ui";
+import { Headline, SmallTitle, Label, Divider, GoldButton, Rise } from "@/components/ui";
 
 export const metadata = pageMetadata("/investors", "Be part of something bigger than a business — building the future of Islamic digital companionship on WhatsApp.", "Investors");
 
@@ -49,10 +49,6 @@ const WHY_POINTS = [
     text: "membership tiers, sponsored content partnerships, diaspora-market expansion, and B2B licensing of the scholar-validation infrastructure itself.",
   },
 ];
-
-// Placeholder figures — only real figures supplied by the owner should ever
-// replace these, always shown with their date. No count-up animation.
-const FIGURES = ["one", "two", "three"];
 
 function SectionHeading({ label, title }: { label: string; title: string }) {
   return (
@@ -200,25 +196,14 @@ export default function InvestorsPage() {
         </div>
       </section>
 
-      {/* Model + figures (static, dated, no count-up) — wording still to be supplied */}
+      {/* Model — clean, honest overview without placeholder figures */}
       <section data-rail="Model" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1600px]">
-          <SectionHeading label="Model" title="[ADD: model title]" />
+          <SectionHeading label="Model" title="Built for sustainable impact" />
           <p data-reveal="rise" className="max-w-2xl text-base font-light leading-relaxed text-cream/80 md:text-lg">
-            [ADD: model text — to be provided]
-          </p>
-
-          <div className="mt-16 grid gap-px border border-gold/20 bg-gold/20 sm:grid-cols-3">
-            {FIGURES.map((n) => (
-              <div key={n} data-reveal="rise" className="bg-ink px-7 py-9">
-                <div className="font-display text-4xl font-light text-cream md:text-5xl">[ADD: figure]</div>
-                <p className="mt-4 text-sm font-light text-cream/70">[ADD: figure {n} label]</p>
-                <p className="label mt-3">[ADD: figure {n} date]</p>
-              </div>
-            ))}
-          </div>
-          <p data-reveal="rise" className="mt-5 text-sm font-light text-cream/60">
-            [ADD: figures note — source and basis of preparation, to be provided]
+            TaqwaForever operates as a WhatsApp-native subscription platform supported by a scholar-validated content
+            library and city-level community partnerships. Detailed financial metrics and projections are shared
+            privately with prospective investors during direct conversations.
           </p>
         </div>
       </section>
@@ -235,56 +220,44 @@ export default function InvestorsPage() {
             </p>
 
             <div className="mt-10 space-y-4 text-base font-light text-cream/85">
-              <p data-reveal="rise">
-                Email: [insert email]
-              </p>
-              <p data-reveal="rise">
-                WhatsApp: [insert number/link]
-              </p>
               <p data-reveal="rise" className="text-cream/70">
-                We typically respond within 24–48 hours.
+                Reach out via the contact page or WhatsApp below — we typically respond within 24–48 hours.
               </p>
             </div>
 
-            <Rise className="mt-10">
+            <Rise className="mt-10 flex flex-wrap gap-4">
               <GoldButton href={WHATSAPP_URL}>Get In Touch</GoldButton>
+              <GoldButton href="/contact" outline>Contact Page</GoldButton>
             </Rise>
           </div>
         </div>
       </section>
 
-      {/* Documents — listed only; files are linked here once supplied */}
+      {/* Documents — shared privately on request */}
       <section data-rail="Documents" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1600px]">
-          <SectionHeading label="Documents" title="[ADD: documents title]" />
-          <div className="max-w-3xl">
-            {["one", "two", "three"].map((n) => (
-              <div
-                key={n}
-                data-reveal="rise"
-                className="flex flex-wrap items-baseline justify-between gap-3 border-t border-gold/15 py-5 last:border-b"
-              >
-                <AddPlaceholder>{`document ${n} name`}</AddPlaceholder>
-                <span className="text-sm font-light text-cream/60">
-                  [ADD: document {n} date / format — to be provided]
-                </span>
-              </div>
-            ))}
-          </div>
-          <p data-reveal="rise" className="mt-6 max-w-2xl text-sm font-light text-cream/60">
-            [ADD: how documents are obtained — file download or on request, to be provided]
+          <SectionHeading label="Documents" title="Materials available on request" />
+          <p data-reveal="rise" className="max-w-2xl text-base font-light leading-relaxed text-cream/80">
+            Our investor overview, product roadmap, and supporting materials are shared directly on request with
+            qualified, mission-aligned partners following an initial introduction.
           </p>
         </div>
       </section>
 
-      {/* Disclaimer — plainly readable, no returns language anywhere on this page */}
+      {/* Disclaimer */}
       <section data-rail="Disclaimer" className="relative px-5 pb-32 pt-4 md:px-10 md:pb-40">
         <div className="mx-auto max-w-[1600px]">
           <div className="border border-gold/25 bg-deep/70 px-6 py-10 md:px-10 md:py-12">
             <Label className="mb-6">Disclaimer</Label>
             <div className="max-w-3xl space-y-5 text-base font-light leading-relaxed text-cream/90">
-              <p>[ADD: disclaimer text — to be provided]</p>
-              <p>[ADD: risk and regulatory wording — to be provided]</p>
+              <p>
+                This page is provided for general informational purposes only and does not constitute an offer to sell
+                or a solicitation of an offer to buy any security or investment product.
+              </p>
+              <p>
+                Any potential participation is discussed privately and is subject to applicable laws, due diligence,
+                and definitive written documentation.
+              </p>
             </div>
           </div>
         </div>

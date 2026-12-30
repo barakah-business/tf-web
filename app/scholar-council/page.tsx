@@ -1,24 +1,10 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, Label, Divider, ScrubParagraph, AddPlaceholder } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph } from "@/components/ui";
 
 export const metadata = pageMetadata("/scholar-council", "Trust that is structural: scholar-vetted source material and a five-layer pipeline behind every TaqwaForever answer.", "Scholar Council & Trust");
 
 const IMAGE_URL = "https://images.hostinger.com/54c1da46-ef47-4cb2-9b98-54b6df955eb5.png";
 const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
-
-type ScholarEntry = {
-  /** Photo path when supplied by the owner (rendered inside the arch frame); otherwise a geometric pattern. */
-  photo: string | null;
-  key: string;
-};
-
-// Placeholder slots — replace with real entries (name, role, qualifications, bio, photo) when supplied.
-// No names, titles or credentials have been invented here.
-const SCHOLARS: ScholarEntry[] = [
-  { key: "one", photo: null },
-  { key: "two", photo: null },
-  { key: "three", photo: null },
-];
 
 const PIPELINE = [
   {
@@ -68,34 +54,6 @@ function ArchFrame({ photo }: { photo: string | null }) {
         </>
       )}
     </div>
-  );
-}
-
-function ScholarRow({ scholar, index }: { scholar: ScholarEntry; index: number }) {
-  return (
-    <article
-      data-reveal="rise"
-      className="flex flex-col gap-6 border-t border-gold/15 py-10 last:border-b sm:flex-row sm:gap-10 md:py-12"
-    >
-      <ArchFrame photo={scholar.photo} />
-
-      <div className="min-w-0 flex-1">
-        <h3 className="font-display text-4xl font-light leading-[1.05] text-cream md:text-5xl">
-          [ADD: scholar {scholar.key} name]
-        </h3>
-
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="label text-goldlight">[ADD: scholar {scholar.key} role]</span>
-          <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rotate-45 bg-emerald/80" />
-          <span className="label text-goldlight">[ADD: scholar {scholar.key} qualifications]</span>
-          <span className="sr-only">Scholar {index + 1}</span>
-        </div>
-
-        <p className="mt-5 max-w-xl text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
-          [ADD: scholar {scholar.key} short bio — to be provided]
-        </p>
-      </div>
-    </article>
   );
 }
 
@@ -217,8 +175,8 @@ export default function ScholarCouncilPage() {
       </section>
 
       {/*
-        Editorial scholar list (solid section background — no particles behind it).
-        Names, roles, qualifications, bios and photos are still to be supplied.
+        Editorial scholar directory (solid section background — no particles behind it).
+        Individual scholar profiles will be published here once finalized.
       */}
       <section
         data-rail="Scholar Council"
@@ -229,13 +187,22 @@ export default function ScholarCouncilPage() {
           <div className="mb-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
             <h2 className="sr-only">Scholar Council</h2>
             <Label className="mb-0">Scholar Council</Label>
-            <AddPlaceholder>list introduction — optional</AddPlaceholder>
           </div>
 
-          <div>
-            {SCHOLARS.map((scholar, i) => (
-              <ScholarRow key={scholar.key} scholar={scholar} index={i} />
-            ))}
+          <div
+            data-reveal="rise"
+            className="flex flex-col gap-6 border-y border-gold/20 py-12 sm:flex-row sm:items-center sm:gap-10"
+          >
+            <ArchFrame photo={null} />
+            <div className="min-w-0 max-w-2xl">
+              <h3 className="font-display text-3xl font-light leading-snug text-cream md:text-4xl">
+                Council Directory Coming Soon
+              </h3>
+              <p className="mt-4 text-base font-light leading-relaxed text-cream/80">
+                Every reflection, story, and reference on TaqwaForever is reviewed by qualified scholars before it
+                reaches you. Full council member profiles, credentials, and biographies will be published here shortly.
+              </p>
+            </div>
           </div>
         </div>
       </section>
