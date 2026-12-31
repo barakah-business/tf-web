@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import WhatsAppScreenshots from "@/components/WhatsAppScreenshots";
 
 export const metadata = pageMetadata("/how-it-works", "From a message to meaningful guidance in four steps — scholar-validated guidance rooted in the Qur'an and Sunnah, delivered on WhatsApp.", "How It Works");
 
@@ -77,58 +77,6 @@ function StepContent({ step }: { step: (typeof STEPS)[number] }) {
   );
 }
 
-/**
- * WhatsApp chat preview. Solid card, still text — no particles or scroll
- * effects behind or on its messages (it includes a Qur'an reference).
- */
-function ChatPreview() {
-  return (
-    <div
-      className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] border border-gold/25"
-      style={{ backgroundColor: "#0A1F17" }}
-    >
-      <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4" style={{ backgroundColor: "#0B2E23" }}>
-        <span aria-hidden="true" className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gold">
-          <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
-        </span>
-        <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
-          <span className="font-medium">TaqwaForever</span>
-          <span className="flex items-center gap-1.5 text-sm font-light text-cream/75">
-            <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald" />
-            — online
-          </span>
-        </p>
-      </div>
-
-      <div className="space-y-3 px-5 py-6">
-        <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-          I’m struggling to stay patient with my family lately.
-        </p>
-        <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-          That’s a very human struggle. The Qur’an reminds us: “And be patient, for indeed Allah is with the
-          patient.” (8:46)
-        </p>
-        <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-          Here’s a short story about the patience of Prophet Ya’qub ﷺ that might help today…
-        </p>
-        <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-          JazakAllah khair. That really helps.
-        </p>
-      </div>
-
-      <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
-        <span className="text-[15px] font-light text-cream/70">Message</span>
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-base text-deep"
-        >
-          ↑
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export default function HowItWorksPage() {
   return (
     <>
@@ -161,8 +109,8 @@ export default function HowItWorksPage() {
       {/* WhatsApp chat preview (solid, still) */}
       <section data-rail="WhatsApp Preview" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-36">
         <div className="mx-auto max-w-[1600px]">
-          <Label className="mb-10 text-center">WhatsApp Chat Preview</Label>
-          <ChatPreview />
+          <Label className="mb-10 text-center">TaqwaForever WhatsApp Chat Preview</Label>
+          <WhatsAppScreenshots />
         </div>
       </section>
 
