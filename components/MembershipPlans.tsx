@@ -14,7 +14,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: Period }) {
       className="relative flex flex-col border border-gold/25 bg-deep/85 px-7 pb-10 pt-24 text-center backdrop-blur-sm md:px-9"
       style={{ borderRadius: "50% 50% 0 0 / 14% 14% 0 0" }}
     >
-      <p lang="ar" dir="rtl" className="arabic text-4xl font-bold leading-snug text-gold md:text-5xl" style={{ fontFamily: "var(--font-arabic)" }}>
+      <p lang="ar" dir="rtl" className="arabic text-6xl font-bold leading-tight text-gold md:text-7xl" style={{ fontFamily: "var(--font-arabic)" }}>
         {plan.arabic}
       </p>
       <h3 className="mt-4 font-display text-3xl font-light leading-tight text-cream">{plan.name}</h3>
@@ -23,7 +23,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: Period }) {
         {plan.theme} · {plan.tagline}
       </p>
 
-      <div className="mt-6 font-display text-5xl font-light leading-none text-cream">{formatPlanPrice(plan, period)}</div>
+      <div className="mt-6 whitespace-nowrap font-display text-4xl font-light leading-none text-cream">{formatPlanPrice(plan, period)}</div>
       {period === "annual" && plan.monthlyPrice > 0 ? (
         <p className="mt-2 text-[15px] font-light text-cream/70">Annual billing — 10% off</p>
       ) : null}

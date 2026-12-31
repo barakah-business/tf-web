@@ -112,6 +112,7 @@ select:focus-visible,
 .sw {
   position: relative;
   display: inline-block;
+  margin-right: 0.07em;
 }
 .sw-bold {
   position: absolute;
