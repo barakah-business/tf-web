@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -129,7 +130,7 @@ export default function Navigation() {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/0000000000"
+              href={WHATSAPP_FLOWS.general}
               aria-hidden={!showCta}
               tabIndex={showCta ? undefined : -1}
               className={`gold-btn hidden min-h-11 items-center rounded-full border border-gold px-5 py-2 text-[12px] font-semibold tracking-[0.04em] text-gold transition-[background-color,color,opacity,visibility] duration-300 hover:bg-gold hover:text-deep sm:inline-flex ${
@@ -185,7 +186,7 @@ export default function Navigation() {
           ))}
         </nav>
         <a
-          href="https://wa.me/0000000000"
+          href={WHATSAPP_FLOWS.general}
           onClick={() => setOpen(false)}
           tabIndex={open ? 0 : -1}
           className="mt-10 inline-flex min-h-11 w-fit items-center rounded-full border border-gold px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-gold"

@@ -5,7 +5,8 @@ import ContactForm from "@/components/ContactForm";
 
 export const metadata = pageMetadata("/contact", "Contact TaqwaForever: general inquiries, scholars and contributors, media and press, WhatsApp, or the contact form.", "Contact");
 
-const WHATSAPP_URL = "https://wa.me/0000000000";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
 
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {

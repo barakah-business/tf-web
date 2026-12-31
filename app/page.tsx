@@ -4,7 +4,8 @@ import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/co
 import { ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
 import WordStrip from "@/components/WordStrip";
 import { pageMetadata } from "@/lib/seo";
-const WHATSAPP_URL = "https://wa.me/0000000000";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
 export const metadata = pageMetadata("", "Faith companion powered by AI for personalized daily guidance on WhatsApp — scholar-validated wisdom from the Qur'an and authentic Hadith.");
 /** Hero brand name: always sharp and visible, normal tracking. */

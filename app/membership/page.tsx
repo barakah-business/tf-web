@@ -3,7 +3,8 @@ import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/co
 
 export const metadata = pageMetadata("/membership", "Guidance for every kind of seeker — Bismillah, SubhanAllah and Alhamdulillah plans with scholar-validated guidance on WhatsApp.", "Membership");
 
-const WHATSAPP_URL = "https://wa.me/0000000000";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
 
 type Plan = {

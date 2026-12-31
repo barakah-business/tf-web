@@ -4,7 +4,8 @@ import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/co
 
 export const metadata = pageMetadata("/how-it-works", "From a message to meaningful guidance in four steps — scholar-validated guidance rooted in the Qur'an and Sunnah, delivered on WhatsApp.", "How It Works");
 
-const WHATSAPP_URL = "https://wa.me/0000000000";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
 
 // One pinned section per step. `shape` is the step's place in the morph cycle

@@ -7,7 +7,8 @@ export const metadata = pageMetadata("/about", "Carrying timeless wisdom into da
 
 const STORY_IMAGE_URL = "https://images.hostinger.com/dd2ab630-61a0-493a-b92b-3efb486b044c.png";
 
-const WHATSAPP_URL = "https://wa.me/0000000000";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
 const WORD_MEANINGS = [
   {
