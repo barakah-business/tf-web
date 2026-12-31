@@ -3,7 +3,7 @@ import { Headline, Label, Divider, ScrubParagraph } from "@/components/ui";
 
 export const metadata = pageMetadata("/scholar-council", "Trust that is structural: scholar-vetted source material and a five-layer pipeline behind every TaqwaForever answer.", "Scholar Council & Trust");
 
-const IMAGE_URL = "https://images.hostinger.com/54c1da46-ef47-4cb2-9b98-54b6df955eb5.png";
+const IMAGE_URL = "/images/scholar-council.webp";
 
 
 const PIPELINE = [
@@ -122,12 +122,12 @@ export default function ScholarCouncilPage() {
         </div>
       </section>
 
-      {/* Qur'an on a stand image (standalone — no text over it) */}
+      {/* Scholar Council image (standalone — no text over it) */}
       <section data-rail="Scholar Council & Trust" className="relative px-5 pb-24 md:px-10 md:pb-32">
         <figure className="mx-auto max-w-4xl">
           <div className="border border-gold/20 bg-deep p-2 md:p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={IMAGE_URL} alt="Qur'an on a stand" loading="lazy" className="h-auto w-full" />
+            <img src={IMAGE_URL} alt="Scholar council members in discussion" loading="lazy" className="h-auto w-full" />
           </div>
           <figcaption className="label mt-5 text-center">Qur&apos;an on a stand</figcaption>
         </figure>
@@ -136,13 +136,13 @@ export default function ScholarCouncilPage() {
       {/* The Five-Layer Pipeline — editorial rows with thin lines */}
       <section data-rail="Five-Layer Pipeline" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1600px]">
-          <Label className="mb-10">The Five-Layer Pipeline — Mashallah</Label>
+          <Label className="mb-10" style={{ fontSize: "21.8px" }}>The Five-Layer Pipeline — Mashallah</Label>
           <div>
             {PIPELINE.map((step, i) => (
               <div key={step.term} data-reveal="rise" className="flex gap-6 border-t border-gold/15 py-8 last:border-b md:gap-10 md:py-10">
                 <span className="w-10 shrink-0 font-display text-2xl font-light italic text-gold">{i + 1}</span>
                 <div className="min-w-0">
-                  <h2 className="font-display text-3xl font-light leading-snug text-cream md:text-4xl">{step.term}</h2>
+                  <h2 className="font-display text-3xl font-bold leading-snug text-gold md:text-4xl">{step.term}</h2>
                   <p className="mt-2.5 max-w-xl text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
                     {step.description}
                   </p>
@@ -157,7 +157,7 @@ export default function ScholarCouncilPage() {
       <section data-rail="What This Means for You" className="relative px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1600px]">
           <div className="max-w-3xl">
-            <Label className="mb-6">What This Means for You</Label>
+            <Label className="mb-6" style={{ fontSize: "21.8px" }}>What This Means for You</Label>
             <ScrubParagraph
               text="When TaqwaForever explains the significance of Ramadan, reflects on a verse from the Qur'an, or tells a story about patience drawn from the lives of the Prophets, that content has already been reviewed and approved by a qualified scholar — before AI ever delivered it to you."
             />
@@ -166,7 +166,7 @@ export default function ScholarCouncilPage() {
           <Divider className="my-16" />
 
           <div className="max-w-3xl">
-            <Label className="mb-6">A Companion, Not a Mufti</Label>
+            <Label className="mb-6" style={{ fontSize: "21.8px" }}>An AI Spiritual Companion, Not a Mufti</Label>
             <ScrubParagraph
               text="Your companion is designed to guide, not to issue religious rulings or replace qualified human scholarship. Every interaction is an invitation to reflection — never a declaration of absolute ruling. We actively encourage deeper study and connection with qualified scholars alongside your daily conversations."
             />
@@ -186,7 +186,7 @@ export default function ScholarCouncilPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
             <h2 className="sr-only">Scholar Council</h2>
-            <Label className="mb-0">Scholar Council</Label>
+            <Label className="mb-0" style={{ fontSize: "21.8px" }}>Scholar Council</Label>
           </div>
 
           <div

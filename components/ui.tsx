@@ -86,9 +86,17 @@ export function SmallTitle({ children, className = "" }: { children: ReactNode; 
   );
 }
 
-export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Label({
+  children,
+  className = "",
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
-    <p data-reveal="rise" className={`label text-goldlight ${className}`}>
+    <p data-reveal="rise" className={`label text-goldlight ${className}`} style={style}>
       {children}
     </p>
   );
