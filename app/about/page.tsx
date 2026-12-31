@@ -5,7 +5,7 @@ import WordStrip from "@/components/WordStrip";
 
 export const metadata = pageMetadata("/about", "Carrying timeless wisdom into daily life — reconnecting Muslims on WhatsApp with the eternal wisdom of Islam.", "About & Vision");
 
-const STORY_IMAGE_URL = "https://images.hostinger.com/dd2ab630-61a0-493a-b92b-3efb486b044c.png";
+const STORY_IMAGE_URL = "/images/about-on-screen.webp";
 
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 const WHATSAPP_URL = WHATSAPP_FLOWS.general;
@@ -112,14 +112,14 @@ export default function AboutPage() {
         />
       </PinnedSection>
 
-      {/* Golden Arabic calligraphy image (standalone — no text over it) */}
+      {/* TaqwaForever on-screen image (standalone — no text over it) */}
       <section data-rail="Our Story" className="relative px-5 py-24 md:px-10 md:py-32">
         <figure className="mx-auto max-w-4xl">
           <div className="border border-gold/20 bg-deep p-2 md:p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={STORY_IMAGE_URL} alt="Golden Arabic calligraphy" loading="lazy" className="h-auto w-full" />
+            <img src={STORY_IMAGE_URL} alt="TaqwaForever on WhatsApp, held in front of the Prophet's Mosque in Madinah at sunset" loading="lazy" className="h-auto w-full" />
           </div>
-          <figcaption className="label mt-5 text-center">Golden Arabic calligraphy</figcaption>
+          <figcaption className="label mt-5 text-center">TaqwaForever on-screen</figcaption>
         </figure>
       </section>
 
@@ -186,9 +186,9 @@ export default function AboutPage() {
         data-shape={4}
         data-text-side="center"
         data-rail="Lantern"
-        className="relative flex min-h-[70svh] items-center justify-center overflow-hidden px-5 py-28 md:px-10"
+        className="relative flex min-h-[55svh] items-center justify-center overflow-hidden px-5 py-20 md:px-10"
       >
-        <Rise>
+        <Rise className="pt-[20svh] text-center lg:pt-0">
           <GoldButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</GoldButton>
         </Rise>
       </section>
