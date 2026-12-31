@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Headline, Label, Divider, GoldButton, Rise } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 import { FAQS } from "@/lib/faq-data";
 
 const faqJsonLd = {
@@ -69,7 +70,7 @@ export default function FaqPage() {
           <Label className="mb-6">Still have questions?</Label>
           <Headline as="h2" text="We're just one message away." accent="message" />
           <Rise className="mt-12">
-            <GoldButton href="/contact">Contact</GoldButton>
+            <GoldButton href={WHATSAPP_FLOWS.general}>REACH US NOW</GoldButton>
           </Rise>
         </div>
       </section>
