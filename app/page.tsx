@@ -118,17 +118,14 @@ export default function Home() {
       <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience", "رفيق", "Companion"]} />
 
       {/*
-        WhatsApp chat preview sequence: pinned while scrolling through the
-        tall section, images cross-fade 1 -> 2 -> 4 (see Motion.tsx). Native
-        scroll only; stacked statically under reduced motion / no JS.
+        WhatsApp chat preview sequence: two-column, pinned while scrolling
+        through the tall section, images slide up 1 -> 2 -> 4 over each other
+        (see Motion.tsx). Native scroll only; stacked statically under
+        reduced motion / no JS. Fits one viewport height, then releases.
       */}
       <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="wa-seq relative px-5 md:px-10">
-        <div className="wa-seq-pin mx-auto max-w-[1600px] w-full">
-          <div className="min-w-0 w-full">
-            <Label className="mb-8 text-center">TaqwaForever WhatsApp Chat Preview</Label>
-            <WhatsAppPreviewSequence />
-          
-          </div>
+        <div className="wa-seq-pin mx-auto w-full max-w-[1600px]">
+          <WhatsAppPreviewSequence />
         </div>
       </section>
 

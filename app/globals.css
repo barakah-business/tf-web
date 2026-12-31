@@ -265,27 +265,64 @@ html:not(.anim-ready) .wa-seq-pin {
   min-height: 0;
   padding: 0;
 }
+/* Stacked fallback: each image in its own frame, all captions visible */
+html:not(.anim-ready) .wa-seq-frame {
+  width: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
 html:not(.anim-ready) .wa-seq-img {
+  position: relative;
   margin-bottom: 1.5rem;
+  border: 1px solid rgba(217, 179, 108, 0.25);
+  border-radius: 1.8rem;
+  background: rgba(2, 10, 8, 0.8);
 }
-html:not(.anim-ready) .wa-seq-ui {
-  display: none;
+html:not(.anim-ready) .wa-seq-img img {
+  height: auto !important;
 }
-html.anim-ready .wa-seq-stack {
-  height: min(62svh, 640px);
+/* Pinned sequence: frame matches the 2:3 screenshots, sized to fit viewport */
+.wa-seq-frame {
+  width: min(100%, calc(72svh * 2 / 3), 440px);
+  aspect-ratio: 2 / 3;
 }
 html.anim-ready .wa-seq-img {
   position: absolute;
   inset: 0;
-  opacity: 0;
-}
-html.anim-ready .wa-seq-img:first-child {
-  opacity: 1;
+  will-change: transform;
 }
 html.anim-ready .wa-seq-img img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain;
+  object-fit: cover;
+}
+/* Numbered captions: active in white with gold progress line, others muted gold */
+.wa-cap {
+  color: var(--color-mutedgold);
+  transition: color 0.4s ease;
+}
+.wa-cap.active {
+  color: #ffffff;
+}
+.wa-cap-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wa-cap.active .wa-cap-line {
+  transform: scaleX(1);
+}
+/* Mobile: image above the active caption only */
+@media (max-width: 1023.5px) {
+  html.anim-ready .wa-cap {
+    display: none;
+  }
+  html.anim-ready .wa-cap.active {
+    display: flex;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -327,5 +364,27 @@ html.anim-ready .wa-seq-img img {
   }
   .wa-seq-ui {
     display: none !important;
+  }
+  .wa-seq-frame {
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .wa-seq-img {
+    border: 1px solid rgba(217, 179, 108, 0.25);
+    border-radius: 1.8rem;
+    background: rgba(2, 10, 8, 0.8);
+  }
+  .wa-seq-img img {
+    height: auto !important;
+  }
+  .wa-cap {
+    color: #ffffff !important;
+  }
+  .wa-cap-line {
+    transform: scaleX(1) !important;
   }
 }

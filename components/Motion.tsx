@@ -158,17 +158,15 @@ export default function Motion({ children }: { children: ReactNode }) {
           });
 
           // Home WhatsApp preview sequence: inside a tall CSS-sticky section,
-          // scrub 1 -> 2 -> 4 with fade + slight upward slide; native scroll,
-          // fully reversible, releases when the section ends. Caption and
-          // progress follow scroll progress. Pausable via the shared control.
+          // each new image slides up over the previous one (which scales down
+          // slightly behind it); native scroll, fully reversible, releases
+          // when the section ends. The active numbered caption follows
+          // progress. Pausable via the shared control.
           gsap.utils.toArray<HTMLElement>("[data-wa-sequence]").forEach((root) => {
             const section = root.closest<HTMLElement>(".wa-seq") || root;
             const imgs = Array.from(root.querySelectorAll<HTMLElement>(".wa-seq-img"));
             if (imgs.length < 2) return;
-            const captionEl = root.querySelector<HTMLElement>("[data-wa-caption]");
-            const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-wa-dot]"));
-            const bar = root.querySelector<HTMLElement>("[data-wa-progress]");
-            const captions = imgs.map((img) => img.dataset.caption || "");
+            const caps = Array.from(root.querySelectorAll<HTMLElement>("[data-wa-cap]"));
             let current = 0;
 
             const tl = gsap.timeline({
@@ -178,26 +176,20 @@ export default function Motion({ children }: { children: ReactNode }) {
                 end: "bottom bottom",
                 scrub: true,
                 onUpdate: (self) => {
-                  const p = self.progress;
-                  const idx = Math.min(captions.length - 1, Math.floor(p * captions.length));
+                  const idx = Math.min(imgs.length - 1, Math.floor(self.progress * imgs.length));
                   if (idx !== current) {
                     current = idx;
-                    if (captionEl && captions[idx]) captionEl.textContent = captions[idx];
-                    dots.forEach((dot, i) => {
-                      dot.classList.toggle("bg-gold", i === idx);
-                      dot.classList.toggle("bg-cream/25", i !== idx);
-                    });
+                    caps.forEach((cap, i) => cap.classList.toggle("active", i === idx));
                   }
-                  if (bar) gsap.set(bar, { scaleX: p });
                 },
               },
             });
             tl.to({}, { duration: 0.7 });
-            tl.to(imgs[0], { opacity: 0, y: -28, duration: 0.5, ease: "power1.inOut" }, 0.7);
-            tl.fromTo(imgs[1], { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power1.inOut" }, 0.85);
+            tl.fromTo(imgs[1], { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power1.inOut" }, 0.7);
+            tl.to(imgs[0], { scale: 0.92, duration: 0.55, ease: "power1.inOut" }, 0.7);
             tl.to({}, { duration: 0.7 }, 1.35);
-            tl.to(imgs[1], { opacity: 0, y: -28, duration: 0.5, ease: "power1.inOut" }, 2.05);
-            tl.fromTo(imgs[2], { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power1.inOut" }, 2.2);
+            tl.fromTo(imgs[2], { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power1.inOut" }, 2.05);
+            tl.to(imgs[1], { scale: 0.92, duration: 0.55, ease: "power1.inOut" }, 2.05);
             tl.to({}, { duration: 0.7 }, 2.7);
             scrubTweens.push(tl);
           });
