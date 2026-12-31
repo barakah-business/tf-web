@@ -6,6 +6,7 @@
   --color-cream: #f5efe0;
   --color-gold: #d9b36c;
   --color-goldlight: #f2dca6;
+  --color-mutedgold: #bfae7a;
   --color-emerald: #2fa67a;
   /* Single source of truth for site-wide typography: --font-display (headings) and --font-body (body text). */
   --font-display: var(--font-montserrat), system-ui, sans-serif;
@@ -106,22 +107,11 @@ select:focus-visible,
   font-family: var(--font-arabic);
 }
 
-/* Scroll-highlight paragraphs: each word keeps its normal-flow width (base
-   copy); the bold white copy is absolutely positioned over it and only its
-   opacity is animated, so highlighting never reflows the layout. */
+/* Scroll-highlight paragraphs: single text layer. Each word span transitions
+   colour only (muted gold -> white) via Motion.tsx, so font metrics, spacing
+   and wrapping never change and text cannot ghost/doubles. */
 .sw {
-  position: relative;
-  display: inline-block;
-  margin-right: 0.07em;
-}
-.sw-bold {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  font-weight: 700;
-  color: #ffffff;
-  pointer-events: none;
-  white-space: nowrap;
+  color: var(--color-mutedgold);
 }
 
 /* Fixed background layers */
@@ -315,6 +305,11 @@ html.anim-ready .wa-seq-img img {
   .gold-btn:hover,
   .btn-arrow-track {
     transform: none;
+  }
+  /* Scroll-highlight: show the whole paragraph in white, no colour sweep */
+  [data-scrub-words],
+  [data-scrub-words] .sw {
+    color: #ffffff !important;
   }
   /* WhatsApp preview: stacked images, no pinning or sequencing */
   .wa-seq {

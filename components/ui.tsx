@@ -107,24 +107,19 @@ export function Divider({ className = "" }: { className?: string }) {
 }
 
 /**
- * Paragraph that highlights word-by-word as it scrolls through view: text
- * starts in a readable dimmed cream and each word gains a bold white overlay
- * (opacity only — no layout shift). Rendered fully readable without JS and
- * under prefers-reduced-motion; Motion.tsx drives the scrubbed overlay and
- * honours the Pause animation control.
+ * Paragraph that reveals word-by-word as it scrolls through view: a single
+ * text layer whose colour sweeps muted gold -> white in reading order
+ * (Motion.tsx, scrubbed and reversible). Colour-only animation, so metrics
+ * never change; word spans keep normal spaces for wrapping/screen readers.
+ * Fully gold (readable) without JS; white under prefers-reduced-motion.
  */
 export function ScrubParagraph({ text, className = "" }: { text: string; className?: string }) {
   const words = text.split(" ");
   return (
-    <p data-scrub-words className={`leading-relaxed text-cream/60 ${className}`}>
+    <p data-scrub-words className={`leading-relaxed text-mutedgold ${className}`}>
       {words.map((word, i) => (
         <span key={i}>
-          <span className="sw">
-            {word}
-            <span aria-hidden="true" className="sw-bold">
-              {word}
-            </span>
-          </span>
+          <span className="sw">{word}</span>
           {i < words.length - 1 ? " " : ""}
         </span>
       ))}

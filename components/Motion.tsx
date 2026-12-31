@@ -71,10 +71,6 @@ export default function Motion({ children }: { children: ReactNode }) {
     const onPauseToggle = (e: Event) => {
       scrubPaused = Boolean((e as CustomEvent<{ paused?: boolean }>).detail?.paused);
       scrubTweens.forEach((t) => (scrubPaused ? t.pause() : t.resume()));
-      if (scrubPaused) {
-        // Freeze highlighting at the readable base text while paused.
-        document.querySelectorAll(".sw-bold").forEach((el) => ((el as HTMLElement).style.opacity = "0"));
-      }
       ScrollTrigger.refresh();
     };
     window.addEventListener("tf:animation-pause", onPauseToggle);
@@ -140,14 +136,15 @@ export default function Motion({ children }: { children: ReactNode }) {
             });
           });
 
-          // Scroll-highlight paragraphs: bold white overlay words fade in as
-          // the paragraph scrolls through view (opacity only, no reflow).
+          // Scroll-highlight paragraphs: single layer — word colour sweeps
+          // muted gold -> white in reading order as the paragraph scrolls
+          // through view (colour only, so metrics/wrapping never change).
           // Honours the Pause animation control via tf:animation-pause.
           gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
-            const overlays = el.querySelectorAll(".sw-bold");
-            if (!overlays.length) return;
-            const tween = gsap.to(overlays, {
-              opacity: 1,
+            const words = el.querySelectorAll(".sw");
+            if (!words.length) return;
+            const tween = gsap.to(words, {
+              color: "#ffffff",
               ease: "none",
               stagger: 0.05,
               scrollTrigger: {
