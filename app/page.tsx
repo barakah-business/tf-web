@@ -106,7 +106,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div aria-hidden="true" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
+          <div aria-hidden="true" className="hero-scroll-cue absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
             <span data-reveal="rise" className="label">
               Scroll
             </span>

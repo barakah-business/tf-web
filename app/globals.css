@@ -323,6 +323,21 @@ html.anim-ready .wa-seq-img img {
   html.anim-ready .wa-cap.active {
     display: flex;
   }
+  /* Fit the whole pinned stack (image + heading + caption) in the viewport:
+     frame width is derived from the height left after those elements. */
+  .wa-seq-pin {
+    padding: 4.5rem 0 1.5rem;
+  }
+  .wa-seq-frame {
+    width: min(100%, calc((100svh - 330px) * 2 / 3), 440px);
+  }
+}
+
+/* Hero scroll cue would overlap the CTAs on short viewports — hide it there */
+@media (max-height: 800px) {
+  .hero-scroll-cue {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
