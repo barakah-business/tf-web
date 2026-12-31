@@ -253,6 +253,51 @@ html.anim-ready [data-draw-line-y] {
   overflow: hidden;
 }
 
+/* Home WhatsApp preview sequence: tall section + CSS-sticky pin.
+   Without JS motion (no html.anim-ready) images stack statically. */
+.wa-seq {
+  height: 340svh;
+}
+.wa-seq-pin {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 0 3rem;
+}
+html:not(.anim-ready) .wa-seq {
+  height: auto;
+}
+html:not(.anim-ready) .wa-seq-pin {
+  position: static;
+  min-height: 0;
+  padding: 0;
+}
+html:not(.anim-ready) .wa-seq-img {
+  margin-bottom: 1.5rem;
+}
+html:not(.anim-ready) .wa-seq-ui {
+  display: none;
+}
+html.anim-ready .wa-seq-stack {
+  height: min(62svh, 640px);
+}
+html.anim-ready .wa-seq-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+html.anim-ready .wa-seq-img:first-child {
+  opacity: 1;
+}
+html.anim-ready .wa-seq-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .faq-answer {
     transition: none !important;
@@ -270,5 +315,22 @@ html.anim-ready [data-draw-line-y] {
   .gold-btn:hover,
   .btn-arrow-track {
     transform: none;
+  }
+  /* WhatsApp preview: stacked images, no pinning or sequencing */
+  .wa-seq {
+    height: auto !important;
+  }
+  .wa-seq-pin {
+    position: static !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .wa-seq-img {
+    position: relative !important;
+    opacity: 1 !important;
+    margin-bottom: 1.5rem;
+  }
+  .wa-seq-ui {
+    display: none !important;
   }
 }

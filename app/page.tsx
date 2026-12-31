@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
 import { ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
 import WordStrip from "@/components/WordStrip";
-import WhatsAppScreenshots from "@/components/WhatsAppScreenshots";
+import WhatsAppPreviewSequence from "@/components/WhatsAppPreviewSequence";
 import { pageMetadata } from "@/lib/seo";
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 const WHATSAPP_URL = WHATSAPP_FLOWS.general;
@@ -118,14 +118,15 @@ export default function Home() {
       <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience", "رفيق", "Companion"]} />
 
       {/*
-        WhatsApp chat preview. The card is solid and still — no particles or
-        scroll effects behind its text.
+        WhatsApp chat preview sequence: pinned while scrolling through the
+        tall section, images cross-fade 1 -> 2 -> 4 (see Motion.tsx). Native
+        scroll only; stacked statically under reduced motion / no JS.
       */}
-      <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-36">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="min-w-0">
-            <Label className="mb-10 text-center">TaqwaForever WhatsApp Chat Preview</Label>
-            <WhatsAppScreenshots />
+      <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="wa-seq relative px-5 md:px-10">
+        <div className="wa-seq-pin mx-auto max-w-[1600px] w-full">
+          <div className="min-w-0 w-full">
+            <Label className="mb-8 text-center">TaqwaForever WhatsApp Chat Preview</Label>
+            <WhatsAppPreviewSequence />
           
           </div>
         </div>
