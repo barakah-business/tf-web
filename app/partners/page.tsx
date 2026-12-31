@@ -6,9 +6,9 @@ import WordStrip from "@/components/WordStrip";
 export const metadata = pageMetadata("/partners", "Build a Legacy of Faith. Create Lasting Impact as the exclusive TaqwaForever City Partner in your city.", "City Partners");
 
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
-const WHATSAPP_URL = WHATSAPP_FLOWS.general;
+const WHATSAPP_URL = WHATSAPP_FLOWS.partner;
 
-const COMMUNITY_IMAGE_URL = "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/a465fc7f438707a623cc56a8b821cef5.png";
+const COMMUNITY_IMAGE_URL = "/images/partners.webp";
 const WHATSAPP_IMAGE_URL = "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/46e9efd90a8541bde0a6915059a3f6a9.png";
 
 /**
