@@ -33,4 +33,30 @@ export const WHATSAPP_FLOWS = {
     whatsappUrl(
       `${INVESTOR_MESSAGE} Investment range: ${details.range}. Investor type: ${details.type}. Timeline: ${details.timeline}. Message: ${details.message}`
     ),
+  /**
+   * Builds a topic-aware WhatsApp URL for submissions from the contact form.
+   */
+  contactMessage: (details: {
+    topic: "general" | "scholars" | "media" | "partner" | "investor";
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }) => {
+    const openingByTopic: Record<typeof details.topic, string> = {
+      general: GENERAL_MESSAGE,
+      scholars: SCHOLARS_MESSAGE,
+      media: MEDIA_MESSAGE,
+      partner: PARTNER_MESSAGE,
+      investor: INVESTOR_MESSAGE,
+    };
+    const parts = [
+      openingByTopic[details.topic],
+      `Name: ${details.name}`,
+      `Email: ${details.email}`,
+      `Subject: ${details.subject}`,
+      `Message: ${details.message}`,
+    ];
+    return whatsappUrl(parts.join("\n"));
+  },
 } as const;

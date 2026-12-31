@@ -227,7 +227,7 @@ export default function Home() {
       <section
         data-shape={4}
         data-text-side="left"
-        data-rail="Lantern"
+        data-rail="CTA"
         className="relative flex min-h-[100svh] items-center overflow-hidden px-5 py-28 md:px-10"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0">

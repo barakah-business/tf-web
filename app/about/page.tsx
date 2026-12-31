@@ -185,7 +185,7 @@ export default function AboutPage() {
       <section
         data-shape={4}
         data-text-side="center"
-        data-rail="Lantern"
+        data-rail="CTA"
         className="relative flex min-h-[55svh] items-center justify-center overflow-hidden px-5 py-20 md:px-10"
       >
         <Rise className="pt-[20svh] text-center lg:pt-0">
