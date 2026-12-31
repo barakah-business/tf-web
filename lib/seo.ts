@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.taqwaaforever.com";
+export const SITE_URL = "https://www.taqwaforever.com";
 export const SITE_NAME = "TaqwaForever";
 export const DEFAULT_TITLE = "TaqwaForever | Faith, one message away";
 export const DEFAULT_DESCRIPTION =

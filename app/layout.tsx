@@ -75,10 +75,10 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: "TaqwaForever",
       url: SITE_URL,
-      logo: `${SITE_URL}/logo.png`,
+      logo: `${SITE_URL}/logo-golden.png`,
       contactPoint: {
         "@type": "ContactPoint",
-        email: "reachus@taqwaaforever.com",
+        email: "reachus@taqwaforever.com",
         contactType: "customer service",
       },
     },

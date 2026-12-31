@@ -58,17 +58,6 @@ export default function FaqPage() {
         </div>
       </section>
 
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png"
-          alt=""
-          loading="lazy"
-          className="h-[42svh] w-full object-cover md:h-[54svh]"
-        />
-      </section>
-
       {/* End — Contact button (lantern) */}
       <section
         data-shape={4}

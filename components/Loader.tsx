@@ -91,7 +91,7 @@ export default function Loader() {
       >
         <LoaderPattern id="tf-loader-circles-desktop" size={160} className="pointer-events-none absolute inset-0 hidden md:block" />
         <LoaderPattern id="tf-loader-circles-phone" size={110} className="pointer-events-none absolute inset-0 md:hidden" />
-        <Image src="/logo.png" alt="" width={3600} height={1398} priority className="relative z-10 h-12 w-auto md:h-14" />
+        <Image src="/logo-golden.png" alt="" width={413} height={609} priority className="relative z-10 h-20 w-auto md:h-24" />
         <div className="relative z-10 flex items-end gap-8 self-end text-gold tabular-nums" style={{ fontSize: "clamp(3rem, 8vw, 7rem)", lineHeight: 1.2 }}>
           <span ref={english} lang="en" className="font-light" style={{ fontFamily: "var(--font-display)" }}>
             000

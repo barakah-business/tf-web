@@ -99,11 +99,29 @@ export function Divider({ className = "" }: { className?: string }) {
 }
 
 /**
- * Paragraph rendered still and fully readable (no word-by-word brightening).
- * Kept under this name so existing call sites are unchanged.
+ * Paragraph that highlights word-by-word as it scrolls through view: text
+ * starts in a readable dimmed cream and each word gains a bold white overlay
+ * (opacity only — no layout shift). Rendered fully readable without JS and
+ * under prefers-reduced-motion; Motion.tsx drives the scrubbed overlay and
+ * honours the Pause animation control.
  */
 export function ScrubParagraph({ text, className = "" }: { text: string; className?: string }) {
-  return <p className={`leading-relaxed text-cream ${className}`}>{text}</p>;
+  const words = text.split(" ");
+  return (
+    <p data-scrub-words className={`leading-relaxed text-cream/60 ${className}`}>
+      {words.map((word, i) => (
+        <span key={i}>
+          <span className="sw">
+            {word}
+            <span aria-hidden="true" className="sw-bold">
+              {word}
+            </span>
+          </span>
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </p>
+  );
 }
 
 export function Rise({

@@ -4,7 +4,7 @@ import { Headline, Label, Divider, ScrubParagraph } from "@/components/ui";
 export const metadata = pageMetadata("/scholar-council", "Trust that is structural: scholar-vetted source material and a five-layer pipeline behind every TaqwaForever answer.", "Scholar Council & Trust");
 
 const IMAGE_URL = "https://images.hostinger.com/54c1da46-ef47-4cb2-9b98-54b6df955eb5.png";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+
 
 const PIPELINE = [
   {
@@ -205,12 +205,6 @@ export default function ScholarCouncilPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
       {/* Footer renders from the root layout (shared) */}
     </>

@@ -4,7 +4,7 @@ import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/co
 export const metadata = pageMetadata("/membership", "Guidance for every kind of seeker — Bismillah, SubhanAllah and Alhamdulillah plans with scholar-validated guidance on WhatsApp.", "Membership");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+
 
 type Plan = {
   name: string;
@@ -189,12 +189,6 @@ export default function MembershipPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
 
       {/* Closing lantern */}

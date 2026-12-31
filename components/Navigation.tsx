@@ -107,7 +107,10 @@ export default function Navigation() {
             className="flex min-h-11 items-center font-body text-xl font-light text-cream md:text-2xl"
             aria-label="TaqwaForever home"
           >
-            <Image src="/logo.png" alt="" width={3600} height={1398} priority className="h-10 w-auto md:h-11" />
+            <span className="flex items-center gap-2.5">
+              <Image src="/logo-emblem.png" alt="" width={394} height={512} priority className="h-10 w-auto md:h-11" />
+              <span className="font-display text-xl font-light tracking-wide text-gold md:text-2xl">TaqwaForever</span>
+            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 min-[1400px]:flex">

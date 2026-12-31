@@ -66,6 +66,19 @@ export default function Motion({ children }: { children: ReactNode }) {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
+    const scrubTweens: gsap.core.Tween[] = [];
+    let scrubPaused = false;
+    const onPauseToggle = (e: Event) => {
+      scrubPaused = Boolean((e as CustomEvent<{ paused?: boolean }>).detail?.paused);
+      scrubTweens.forEach((t) => (scrubPaused ? t.pause() : t.resume()));
+      if (scrubPaused) {
+        // Freeze highlighting at the readable base text while paused.
+        document.querySelectorAll(".sw-bold").forEach((el) => ((el as HTMLElement).style.opacity = "0"));
+      }
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("tf:animation-pause", onPauseToggle);
+
     const init = () => {
       if (cancelled) return;
       document.documentElement.classList.add("anim-ready");
@@ -127,7 +140,25 @@ export default function Motion({ children }: { children: ReactNode }) {
             });
           });
 
-          // Paragraphs render still and fully readable (no word-by-word brightening).
+          // Scroll-highlight paragraphs: bold white overlay words fade in as
+          // the paragraph scrolls through view (opacity only, no reflow).
+          // Honours the Pause animation control via tf:animation-pause.
+          gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
+            const overlays = el.querySelectorAll(".sw-bold");
+            if (!overlays.length) return;
+            const tween = gsap.to(overlays, {
+              opacity: 1,
+              ease: "none",
+              stagger: 0.05,
+              scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                end: "bottom 45%",
+                scrub: true,
+              },
+            });
+            scrubTweens.push(tween);
+          });
 
           // Vertical line that draws as you scroll (roadmap)
           gsap.utils.toArray<HTMLElement>("[data-draw-line-y]").forEach((el) => {
@@ -204,6 +235,7 @@ export default function Motion({ children }: { children: ReactNode }) {
       }
 
       cleanup = () => {
+        window.removeEventListener("tf:animation-pause", onPauseToggle);
         ctx?.revert();
         document.documentElement.classList.remove("anim-ready");
       };

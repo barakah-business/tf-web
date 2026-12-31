@@ -96,7 +96,7 @@ select:focus-visible,
 }
 
 .label {
-  font-size: 12px !important;
+  font-size: 15.6px !important;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 500 !important;
@@ -104,6 +104,23 @@ select:focus-visible,
 
 .arabic {
   font-family: var(--font-arabic);
+}
+
+/* Scroll-highlight paragraphs: each word keeps its normal-flow width (base
+   copy); the bold white copy is absolutely positioned over it and only its
+   opacity is animated, so highlighting never reflows the layout. */
+.sw {
+  position: relative;
+  display: inline-block;
+}
+.sw-bold {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  font-weight: 700;
+  color: #ffffff;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 /* Fixed background layers */

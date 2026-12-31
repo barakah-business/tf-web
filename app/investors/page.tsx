@@ -4,7 +4,7 @@ import { Headline, SmallTitle, Label, Divider, GoldButton, Rise } from "@/compon
 export const metadata = pageMetadata("/investors", "Be part of something bigger than a business — building the future of Islamic digital companionship on WhatsApp.", "Investors");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+
 const MEETING_IMAGE_URL =
   "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/4d8d5e4632a6e24b3f33ab1711be47a3.png";
 const GATHERING_IMAGE_URL =
@@ -261,12 +261,6 @@ export default function InvestorsPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
       {/* Footer renders from the root layout (shared) */}
     </>

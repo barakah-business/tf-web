@@ -5,7 +5,7 @@ import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/co
 export const metadata = pageMetadata("/how-it-works", "From a message to meaningful guidance in four steps — scholar-validated guidance rooted in the Qur'an and Sunnah, delivered on WhatsApp.", "How It Works");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+
 
 // One pinned section per step. `shape` is the step's place in the morph cycle
 // (hero star = 0, then crescent, mihrab, dome, lantern = 1..4).
@@ -181,12 +181,6 @@ export default function HowItWorksPage() {
             />
           </div>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
 
       {/* Finish — lantern held, WhatsApp CTA */}

@@ -6,7 +6,7 @@ import WordStrip from "@/components/WordStrip";
 export const metadata = pageMetadata("/about", "Carrying timeless wisdom into daily life — reconnecting Muslims on WhatsApp with the eternal wisdom of Islam.", "About & Vision");
 
 const STORY_IMAGE_URL = "https://images.hostinger.com/dd2ab630-61a0-493a-b92b-3efb486b044c.png";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+
 const WHATSAPP_URL = "https://wa.me/0000000000";
 
 const WORD_MEANINGS = [
@@ -178,12 +178,6 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
 
       {/* Closing lantern — WhatsApp CTA */}

@@ -6,7 +6,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata = pageMetadata("/contact", "Contact TaqwaForever: general inquiries, scholars and contributors, media and press, WhatsApp, or the contact form.", "Contact");
 
 const WHATSAPP_URL = "https://wa.me/0000000000";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+
 
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -50,8 +50,8 @@ export default function ContactPage() {
             <Label className="mb-10">Contact Options</Label>
 
             <DetailRow label="General Inquiries">
-              <a href="mailto:reachus@taqwaaforever.com" className="nav-link text-goldlight hover:text-cream">
-                Email: reachus@taqwaaforever.com
+              <a href="mailto:reachus@taqwaforever.com" className="nav-link text-goldlight hover:text-cream">
+                Email: reachus@taqwaforever.com
               </a>
             </DetailRow>
 
@@ -64,15 +64,15 @@ export default function ContactPage() {
             <DetailRow label="Scholars & Content Contributors">
               <span>
                 Qualified scholars interested in joining our validation council — Email:{" "}
-                <a href="mailto:team@taqwaaforever.com" className="nav-link text-goldlight hover:text-cream">
-                  team@taqwaaforever.com
+                <a href="mailto:team@taqwaforever.com" className="nav-link text-goldlight hover:text-cream">
+                  team@taqwaforever.com
                 </a>
               </span>
             </DetailRow>
 
             <DetailRow label="Media & Press">
-              <a href="mailto:reachus@taqwaaforever.com" className="nav-link text-goldlight hover:text-cream">
-                Email: reachus@taqwaaforever.com
+              <a href="mailto:reachus@taqwaforever.com" className="nav-link text-goldlight hover:text-cream">
+                Email: reachus@taqwaforever.com
               </a>
             </DetailRow>
           </div>
@@ -100,12 +100,6 @@ export default function ContactPage() {
             Scholars determine the truth. AI and human creators determine the format.
           </p>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
       {/* Footer renders from the root layout (shared) */}
     </>
