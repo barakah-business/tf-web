@@ -114,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience"]} />
+      <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience", "رفيق", "Companion"]} />
 
       {/*
         WhatsApp chat preview. The card is solid and still — no particles or
@@ -255,7 +255,7 @@ export default function Home() {
         </div>
       </section>
 
-      <WordStrip words={["شكر", "Gratitude", "أمل", "Hope", "رحمة", "Mercy"]} reverse />
+      <WordStrip words={["شكر", "Gratitude", "أمل", "Hope", "رحمة", "Mercy", "رفيق", "Companion"]} reverse />
 
       {/* 5 — Final CTA: lantern */}
       <section

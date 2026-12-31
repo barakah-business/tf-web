@@ -94,7 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience"]} />
+      <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience", "رفيق", "Companion"]} />
 
       {/* Pinned: Our Story (mihrab, text left) */}
       <PinnedSection shape={2} rail="Our Story" textSide="left">

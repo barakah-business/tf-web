@@ -123,7 +123,7 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <WordStrip words={["شكر", "Gratitude", "أمل", "Hope", "رحمة", "Mercy"]} reverse />
+      <WordStrip words={["شكر", "Gratitude", "أمل", "Hope", "رحمة", "Mercy", "رفيق", "Companion"]} reverse />
 
       {/* Pinned: Introduction (dome held, text left) */}
       <PinnedBlock shape={3} rail="Introduction" textSide="left">
