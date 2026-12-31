@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 
 type Fields = { name: string; email: string; subject: string; message: string };
 type FieldKey = keyof Fields;
@@ -31,23 +32,21 @@ function validate(fields: Fields): FieldErrors {
 }
 
 /**
- * Client-side validated contact form submitting inquiries to `/api/contact`.
+ * Client-side validated contact form. On submit it validates, then opens the
+ * Investor WhatsApp flow with the sender's name and message appended.
  */
 export default function ContactForm() {
   const [fields, setFields] = useState<Fields>(INITIAL);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [formError, setFormError] = useState<string | null>(null);
-  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
   const onChange = (key: FieldKey) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = e.target.value;
     setFields((f) => ({ ...f, [key]: value }));
     setErrors((errs) => (errs[key] ? { ...errs, [key]: undefined } : errs));
-    setFormError(null);
   };
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const clientErrors = validate(fields);
     if (Object.keys(clientErrors).length > 0) {
@@ -57,37 +56,15 @@ export default function ContactForm() {
       return;
     }
 
-    setSending(true);
-    setFormError(null);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fields),
-      });
-      const data = (await res.json().catch(() => null)) as
-        | { ok?: boolean; error?: string; fieldErrors?: FieldErrors }
-        | null;
-
-      // Success is shown only when the server confirms the email was sent.
-      if (res.ok && data?.ok) {
-        setSent(true);
-        setFields(INITIAL);
-        return;
-      }
-      if (data?.fieldErrors) setErrors(data.fieldErrors);
-      setFormError(data?.error || "Your message could not be sent. Please try again later.");
-    } catch {
-      setFormError("Could not reach the server. Please check your connection and try again.");
-    } finally {
-      setSending(false);
-    }
+    const url = WHATSAPP_FLOWS.investorWithMessage(fields.name.trim(), fields.message.trim());
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSent(true);
   };
 
   if (sent) {
     return (
       <div role="status" className="border border-gold/30 bg-gold/5 px-7 py-10">
-        <h3 className="font-display text-3xl font-light text-cream">Message sent</h3>
+        <h3 className="font-display text-3xl font-light text-cream">Opening WhatsApp</h3>
         <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-cream/75 md:text-base">
           Thank you — your message has been sent. We&apos;ll reply to the email address you gave.
         </p>
@@ -112,11 +89,6 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      {formError ? (
-        <div role="alert" className="mb-8 border border-[#E8937C]/50 bg-[#E8937C]/10 px-5 py-4 text-[15px] font-light text-[#F2B8A6]">
-          {formError}
-        </div>
-      ) : null}
 
       <div className="space-y-8">
         {FIELD_META.map((meta) => {
@@ -169,10 +141,9 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        disabled={sending}
         className="gold-btn group mt-12 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-7 py-3 text-[12px] font-semibold tracking-[0.04em] text-deep hover:bg-goldlight disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <span>{sending ? "Sending…" : "Send message"}</span>
+        <span>Send message</span>
         <span className="btn-arrow" aria-hidden="true">
           <span className="btn-arrow-track">
             <span className="inline-block w-[1.1em] text-center">→</span>

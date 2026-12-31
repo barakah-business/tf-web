@@ -57,14 +57,14 @@ export default function ContactPage() {
             </DetailRow>
 
             <DetailRow label="WhatsApp">
-              <a href={WHATSAPP_URL} className="nav-link text-goldlight hover:text-cream">
-                Message us directly
+              <a href={WHATSAPP_URL} className="font-semibold text-[#25D366] underline decoration-[#25D366] underline-offset-4">
+                WhatsApp - Message us directly
               </a>
             </DetailRow>
 
             <DetailRow label="Scholars & Content Contributors">
               <span>
-                Qualified scholars interested in joining our validation council — Email:{" "}
+                Qualified scholars & content creators interested in joining our vision, please email us at:{" "}
                 <a href="mailto:team@taqwaforever.com" className="nav-link text-goldlight hover:text-cream">
                   team@taqwaforever.com
                 </a>
@@ -79,7 +79,7 @@ export default function ContactPage() {
           </div>
 
           <div className="min-w-0">
-            <Label className="mb-10">Send a message</Label>
+            <Label className="mb-10">Send a Message (Instant)</Label>
             <ContactForm />
           </div>
         </div>
