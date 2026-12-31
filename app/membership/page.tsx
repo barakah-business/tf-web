@@ -1,118 +1,12 @@
 import { pageMetadata } from "@/lib/seo";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import MembershipPlans from "@/components/MembershipPlans";
 
-export const metadata = pageMetadata("/membership", "Guidance for every kind of seeker — Bismillah, SubhanAllah and Alhamdulillah plans with scholar-validated guidance on WhatsApp.", "Membership");
+export const metadata = pageMetadata("/membership", "Guidance for every kind of seeker — Bismillah, SubhanAllah, Alhamdulillah and MashaAllah plans with scholar-validated guidance on WhatsApp.", "Membership");
 
-const WHATSAPP_URL = "https://wa.me/0000000000";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
-type Plan = {
-  name: string;
-  badge?: string;
-  price: string;
-  description: string;
-  benefits: string[];
-  cta: string;
-};
-
-const PLANS: Plan[] = [
-  {
-    name: "Bismillah — The Beginning",
-    price: "Free",
-    description:
-      "Begin your journey towards a stronger connection with Allah through authentic Islamic knowledge, daily remembrance, and personalized guidance.",
-    benefits: [
-      "WhatsApp Access",
-      "AI Islamic Companion",
-      "1 Question or Conversation per Day",
-      "Daily Quran Verse",
-      "Daily Hadith",
-      "Daily Dua & Dhikr",
-      "Prayer Time & Jumu'ah Reminders",
-      "Islamic Calendar & Important Islamic Date Reminders",
-      "1 Personalized Islamic Preference",
-    ],
-    cta: "Choose Bismillah",
-  },
-  {
-    name: "SubhanAllah — The Journey",
-    badge: "Most Popular",
-    price: "₹299/month",
-    description:
-      "Strengthen your faith through deeper learning, personalized guidance, and meaningful daily practice.",
-    benefits: [
-      "Everything in Bismillah, Plus",
-      "3 Questions or Conversations per Day",
-      "Voice Conversations (1 Language)",
-      "5 Guided Islamic Learning Videos Every Month",
-      "Complete Quran Access with Translation & Tafsir",
-      "Guided Dhikr & Daily Reflection",
-      "Personalized Islamic Learning Path",
-      "3 Faith & Lifestyle Personalizations",
-      "Limited Islamic Marketplace Access",
-      "Priority Scholar Q&A",
-    ],
-    cta: "Choose SubhanAllah",
-  },
-  {
-    name: "Alhamdulillah — The Blessing",
-    price: "₹599/month",
-    description:
-      "Experience a richer journey of faith with unlimited guidance, family-focused features, and a complete Islamic digital ecosystem.",
-    benefits: [
-      "Everything in SubhanAllah, Plus",
-      "Unlimited Questions & AI Conversations",
-      "Voice Conversations in Multiple Languages",
-      "Unlimited Islamic Learning Videos",
-      "Unlimited Quran, Hadith & Tafsir Library",
-      "Priority AI Responses",
-      "Complete Islamic Marketplace Access",
-      "Advanced Personalized Faith Guidance",
-      "Family Islamic Dashboard (Optional)",
-      "Premium Live Lectures & Scholar Sessions (Optional)",
-      "Early Access to New Features",
-    ],
-    cta: "Choose Alhamdulillah",
-  },
-];
-
-/** Renders an individual subscription plan tier card with price display and included benefits. */
-function PlanCard({ plan }: { plan: Plan }) {
-  return (
-    <article
-      data-reveal="rise"
-      className="relative flex flex-col border border-gold/25 bg-deep/70 px-7 pb-10 pt-24 text-center backdrop-blur-sm md:px-9"
-      style={{ borderRadius: "50% 50% 0 0 / 14% 14% 0 0" }}
-    >
-      {plan.badge ? (
-        <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-deep">
-          {plan.badge}
-        </span>
-      ) : null}
-
-      <h3 className="font-display text-3xl font-light leading-tight text-cream">{plan.name}</h3>
-
-      <p className="label mt-8">Price</p>
-      <div className="mt-3 font-display text-5xl font-light leading-none text-cream">{plan.price}</div>
-
-      <p className="mx-auto mt-6 max-w-sm text-[15px] font-light leading-relaxed text-cream/75">{plan.description}</p>
-
-      <p className="label mt-10 text-left">Includes:</p>
-      <div className="mt-2 flex-1 text-left">
-        {plan.benefits.map((benefit) => (
-          <div key={benefit} className="py-3">
-            <p className="text-[15px] font-light leading-relaxed text-cream/85">{benefit}</p>
-            <Divider className="mt-3" />
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-10">
-        <GoldButton href={WHATSAPP_URL}>{plan.cta}</GoldButton>
-      </div>
-    </article>
-  );
-}
 
 /**
  * Membership page displaying subscription plans, rationale, and membership terms.
@@ -147,11 +41,7 @@ export default function MembershipPage() {
           <h2 className="sr-only">Plans</h2>
           <Label className="mb-16">Plans</Label>
 
-          <div className="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {PLANS.map((plan) => (
-              <PlanCard key={plan.name} plan={plan} />
-            ))}
-          </div>
+          <MembershipPlans />
         </div>
       </section>
 
@@ -183,25 +73,19 @@ export default function MembershipPage() {
                 next renewal period.
               </p>
               <p>
-                Complete billing cycle, cancellation, refund, and accepted payment-method details are presented clearly
-                at checkout before you confirm any subscription.
+                Complete billing cycle, cancellation, and WhatsApp activation details are presented clearly
+                before you confirm any subscription. No payment is taken online through this website.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
-      </section>
-
       {/* Closing lantern */}
       <section
         data-shape={4}
         data-text-side="left"
-        data-rail="Lantern"
+        data-rail="CTA"
         className="relative flex min-h-[100svh] items-center overflow-hidden px-5 py-28 md:px-10"
       >
         <div className="mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">

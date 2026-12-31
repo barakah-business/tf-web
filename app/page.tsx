@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
 import { ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
 import WordStrip from "@/components/WordStrip";
+import WhatsAppPreviewSequence from "@/components/WhatsAppPreviewSequence";
 import { pageMetadata } from "@/lib/seo";
-const WHATSAPP_URL = "https://wa.me/0000000000";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.general;
 
 export const metadata = pageMetadata("", "Faith companion powered by AI for personalized daily guidance on WhatsApp — scholar-validated wisdom from the Qur'an and authentic Hadith.");
 /** Hero brand name: always sharp and visible, normal tracking. */
@@ -117,49 +118,14 @@ export default function Home() {
       <WordStrip words={["إيمان", "Faith", "عِلم", "Knowledge", "صبر", "Patience", "رفيق", "Companion"]} />
 
       {/*
-        WhatsApp chat preview. The card is solid and still — no particles or
-        scroll effects behind its text.
+        WhatsApp chat preview sequence: two-column, pinned while scrolling
+        through the tall section, images slide up 1 -> 2 -> 4 over each other
+        (see Motion.tsx). Native scroll only; stacked statically under
+        reduced motion / no JS. Fits one viewport height, then releases.
       */}
-      <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-36">
-        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-2">
-          <div className="min-w-0 pt-[24svh] lg:pt-0">
-            <Label className="mb-10 text-center">WhatsApp Chat Preview</Label>
-            <div className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] border border-gold/25" style={{ backgroundColor: "#0A1F17" }}>
-              <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4" style={{ backgroundColor: "#0B2E23" }}>
-                <span aria-hidden="true" className="block h-11 w-11 shrink-0 overflow-hidden rounded-full bg-gold">
-                  <Image src="/logo-1.png" alt="" width={3750} height={3750} className="h-full w-full object-cover" />
-                </span>
-                <p className="flex flex-wrap items-baseline gap-x-2 text-cream">
-                  <span className="font-medium">TaqwaForever</span>
-                  <span className="flex items-center gap-1.5 text-sm font-light text-cream/75">
-                    <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald" />— online
-                  </span>
-                </p>
-              </div>
-
-              <div className="space-y-3 px-5 py-6">
-                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                  Assalamu alaikum. How are you feeling today?
-                </p>
-                <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                  Honestly a bit overwhelmed with work.
-                </p>
-                <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                  May Allah ease it for you. The Prophet ﷺ taught us that after hardship comes ease. Would you like a short reflection on patience?
-                </p>
-                <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald/25 px-4 py-3 text-[15px] font-light leading-relaxed text-cream">
-                  Yes please.
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
-                <span className="text-[15px] font-light text-cream/70">Message</span>
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-base text-deep">
-                  ↑
-                </span>
-              </div>
-            </div>
-          </div>
+      <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="wa-seq relative px-5 md:px-10">
+        <div className="wa-seq-pin mx-auto w-full max-w-[1600px]">
+          <WhatsAppPreviewSequence />
         </div>
       </section>
 
@@ -169,7 +135,7 @@ export default function Home() {
           {FEATURES.map((feature) => (
             <div key={feature.title} data-reveal="rise">
               <span aria-hidden="true" className="mb-6 inline-block h-2.5 w-2.5 rotate-45 bg-gold" />
-              <h2 className="font-display text-2xl font-light leading-snug text-cream md:text-[1.7rem]">{feature.title}</h2>
+              <h2 className="font-display text-2xl font-light leading-snug text-gold md:text-[1.7rem]">{feature.title}</h2>
               <p className="mt-3 max-w-sm text-[15px] font-light leading-relaxed text-cream/75 md:text-base">{feature.text}</p>
             </div>
           ))}
@@ -261,7 +227,7 @@ export default function Home() {
       <section
         data-shape={4}
         data-text-side="left"
-        data-rail="Lantern"
+        data-rail="CTA"
         className="relative flex min-h-[100svh] items-center overflow-hidden px-5 py-28 md:px-10"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0">

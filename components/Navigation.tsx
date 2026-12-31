@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -107,7 +108,10 @@ export default function Navigation() {
             className="flex min-h-11 items-center font-body text-xl font-light text-cream md:text-2xl"
             aria-label="TaqwaForever home"
           >
-            <Image src="/logo.png" alt="" width={3600} height={1398} priority className="h-10 w-auto md:h-11" />
+            <span className="flex items-center gap-2.5">
+              <Image src="/logo-emblem.png" alt="" width={394} height={512} priority className="h-10 w-auto md:h-11" />
+              <span className="font-display text-xl font-light tracking-wide text-gold md:text-2xl">TaqwaForever</span>
+            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 min-[1400px]:flex">
@@ -126,7 +130,7 @@ export default function Navigation() {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/0000000000"
+              href={WHATSAPP_FLOWS.general}
               aria-hidden={!showCta}
               tabIndex={showCta ? undefined : -1}
               className={`gold-btn hidden min-h-11 items-center rounded-full border border-gold px-5 py-2 text-[12px] font-semibold tracking-[0.04em] text-gold transition-[background-color,color,opacity,visibility] duration-300 hover:bg-gold hover:text-deep sm:inline-flex ${
@@ -182,7 +186,7 @@ export default function Navigation() {
           ))}
         </nav>
         <a
-          href="https://wa.me/0000000000"
+          href={WHATSAPP_FLOWS.general}
           onClick={() => setOpen(false)}
           tabIndex={open ? 0 : -1}
           className="mt-10 inline-flex min-h-11 w-fit items-center rounded-full border border-gold px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-gold"

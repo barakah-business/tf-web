@@ -6,6 +6,7 @@
   --color-cream: #f5efe0;
   --color-gold: #d9b36c;
   --color-goldlight: #f2dca6;
+  --color-mutedgold: #bfae7a;
   --color-emerald: #2fa67a;
   /* Single source of truth for site-wide typography: --font-display (headings) and --font-body (body text). */
   --font-display: var(--font-montserrat), system-ui, sans-serif;
@@ -96,7 +97,7 @@ select:focus-visible,
 }
 
 .label {
-  font-size: 12px !important;
+  font-size: 15.6px !important;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 500 !important;
@@ -104,6 +105,13 @@ select:focus-visible,
 
 .arabic {
   font-family: var(--font-arabic);
+}
+
+/* Scroll-highlight paragraphs: single text layer. Each word span transitions
+   colour only (muted gold -> white) via Motion.tsx, so font metrics, spacing
+   and wrapping never change and text cannot ghost/doubles. */
+.sw {
+  color: var(--color-mutedgold);
 }
 
 /* Fixed background layers */
@@ -235,6 +243,88 @@ html.anim-ready [data-draw-line-y] {
   overflow: hidden;
 }
 
+/* Home WhatsApp preview sequence: tall section + CSS-sticky pin.
+   Without JS motion (no html.anim-ready) images stack statically. */
+.wa-seq {
+  height: 340svh;
+}
+.wa-seq-pin {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 0 3rem;
+}
+html:not(.anim-ready) .wa-seq {
+  height: auto;
+}
+html:not(.anim-ready) .wa-seq-pin {
+  position: static;
+  min-height: 0;
+  padding: 0;
+}
+/* Stacked fallback: each image in its own frame, all captions visible */
+html:not(.anim-ready) .wa-seq-frame {
+  width: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+html:not(.anim-ready) .wa-seq-img {
+  position: relative;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(217, 179, 108, 0.25);
+  border-radius: 1.8rem;
+  background: rgba(2, 10, 8, 0.8);
+}
+html:not(.anim-ready) .wa-seq-img img {
+  height: auto !important;
+}
+/* Pinned sequence: frame matches the 2:3 screenshots, sized to fit viewport */
+.wa-seq-frame {
+  width: min(100%, calc(72svh * 2 / 3), 440px);
+  aspect-ratio: 2 / 3;
+}
+html.anim-ready .wa-seq-img {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+html.anim-ready .wa-seq-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+/* Numbered captions: active in white with gold progress line, others muted gold */
+.wa-cap {
+  color: var(--color-mutedgold);
+  transition: color 0.4s ease;
+}
+.wa-cap.active {
+  color: #ffffff;
+}
+.wa-cap-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wa-cap.active .wa-cap-line {
+  transform: scaleX(1);
+}
+/* Mobile: image above the active caption only */
+@media (max-width: 1023.5px) {
+  html.anim-ready .wa-cap {
+    display: none;
+  }
+  html.anim-ready .wa-cap.active {
+    display: flex;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .faq-answer {
     transition: none !important;
@@ -252,5 +342,49 @@ html.anim-ready [data-draw-line-y] {
   .gold-btn:hover,
   .btn-arrow-track {
     transform: none;
+  }
+  /* Scroll-highlight: show the whole paragraph in white, no colour sweep */
+  [data-scrub-words],
+  [data-scrub-words] .sw {
+    color: #ffffff !important;
+  }
+  /* WhatsApp preview: stacked images, no pinning or sequencing */
+  .wa-seq {
+    height: auto !important;
+  }
+  .wa-seq-pin {
+    position: static !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .wa-seq-img {
+    position: relative !important;
+    opacity: 1 !important;
+    margin-bottom: 1.5rem;
+  }
+  .wa-seq-ui {
+    display: none !important;
+  }
+  .wa-seq-frame {
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .wa-seq-img {
+    border: 1px solid rgba(217, 179, 108, 0.25);
+    border-radius: 1.8rem;
+    background: rgba(2, 10, 8, 0.8);
+  }
+  .wa-seq-img img {
+    height: auto !important;
+  }
+  .wa-cap {
+    color: #ffffff !important;
+  }
+  .wa-cap-line {
+    transform: scaleX(1) !important;
   }
 }

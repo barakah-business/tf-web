@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Headline, Label, Divider, GoldButton, Rise } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 import { FAQS } from "@/lib/faq-data";
 
 const faqJsonLd = {
@@ -58,17 +59,6 @@ export default function FaqPage() {
         </div>
       </section>
 
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png"
-          alt=""
-          loading="lazy"
-          className="h-[42svh] w-full object-cover md:h-[54svh]"
-        />
-      </section>
-
       {/* End — Contact button (lantern) */}
       <section
         data-shape={4}
@@ -80,7 +70,7 @@ export default function FaqPage() {
           <Label className="mb-6">Still have questions?</Label>
           <Headline as="h2" text="We're just one message away." accent="message" />
           <Rise className="mt-12">
-            <GoldButton href="/contact">Contact</GoldButton>
+            <GoldButton href={WHATSAPP_FLOWS.general}>REACH US NOW</GoldButton>
           </Rise>
         </div>
       </section>

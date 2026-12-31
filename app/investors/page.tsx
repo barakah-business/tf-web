@@ -1,14 +1,15 @@
 import { pageMetadata } from "@/lib/seo";
 import { Headline, SmallTitle, Label, Divider, GoldButton, Rise } from "@/components/ui";
+import IntentForm from "@/components/IntentForm";
 
 export const metadata = pageMetadata("/investors", "Be part of something bigger than a business — building the future of Islamic digital companionship on WhatsApp.", "Investors");
 
-const WHATSAPP_URL = "https://wa.me/0000000000";
-const BACKGROUND_IMAGE_URL = "https://images.hostinger.com/f9eb0102-5193-4556-9c57-6f1e8141fa35.png";
+import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_FLOWS.investor;
+
 const MEETING_IMAGE_URL =
   "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/4d8d5e4632a6e24b3f33ab1711be47a3.png";
-const GATHERING_IMAGE_URL =
-  "https://horizons-cdn.hostinger.com/62b39015-1fe6-45a4-b025-18060f6561c5/fac204667ee691b968ac5d439c71b777.png";
+const GATHERING_IMAGE_URL = "/images/investors.webp";
 
 // Opportunity points — each row is the supplied wording split at its em dash.
 const OPPORTUNITY_POINTS: Array<{ lead: string | null; text: string }> = [
@@ -244,6 +245,16 @@ export default function InvestorsPage() {
         </div>
       </section>
 
+      {/* Intent for Investment */}
+      <section data-rail="Intent for Investment" className="relative px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="max-w-2xl">
+            <SectionHeading label="Intent for Investment" title="Share your intent" />
+            <IntentForm />
+          </div>
+        </div>
+      </section>
+
       {/* Disclaimer */}
       <section data-rail="Disclaimer" className="relative px-5 pb-32 pt-4 md:px-10 md:pb-40">
         <div className="mx-auto max-w-[1600px]">
@@ -261,12 +272,6 @@ export default function InvestorsPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Decorative background asset (standalone image strip, no text over it) */}
-      <section aria-hidden="true" className="relative overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BACKGROUND_IMAGE_URL} alt="" loading="lazy" className="h-[42svh] w-full object-cover md:h-[54svh]" />
       </section>
       {/* Footer renders from the root layout (shared) */}
     </>

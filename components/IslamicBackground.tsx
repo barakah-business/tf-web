@@ -1,7 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-
 const GOLD = "#D9B36C";
 
 function diamond(cx: number, cy: number, r: number): string {
@@ -70,12 +68,9 @@ function VineStrip({ side }: { side: "left" | "right" }) {
 
 /**
  * Fixed geometric background (shared layout, behind the particles).
- * Currently gated to the Home page for review — remove the pathname gate
- * to apply the base pattern on every page.
+ * Applied on every page so all page backgrounds match Home.
  */
 export default function IslamicBackground() {
-  const pathname = usePathname();
-  if (pathname !== "/") return null;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">

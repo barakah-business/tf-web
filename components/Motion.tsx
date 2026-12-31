@@ -66,6 +66,15 @@ export default function Motion({ children }: { children: ReactNode }) {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
+    const scrubTweens: gsap.core.Animation[] = [];
+    let scrubPaused = false;
+    const onPauseToggle = (e: Event) => {
+      scrubPaused = Boolean((e as CustomEvent<{ paused?: boolean }>).detail?.paused);
+      scrubTweens.forEach((t) => (scrubPaused ? t.pause() : t.resume()));
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("tf:animation-pause", onPauseToggle);
+
     const init = () => {
       if (cancelled) return;
       document.documentElement.classList.add("anim-ready");
@@ -127,7 +136,63 @@ export default function Motion({ children }: { children: ReactNode }) {
             });
           });
 
-          // Paragraphs render still and fully readable (no word-by-word brightening).
+          // Scroll-highlight paragraphs: single layer — word colour sweeps
+          // muted gold -> white in reading order as the paragraph scrolls
+          // through view (colour only, so metrics/wrapping never change).
+          // Honours the Pause animation control via tf:animation-pause.
+          gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
+            const words = el.querySelectorAll(".sw");
+            if (!words.length) return;
+            const tween = gsap.to(words, {
+              color: "#ffffff",
+              ease: "none",
+              stagger: 0.05,
+              scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                end: "bottom 45%",
+                scrub: true,
+              },
+            });
+            scrubTweens.push(tween);
+          });
+
+          // Home WhatsApp preview sequence: inside a tall CSS-sticky section,
+          // each new image slides up over the previous one (which scales down
+          // slightly behind it); native scroll, fully reversible, releases
+          // when the section ends. The active numbered caption follows
+          // progress. Pausable via the shared control.
+          gsap.utils.toArray<HTMLElement>("[data-wa-sequence]").forEach((root) => {
+            const section = root.closest<HTMLElement>(".wa-seq") || root;
+            const imgs = Array.from(root.querySelectorAll<HTMLElement>(".wa-seq-img"));
+            if (imgs.length < 2) return;
+            const caps = Array.from(root.querySelectorAll<HTMLElement>("[data-wa-cap]"));
+            let current = 0;
+
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true,
+                onUpdate: (self) => {
+                  const idx = Math.min(imgs.length - 1, Math.floor(self.progress * imgs.length));
+                  if (idx !== current) {
+                    current = idx;
+                    caps.forEach((cap, i) => cap.classList.toggle("active", i === idx));
+                  }
+                },
+              },
+            });
+            tl.to({}, { duration: 0.7 });
+            tl.fromTo(imgs[1], { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power1.inOut" }, 0.7);
+            tl.to(imgs[0], { scale: 0.92, duration: 0.55, ease: "power1.inOut" }, 0.7);
+            tl.to({}, { duration: 0.7 }, 1.35);
+            tl.fromTo(imgs[2], { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power1.inOut" }, 2.05);
+            tl.to(imgs[1], { scale: 0.92, duration: 0.55, ease: "power1.inOut" }, 2.05);
+            tl.to({}, { duration: 0.7 }, 2.7);
+            scrubTweens.push(tl);
+          });
 
           // Vertical line that draws as you scroll (roadmap)
           gsap.utils.toArray<HTMLElement>("[data-draw-line-y]").forEach((el) => {
@@ -204,6 +269,7 @@ export default function Motion({ children }: { children: ReactNode }) {
       }
 
       cleanup = () => {
+        window.removeEventListener("tf:animation-pause", onPauseToggle);
         ctx?.revert();
         document.documentElement.classList.remove("anim-ready");
       };
