@@ -26,17 +26,7 @@
 }
 
 :root {
-  /* Particle system palette & per-shape ambient glow tints (golden tones only) */
-  --particle-color-primary: #d9b36c;
-  --particle-color-highlight: #f2dca6;
-  --particle-color-accent: #c49645;
-  --particle-glow-0: 217, 179, 108;
-  --particle-glow-1: 235, 206, 142;
-  --particle-glow-2: 212, 168, 92;
-  --particle-glow-3: 242, 220, 166;
-  --particle-glow-4: 228, 188, 114;
-
-  --glow: var(--particle-glow-0);
+  --glow: 217, 179, 108;
 }
 
 html {

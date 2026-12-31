@@ -178,8 +178,8 @@ export default function Home() {
 
       <ArchDivider />
 
-      {/* 2 — Pinned: Why TaqwaForever (tasbih, text left) */}
-      <PinnedShell shape={2} rail="Why TaqwaForever" textSide="left">
+      {/* 2 — Pinned: Why TaqwaForever (crescent, text left) */}
+      <PinnedShell shape={1} rail="Why TaqwaForever" textSide="left">
         <Rise className="mb-6 flex items-baseline gap-4">
           <span className="font-display text-3xl font-light italic text-gold">I.</span>
           <Label className="mb-0">Why TaqwaForever</Label>
@@ -192,8 +192,8 @@ export default function Home() {
         />
       </PinnedShell>
 
-      {/* 3 — Pinned: Not Devotional Content. Life Content. (islamic chat phone, text right) */}
-      <PinnedShell shape={1} rail="Life Content" textSide="right">
+      {/* 3 — Pinned: Not Devotional Content. Life Content. (mihrab, text right) */}
+      <PinnedShell shape={2} rail="Life Content" textSide="right">
         <Rise className="mb-6 flex items-baseline gap-4">
           <span className="font-display text-3xl font-light italic text-gold">II.</span>
           <Label className="mb-0">Not Devotional Content. Life Content.</Label>
