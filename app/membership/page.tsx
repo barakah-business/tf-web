@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph, Rise, WhatsAppButton } from "@/components/ui";
 import MembershipPlans from "@/components/MembershipPlans";
 
 export const metadata = pageMetadata("/membership", "Guidance for every kind of seeker — Bismillah, SubhanAllah, Alhamdulillah and MashaAllah plans with scholar-validated guidance on WhatsApp.", "Membership");
@@ -56,7 +56,7 @@ export default function MembershipPage() {
               never different quality of truth.
             </p>
             <Rise className="mt-10">
-              <GoldButton href={WHATSAPP_URL}>Choose Your Path</GoldButton>
+              <WhatsAppButton href={WHATSAPP_URL}>Choose Your Path</WhatsAppButton>
             </Rise>
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function MembershipPage() {
               className="mt-8 max-w-md"
             />
             <Rise className="mt-10">
-              <GoldButton href={WHATSAPP_URL}>Choose Your Path</GoldButton>
+              <WhatsAppButton href={WHATSAPP_URL}>Choose Your Path</WhatsAppButton>
             </Rise>
           </div>
           <div aria-hidden="true" className="hidden lg:block" />

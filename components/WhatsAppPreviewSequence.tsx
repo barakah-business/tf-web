@@ -39,10 +39,10 @@ const STEPS = [
  */
 export default function WhatsAppPreviewSequence() {
   return (
-    <div data-wa-sequence className="grid w-full items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div data-wa-sequence className="grid w-full items-center gap-5 lg:grid-cols-2 lg:gap-16">
       {/* Left: heading + numbered captions */}
       <div className="order-2 min-w-0 lg:order-1">
-        <Label className="mb-10">TaqwaForever WhatsApp Chat Preview</Label>
+        <Label className="mb-5 lg:mb-10">TaqwaForever WhatsApp Chat Preview</Label>
         <ol className="space-y-7">
           {STEPS.map((step, i) => (
             <li key={step.src} data-wa-cap className={`wa-cap flex gap-5 ${i === 0 ? "active" : ""}`}>

@@ -323,6 +323,71 @@ html.anim-ready .wa-seq-img img {
   html.anim-ready .wa-cap.active {
     display: flex;
   }
+  /* Fit the whole pinned stack (image + heading + caption) in the viewport:
+     frame width is derived from the height left after those elements. */
+  .wa-seq-pin {
+    padding: 4.5rem 0 1.5rem;
+  }
+  .wa-seq-frame {
+    width: min(100%, calc((100svh - 330px) * 2 / 3), 440px);
+  }
+}
+
+/* How It Works step particles: soft golden dots drifting behind the text.
+   Animation runs only while the step is in view (.is-active); the glow
+   brightens slightly for the active step. Paused entirely with no JS. */
+.step-particles {
+  opacity: 0.45;
+  transition: opacity 0.8s ease;
+}
+.step-particles.is-active {
+  opacity: 1;
+}
+.step-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(242, 220, 166, 0.9) 0%, rgba(217, 179, 108, 0) 70%);
+  opacity: 0.55;
+  animation-name: step-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-play-state: paused;
+}
+.step-particles.is-active .step-particle {
+  animation-play-state: running;
+}
+@keyframes step-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(6px, -18px, 0);
+  }
+}
+/* Step image frame: sized so text + image fit one viewport height on mobile */
+.step-img-frame {
+  width: min(78vw, 34svh, 340px);
+}
+@media (min-width: 1024px) {
+  .step-img-frame {
+    width: 100%;
+    max-width: 440px;
+  }
+}
+
+/* Fewer particles on mobile */
+@media (max-width: 1023.5px) {
+  .step-particle:nth-child(n + 8) {
+    display: none;
+  }
+}
+
+/* Hero scroll cue would overlap the CTAs on short viewports — hide it there */
+@media (max-height: 800px) {
+  .hero-scroll-cue {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -386,5 +451,9 @@ html.anim-ready .wa-seq-img img {
   }
   .wa-cap-line {
     transform: scaleX(1) !important;
+  }
+  /* Step particles: static dots, no drift */
+  .step-particle {
+    animation: none !important;
   }
 }

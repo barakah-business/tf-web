@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
-import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph, Rise, WhatsAppButton } from "@/components/ui";
 import WordStrip from "@/components/WordStrip";
 
 export const metadata = pageMetadata("/about", "Carrying timeless wisdom into daily life — reconnecting Muslims on WhatsApp with the eternal wisdom of Islam.", "About & Vision");
@@ -189,7 +189,7 @@ export default function AboutPage() {
         className="relative flex min-h-[55svh] items-center justify-center overflow-hidden px-5 py-20 md:px-10"
       >
         <Rise className="pt-[20svh] text-center lg:pt-0">
-          <GoldButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</GoldButton>
+          <WhatsAppButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</WhatsAppButton>
         </Rise>
       </section>
       {/* Footer renders from the root layout (shared) */}

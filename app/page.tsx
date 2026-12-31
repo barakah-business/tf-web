@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise, WhatsAppButton } from "@/components/ui";
 import { ArchDivider, ClosingLanterns } from "@/components/IslamicBackground";
 import WordStrip from "@/components/WordStrip";
 import WhatsAppPreviewSequence from "@/components/WhatsAppPreviewSequence";
@@ -98,7 +98,7 @@ export default function Home() {
             </p>
             <div data-hero-cta>
               <Rise className="mt-8 flex flex-wrap justify-center gap-4">
-                <GoldButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</GoldButton>
+                <WhatsAppButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</WhatsAppButton>
                 <GoldButton href="/how-it-works" outline>
                   See How It Works
                 </GoldButton>
@@ -106,7 +106,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div aria-hidden="true" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
+          <div aria-hidden="true" className="hero-scroll-cue absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
             <span data-reveal="rise" className="label">
               Scroll
             </span>
@@ -237,7 +237,7 @@ export default function Home() {
           <div className="min-w-0 pt-[24svh] lg:pt-0">
             <Headline as="h2" text="Faith, once carried only in mosques and texts, is now a conversation away." accent="conversation" />
             <Rise className="mt-12">
-              <GoldButton href={WHATSAPP_URL}>Begin on WhatsApp</GoldButton>
+              <WhatsAppButton href={WHATSAPP_URL}>Begin on WhatsApp</WhatsAppButton>
             </Rise>
           </div>
           <div aria-hidden="true" className="hidden lg:block" />

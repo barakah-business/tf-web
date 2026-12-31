@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui";
 
 type Fields = { range: string; investorType: string; timeline: string; message: string };
 type FieldKey = keyof Fields;
@@ -80,7 +81,8 @@ export default function IntentForm() {
         })}
       </div>
 
-      <button type="submit" className="gold-btn group mt-12 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-7 py-3 text-[12px] font-semibold tracking-[0.04em] text-deep hover:bg-goldlight">
+      <button type="submit" className="gold-btn group mt-12 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-7 py-3 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]">
+        <WhatsAppIcon className="h-4 w-4" />
         <span>Submit Intent on WhatsApp</span>
         <span className="btn-arrow" aria-hidden="true">
           <span className="btn-arrow-track">

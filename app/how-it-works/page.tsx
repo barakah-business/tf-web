@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
-import WhatsAppScreenshots from "@/components/WhatsAppScreenshots";
+import { Headline, Label, Divider, ScrubParagraph, Rise, WhatsAppButton } from "@/components/ui";
+import Image from "next/image";
+import StepParticles from "@/components/StepParticles";
 
 export const metadata = pageMetadata("/how-it-works", "From a message to meaningful guidance in four steps — scholar-validated guidance rooted in the Qur'an and Sunnah, delivered on WhatsApp.", "How It Works");
 
@@ -15,21 +16,29 @@ const STEPS = [
     number: "01",
     title: "Start on WhatsApp",
     text: "No app to download. No account to create. Simply message TaqwaForever on WhatsApp and begin.",
+    image: "/images/whatsapp-hitw-1.webp",
+    alt: "TaqwaForever WhatsApp conversation — finding inner peace",
   },
   {
     number: "02",
     title: "Share What’s on Your Mind",
     text: "Ask a question. Share a struggle. Tell your companion what today feels like — a hard day at work, a family conflict, a moment of doubt, or simply curiosity about an observance or verse.",
+    image: "/images/whatsapp-hitw-2.webp",
+    alt: "TaqwaForever WhatsApp conversation — faith and peace anywhere",
   },
   {
     number: "03",
     title: "Receive Scholar-Validated Guidance",
     text: "Your companion responds with wisdom rooted in the Qur’an and Sunnah — shaped as real-life story and reflection, not sermon. Every word has passed through scholarly review before it ever reached you.",
+    image: "/images/whatsapp-hitw-4.webp",
+    alt: "TaqwaForever WhatsApp conversation — guidance and encouragement from your AI companion",
   },
   {
     number: "04",
     title: "Build a Daily Rhythm",
     text: "Receive personalized reflection prompts, observance explanations, and gentle reminders that fit naturally into your day — as continuous or as occasional as you’d like.",
+    image: "/images/whatsapp-hitw-3.webp",
+    alt: "TaqwaForever WhatsApp conversation — a daily spiritual routine with prayer reminders",
   },
 ];
 
@@ -42,22 +51,19 @@ function StepSection({ index }: { index: number }) {
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
-          {textSide === "left" ? (
-            <>
-              <div className="min-w-0 pt-[24svh] lg:pt-0">
-                <StepContent step={step} />
-              </div>
-              <div aria-hidden="true" className="hidden lg:block" />
-            </>
-          ) : (
-            <>
-              <div aria-hidden="true" className="hidden lg:block" />
-              <div className="min-w-0 pt-[24svh] lg:pt-0">
-                <StepContent step={step} />
-              </div>
-            </>
-          )}
+        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-6 lg:grid-cols-2 lg:gap-16">
+          {/* Text beside its image on desktop (alternating); above it on mobile */}
+          <div className={`relative min-w-0 pt-[14svh] lg:pt-0 ${textSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
+            <StepParticles seed={index + 1} />
+            <div className="relative">
+              <StepContent step={step} />
+            </div>
+          </div>
+          <figure data-reveal="rise" className={`min-w-0 ${textSide === "left" ? "lg:order-2" : "lg:order-1"}`}>
+            <div className="step-img-frame mx-auto aspect-square overflow-hidden rounded-[28px] border border-gold/30 shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
+              <Image src={step.image} alt={step.alt} width={1254} height={1254} sizes="(max-width: 1023px) 78vw, 440px" className="h-full w-full object-cover" />
+            </div>
+          </figure>
         </div>
       </div>
     </section>
@@ -70,7 +76,7 @@ function StepContent({ step }: { step: (typeof STEPS)[number] }) {
       <Rise className="mb-6">
         <span className="font-display text-3xl font-light italic text-gold">{step.number}.</span>
       </Rise>
-      <Headline as="h2" text={step.title} />
+      <Headline as="h2" text={step.title} className="text-balance" />
       <Divider className="mt-8 w-24" />
       <ScrubParagraph text={step.text} className="mt-8 max-w-md" />
     </>
@@ -106,14 +112,6 @@ export default function HowItWorksPage() {
         <StepSection key={i} index={i} />
       ))}
 
-      {/* WhatsApp chat preview (solid, still) */}
-      <section data-rail="WhatsApp Preview" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-36">
-        <div className="mx-auto max-w-[1600px]">
-          <Label className="mb-10 text-center">TaqwaForever WhatsApp Chat Preview</Label>
-          <WhatsAppScreenshots />
-        </div>
-      </section>
-
       {/* The Trust Architecture Behind Every Answer */}
       <section data-rail="Trust Architecture" className="relative px-5 py-28 md:px-10 md:py-36">
         <div className="mx-auto max-w-[1600px]">
@@ -140,7 +138,7 @@ export default function HowItWorksPage() {
         className="relative flex min-h-[70svh] items-center justify-center overflow-hidden px-5 py-28 md:px-10"
       >
         <Rise>
-          <GoldButton href={WHATSAPP_URL}>Try It Now on WhatsApp</GoldButton>
+          <WhatsAppButton href={WHATSAPP_URL}>Try It Now on WhatsApp</WhatsAppButton>
         </Rise>
       </section>
       {/* Footer renders from the root layout (shared) */}

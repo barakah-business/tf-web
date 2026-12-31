@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
-import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph, Rise, WhatsAppButton } from "@/components/ui";
 import WordStrip from "@/components/WordStrip";
 
 export const metadata = pageMetadata("/partners", "Build a Legacy of Faith. Create Lasting Impact as the exclusive TaqwaForever City Partner in your city.", "City Partners");
@@ -272,7 +272,7 @@ export default function PartnersPage() {
             Your city could be the next chapter in the TaqwaForever journey.
           </p>
           <Rise className="mt-12">
-            <GoldButton href={WHATSAPP_URL}>Connect on WhatsApp</GoldButton>
+            <WhatsAppButton href={WHATSAPP_URL}>Connect on WhatsApp</WhatsAppButton>
           </Rise>
         </div>
       </section>
