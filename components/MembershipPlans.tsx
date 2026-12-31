@@ -19,7 +19,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: Period }) {
       </p>
       <h3 className="mt-4 font-display text-3xl font-light leading-tight text-cream">{plan.name}</h3>
       <p className="mt-2 text-base font-light italic text-goldlight">“{plan.meaning}”</p>
-      <p className="label mt-6 text-goldlight">
+      <p className="label mt-6 min-h-[4.2em] text-goldlight">
         {plan.theme} · {plan.tagline}
       </p>
 
@@ -28,10 +28,15 @@ function PlanCard({ plan, period }: { plan: Plan; period: Period }) {
         <p className="mt-2 text-[15px] font-light text-cream/70">Annual billing — 10% off</p>
       ) : null}
 
-      <p className="mx-auto mt-6 max-w-sm text-[15px] font-light leading-relaxed text-cream/75">{plan.description}</p>
+      <p className="mx-auto mt-6 min-h-24 max-w-sm text-[15px] font-light leading-relaxed text-cream/75">{plan.description}</p>
 
       <div className="mt-10 flex-1 text-left">
-        {plan.includesNote ? <p className="py-3 text-[15px] font-semibold text-goldlight">{plan.includesNote}</p> : null}
+        {plan.includesNote ? (
+          <div className="py-3">
+            <p className="text-[15px] font-semibold text-goldlight">{plan.includesNote}</p>
+            <Divider className="mt-3" />
+          </div>
+        ) : null}
         {plan.benefits.map((benefit) => (
           <div key={benefit} className="py-3">
             <p className="text-[15px] font-light leading-relaxed text-cream/85">{benefit}</p>
