@@ -25,7 +25,12 @@ export const WHATSAPP_FLOWS = {
     whatsappUrl(
       `Assalamu alaikum, I have chosen the ${plan} plan (${period}). Please help me get started.`
     ),
-  /** Investor flow with the sender's name and message appended (contact form / intent form). */
+  /** Investor flow with the sender's name and message appended (contact form). */
   investorWithMessage: (name: string, message: string) =>
     whatsappUrl(`${INVESTOR_MESSAGE} My name is ${name}. ${message}`),
+  /** Investor flow with Intent-for-Investment form fields appended. */
+  investorIntent: (details: { range: string; type: string; timeline: string; message: string }) =>
+    whatsappUrl(
+      `${INVESTOR_MESSAGE} Investment range: ${details.range}. Investor type: ${details.type}. Timeline: ${details.timeline}. Message: ${details.message}`
+    ),
 } as const;
