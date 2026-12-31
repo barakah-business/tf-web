@@ -33,6 +33,37 @@ export function GoldButton({
   );
 }
 
+/** Brand-green WhatsApp pill button — icon, label and arrow slide, like GoldButton. */
+export function WhatsAppButton({
+  href,
+  children,
+  className = "",
+  target,
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  target?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
+      className={`gold-btn group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-7 py-3 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a] ${className}`}
+    >
+      <WhatsAppIcon className="h-4 w-4" />
+      <span>{children}</span>
+      <span className="btn-arrow" aria-hidden="true">
+        <span className="btn-arrow-track">
+          <span className="inline-block w-[1.1em] text-center">→</span>
+          <span className="inline-block w-[1.1em] text-center">→</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 /** Visible placeholder for copy/content that has not been supplied yet. */
 export function AddPlaceholder({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (

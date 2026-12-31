@@ -314,7 +314,7 @@ export default function ContactForm() {
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="gold-btn group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-6 py-2.5 text-[13px] font-semibold tracking-[0.04em] text-deep hover:bg-goldlight disabled:cursor-not-allowed disabled:opacity-60"
+          className="gold-btn group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-[13px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <WhatsAppIcon className="h-4 w-4" />
           <span>Continue to WhatsApp</span>

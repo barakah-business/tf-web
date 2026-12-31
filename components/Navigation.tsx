@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -133,10 +134,11 @@ export default function Navigation() {
               href={WHATSAPP_FLOWS.general}
               aria-hidden={!showCta}
               tabIndex={showCta ? undefined : -1}
-              className={`gold-btn hidden min-h-11 items-center rounded-full border border-gold px-5 py-2 text-[12px] font-semibold tracking-[0.04em] text-gold transition-[background-color,color,opacity,visibility] duration-300 hover:bg-gold hover:text-deep sm:inline-flex ${
+              className={`gold-btn hidden min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 py-2 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-[background-color,color,opacity,visibility] duration-300 hover:bg-[#1eb85a] sm:inline-flex ${
                 showCta ? "visible opacity-100" : "invisible opacity-0"
               }`}
             >
+              <WhatsAppIcon className="h-4 w-4" />
               Start on WhatsApp
             </a>
             <button
@@ -189,8 +191,9 @@ export default function Navigation() {
           href={WHATSAPP_FLOWS.general}
           onClick={() => setOpen(false)}
           tabIndex={open ? 0 : -1}
-          className="mt-10 inline-flex min-h-11 w-fit items-center rounded-full border border-gold px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-gold"
+          className="mt-10 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]"
         >
+          <WhatsAppIcon className="h-4 w-4" />
           Start on WhatsApp
         </a>
       </div>

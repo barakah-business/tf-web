@@ -51,7 +51,7 @@ export default function Footer() {
               href={WHATSAPP_FLOWS.general}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#25D366]/15 px-4 py-2 text-sm font-semibold text-[#4ADE80] ring-1 ring-[#25D366]/35 transition-colors hover:bg-[#25D366]/25 hover:text-cream"
+              className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052e22] transition-colors hover:bg-[#1eb85a]"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>Chat on WhatsApp</span>
@@ -88,6 +88,7 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       className="nav-link inline-flex min-h-10 items-center gap-1.5 text-[15px] text-cream/85 transition-colors hover:text-cream"
                     >
+                      <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
                       <span>{link.label}</span>
                     </a>
                   ) : (

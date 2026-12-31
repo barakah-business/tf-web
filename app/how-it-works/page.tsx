@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, Label, Divider, ScrubParagraph, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, ScrubParagraph, Rise, WhatsAppButton } from "@/components/ui";
 import Image from "next/image";
 import StepParticles from "@/components/StepParticles";
 
@@ -138,7 +138,7 @@ export default function HowItWorksPage() {
         className="relative flex min-h-[70svh] items-center justify-center overflow-hidden px-5 py-28 md:px-10"
       >
         <Rise>
-          <GoldButton href={WHATSAPP_URL}>Try It Now on WhatsApp</GoldButton>
+          <WhatsAppButton href={WHATSAPP_URL}>Try It Now on WhatsApp</WhatsAppButton>
         </Rise>
       </section>
       {/* Footer renders from the root layout (shared) */}

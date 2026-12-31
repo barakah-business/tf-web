@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, Label, Divider, GoldButton, Rise } from "@/components/ui";
+import { Headline, Label, Divider, Rise, WhatsAppButton } from "@/components/ui";
 import FaqAccordion from "@/components/FaqAccordion";
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 import { FAQS } from "@/lib/faq-data";
@@ -70,7 +70,7 @@ export default function FaqPage() {
           <Label className="mb-6">Still have questions?</Label>
           <Headline as="h2" text="We're just one message away." accent="message" />
           <Rise className="mt-12">
-            <GoldButton href={WHATSAPP_FLOWS.general}>REACH US NOW</GoldButton>
+            <WhatsAppButton href={WHATSAPP_FLOWS.general}>REACH US NOW</WhatsAppButton>
           </Rise>
         </div>
       </section>

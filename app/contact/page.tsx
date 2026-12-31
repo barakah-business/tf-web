@@ -90,7 +90,7 @@ export default function ContactPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gold-btn group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-gold px-7 py-3 text-[13px] font-semibold tracking-[0.04em] text-deep hover:bg-goldlight"
+                className="gold-btn group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3 text-[13px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]"
               >
                 <WhatsAppIcon className="h-[18px] w-[18px]" />
                 <span>Message on WhatsApp</span>
@@ -133,7 +133,7 @@ export default function ContactPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366]/15 px-4 py-2 text-sm font-semibold text-[#4ADE80] ring-1 ring-[#25D366]/40 transition-colors hover:bg-[#25D366]/25 hover:text-cream"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052e22] transition-colors hover:bg-[#1eb85a]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Open WhatsApp chat</span>

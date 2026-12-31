@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Divider, GoldButton } from "./ui";
+import { Divider, WhatsAppButton } from "./ui";
 import { PLANS, formatPlanPrice, type Plan } from "@/lib/plans";
 import { WHATSAPP_FLOWS } from "@/lib/whatsapp";
 
@@ -46,7 +46,7 @@ function PlanCard({ plan, period }: { plan: Plan; period: Period }) {
       </div>
 
       <div className="mt-10">
-        <GoldButton href={WHATSAPP_FLOWS.subscription(plan.name, period)}>Choose the Path</GoldButton>
+        <WhatsAppButton href={WHATSAPP_FLOWS.subscription(plan.name, period)}>Choose the Path</WhatsAppButton>
       </div>
     </article>
   );

@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { Headline, SmallTitle, Label, Divider, GoldButton, Rise } from "@/components/ui";
+import { Headline, SmallTitle, Label, Divider, GoldButton, Rise, WhatsAppButton } from "@/components/ui";
 import IntentForm from "@/components/IntentForm";
 
 export const metadata = pageMetadata("/investors", "Be part of something bigger than a business — building the future of Islamic digital companionship on WhatsApp.", "Investors");
@@ -227,7 +227,7 @@ export default function InvestorsPage() {
             </div>
 
             <Rise className="mt-10 flex flex-wrap gap-4">
-              <GoldButton href={WHATSAPP_URL}>Get In Touch</GoldButton>
+              <WhatsAppButton href={WHATSAPP_URL}>Get In Touch</WhatsAppButton>
               <GoldButton href="/contact" outline>Contact Page</GoldButton>
             </Rise>
           </div>
