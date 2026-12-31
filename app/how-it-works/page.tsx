@@ -76,7 +76,7 @@ function StepContent({ step }: { step: (typeof STEPS)[number] }) {
       <Rise className="mb-6">
         <span className="font-display text-3xl font-light italic text-gold">{step.number}.</span>
       </Rise>
-      <Headline as="h2" text={step.title} />
+      <Headline as="h2" text={step.title} className="text-balance" />
       <Divider className="mt-8 w-24" />
       <ScrubParagraph text={step.text} className="mt-8 max-w-md" />
     </>
