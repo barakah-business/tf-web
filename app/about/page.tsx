@@ -119,7 +119,7 @@ export default function AboutPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={STORY_IMAGE_URL} alt="TaqwaForever on WhatsApp, held in front of the Prophet's Mosque in Madinah at sunset" loading="lazy" className="h-auto w-full" />
           </div>
-          <figcaption className="label mt-5 text-center">TaqwaForever on-screen</figcaption>
+          <figcaption className="label mt-5 text-center">Taqwa Forever - A Glance, Our Mission</figcaption>
         </figure>
       </section>
 
@@ -130,9 +130,10 @@ export default function AboutPage() {
           as="h2"
           text="To make Islamic spiritual and devotional wisdom accessible, personal, and continuous — not by replacing tradition, but by carrying it into the one place people already turn to every morning: WhatsApp."
           accent="WhatsApp"
+          accentClassName="text-emerald"
         />
         <Divider className="mt-8 w-24" />
-        <ScrubParagraph text="Alhamdulillah, we are building this for you." className="mt-8 max-w-md" />
+        <ScrubParagraph text="Alhamdulillah, we are building this for you." className="scrub-large mt-8 max-w-md" />
       </PinnedSection>
 
       {/* Pinned: Three Words, Three Meanings (dome held, text left) */}
@@ -189,7 +190,7 @@ export default function AboutPage() {
         className="relative flex min-h-[55svh] items-center justify-center overflow-hidden px-5 py-20 md:px-10"
       >
         <Rise className="pt-[20svh] text-center lg:pt-0">
-          <WhatsAppButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</WhatsAppButton>
+          <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
         </Rise>
       </section>
       {/* Footer renders from the root layout (shared) */}

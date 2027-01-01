@@ -82,11 +82,13 @@ export function AddPlaceholder({ children, className = "" }: { children: ReactNo
 export function Headline({
   text,
   accent,
+  accentClassName = "text-gold",
   as: Tag = "h1",
   className = "",
 }: {
   text: string;
   accent?: string;
+  accentClassName?: string;
   as?: "h1" | "h2" | "h3";
   className?: string;
 }) {
@@ -97,7 +99,7 @@ export function Headline({
         const isAccent = accent && word.toLowerCase().replace(/[^a-z'-]/gi, "") === accent.toLowerCase();
         return (
           <span key={i} className="word-mask">
-            <span className={`word-inner ${isAccent ? "italic text-gold" : ""}`}>
+            <span className={`word-inner ${isAccent ? `italic ${accentClassName}` : ""}`}>
               {word}
               {i < words.length - 1 ? "\u00A0" : ""}
             </span>

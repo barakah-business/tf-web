@@ -22,7 +22,7 @@ const STEPS = [
     src: "/images/whatsapp-flow-4.webp",
     alt: "A couple at home sharing a TaqwaForever WhatsApp story about bringing faith into daily life",
     title: "Faith in daily life",
-    caption: "Real-life stories that help you live your faith, day by day.",
+    caption: "Real-life AI Spiritual Companion that helps you live your faith, day by day.",
     width: 528,
     height: 844,
   },
@@ -39,7 +39,7 @@ const STEPS = [
  */
 export default function WhatsAppPreviewSequence() {
   return (
-    <div data-wa-sequence className="grid w-full items-center gap-5 lg:grid-cols-2 lg:gap-16">
+    <div data-wa-sequence className="mx-auto grid w-full max-w-5xl items-center gap-6 lg:grid-cols-2 lg:gap-8">
       {/* Left: heading + numbered captions */}
       <div className="order-2 min-w-0 lg:order-1">
         <Label className="mb-5 lg:mb-10">TaqwaForever WhatsApp Chat Preview</Label>

@@ -72,7 +72,7 @@ export default function ScholarCouncilPage() {
       >
         <div className="mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] lg:pt-0">
-            <div className="relative mx-auto max-w-xl px-6 pb-12 pt-20 text-center md:px-12">
+            <div className="relative mx-auto max-w-xl px-6 pb-12 pt-36 text-center md:px-12">
               <svg
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 h-full w-full"
@@ -129,7 +129,7 @@ export default function ScholarCouncilPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={IMAGE_URL} alt="Scholar council members in discussion" loading="lazy" className="h-auto w-full" />
           </div>
-          <figcaption className="label mt-5 text-center">Qur&apos;an on a stand</figcaption>
+          <figcaption className="label mt-5 text-center">Taqwa Forever - Scholar Council</figcaption>
         </figure>
       </section>
 

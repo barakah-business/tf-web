@@ -26,7 +26,7 @@ function PinnedShell({ shape, rail, textSide, children }: { shape: number; rail:
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
+        <div className="relative mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2">
           {textSide === "left" ? (
             <>
               <div className="min-w-0 pt-[24svh] lg:pt-0">{children}</div>
@@ -98,7 +98,7 @@ export default function Home() {
             </p>
             <div data-hero-cta>
               <Rise className="mt-8 flex flex-wrap justify-center gap-4">
-                <WhatsAppButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</WhatsAppButton>
+                <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
                 <GoldButton href="/how-it-works" outline>
                   See How It Works
                 </GoldButton>
@@ -123,7 +123,7 @@ export default function Home() {
         (see Motion.tsx). Native scroll only; stacked statically under
         reduced motion / no JS. Fits one viewport height, then releases.
       */}
-      <section data-shape={1} data-text-side="left" data-rail="WhatsApp Preview" className="wa-seq relative px-5 md:px-10">
+      <section data-shape={1} data-text-side="left" data-rail="Taqwa Forever Preview" className="wa-seq relative px-5 md:px-10">
         <div className="wa-seq-pin mx-auto w-full max-w-[1600px]">
           <WhatsAppPreviewSequence />
         </div>
@@ -164,7 +164,7 @@ export default function Home() {
           <span className="font-display text-3xl font-light italic text-gold">II.</span>
           <Label className="mb-0">Not Devotional Content. Life Content.</Label>
         </Rise>
-        <Headline as="h2" text="Real-life storytelling — helpful, not preachy." accent="preachy" />
+        <Headline as="h2" text="Real-life AI Spiritual Companion — helpful, not preachy." accent="preachy" />
         <Divider className="mt-8 w-24" />
         <ScrubParagraph
           text="TaqwaForever’s content is different from the devotional content already available online. It’s real-life storytelling — knowledgeable, usable, relatable to whatever you’re actually facing today. Helpful and guided, never preachy."
@@ -210,7 +210,7 @@ export default function Home() {
       >
         <div className="mx-auto grid w-full max-w-[1600px] lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] text-center lg:col-start-2 lg:pt-0">
-            <Label className="mb-10">Scholar Validation Statement</Label>
+            <Label className="mb-10">Scholar Validation</Label>
             <blockquote className="font-body text-3xl font-light leading-snug text-cream md:text-5xl">
               “Scholars determine the truth. AI and human creators determine the format.”
             </blockquote>
@@ -233,11 +233,11 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0">
           <ClosingLanterns />
         </div>
-        <div className="relative z-10 mx-auto grid w-full max-w-[1600px] items-center gap-10 lg:grid-cols-2">
+        <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] lg:pt-0">
-            <Headline as="h2" text="Faith, once carried only in mosques and texts, is now a conversation away." accent="conversation" />
+            <Headline as="h2" text="Faith, once carried only in mosques and texts, is now a conversation away from Ruh, your AI Spiritual Companion." accent="conversation" />
             <Rise className="mt-12">
-              <WhatsAppButton href={WHATSAPP_URL}>Begin on WhatsApp</WhatsAppButton>
+              <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
             </Rise>
           </div>
           <div aria-hidden="true" className="hidden lg:block" />

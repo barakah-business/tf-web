@@ -27,6 +27,8 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [showCta, setShowCta] = useState(true);
+  // Header WhatsApp button is not shown on the Investors / Partners pages.
+  const hideHeaderWhatsApp = pathname === "/investors" || pathname === "/partners";
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
 
@@ -130,17 +132,19 @@ export default function Navigation() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a
-              href={WHATSAPP_FLOWS.general}
-              aria-hidden={!showCta}
-              tabIndex={showCta ? undefined : -1}
-              className={`gold-btn hidden min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 py-2 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-[background-color,color,opacity,visibility] duration-300 hover:bg-[#1eb85a] sm:inline-flex ${
-                showCta ? "visible opacity-100" : "invisible opacity-0"
-              }`}
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              Start on WhatsApp
-            </a>
+            {!hideHeaderWhatsApp && (
+              <a
+                href={WHATSAPP_FLOWS.general}
+                aria-hidden={!showCta}
+                tabIndex={showCta ? undefined : -1}
+                className={`gold-btn hidden min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 py-2 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-[background-color,color,opacity,visibility] duration-300 hover:bg-[#1eb85a] sm:inline-flex ${
+                  showCta ? "visible opacity-100" : "invisible opacity-0"
+                }`}
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Start on WhatsApp
+              </a>
+            )}
             <button
               ref={menuButtonRef}
               type="button"
@@ -187,15 +191,17 @@ export default function Navigation() {
             </Link>
           ))}
         </nav>
-        <a
-          href={WHATSAPP_FLOWS.general}
-          onClick={() => setOpen(false)}
-          tabIndex={open ? 0 : -1}
-          className="mt-10 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]"
-        >
-          <WhatsAppIcon className="h-4 w-4" />
-          Start on WhatsApp
-        </a>
+        {!hideHeaderWhatsApp && (
+          <a
+            href={WHATSAPP_FLOWS.general}
+            onClick={() => setOpen(false)}
+            tabIndex={open ? 0 : -1}
+            className="mt-10 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Start on WhatsApp
+          </a>
+        )}
       </div>
     </>
   );

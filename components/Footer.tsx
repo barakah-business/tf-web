@@ -35,7 +35,7 @@ export default function Footer() {
   return (
     <footer
       data-footer
-      data-rail="Footer"
+      data-rail="Reach Us"
       className="relative overflow-hidden bg-gradient-to-b from-deep/45 via-deep/85 to-deep/95 backdrop-blur-[2px]"
     >
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-24">
@@ -54,7 +54,7 @@ export default function Footer() {
               className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052e22] transition-colors hover:bg-[#1eb85a]"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              <span>Chat on WhatsApp</span>
+              <span>Connect with <strong className="italic">Ruh</strong> on WhatsApp</span>
             </a>
           </div>
 
