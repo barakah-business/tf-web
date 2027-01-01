@@ -28,14 +28,14 @@ const STEPS = [
   },
   {
     number: "03",
-    title: "Receive Scholar-Validated Guidance",
+    title: "Receive Scholar-Validated Guidance From Ruh",
     text: "Your companion responds with wisdom rooted in the Qur’an and Sunnah — shaped as real-life story and reflection, not sermon. Every word has passed through scholarly review before it ever reached you.",
     image: "/images/whatsapp-hitw-4.webp",
     alt: "TaqwaForever WhatsApp conversation — guidance and encouragement from your AI companion",
   },
   {
     number: "04",
-    title: "Build a Daily Rhythm",
+    title: "Build a Daily Habit",
     text: "Receive personalized reflection prompts, observance explanations, and gentle reminders that fit naturally into your day — as continuous or as occasional as you’d like.",
     image: "/images/whatsapp-hitw-3.webp",
     alt: "TaqwaForever WhatsApp conversation — a daily spiritual routine with prayer reminders",
@@ -51,7 +51,7 @@ function StepSection({ index }: { index: number }) {
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-6 lg:grid-cols-2 lg:gap-16">
+        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Text beside its image on desktop (alternating); above it on mobile */}
           <div className={`relative min-w-0 pt-[14svh] lg:pt-0 ${textSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
             <StepParticles seed={index + 1} />
