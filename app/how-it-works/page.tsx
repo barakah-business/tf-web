@@ -51,7 +51,7 @@ function StepSection({ index }: { index: number }) {
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="relative mx-auto grid w-full max-w-5xl items-center gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Text beside its image on desktop (alternating); above it on mobile */}
           <div className={`relative min-w-0 pt-[14svh] lg:pt-0 ${textSide === "left" ? "lg:order-1" : "lg:order-2"}`}>
             <StepParticles seed={index + 1} />

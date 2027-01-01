@@ -117,7 +117,7 @@ select:focus-visible,
 /* Enlarged scrub paragraph (About "Alhamdulillah…" line) — overrides the
    global p size rules above. */
 .scrub-large {
-  font-size: clamp(1.5rem, 3vw, 2.25rem) !important;
+  font-size: clamp(1.25rem, 2vw, 1.75rem) !important;
   line-height: 1.35 !important;
 }
 

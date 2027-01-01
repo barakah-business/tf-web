@@ -26,7 +26,7 @@ function PinnedShell({ shape, rail, textSide, children }: { shape: number; rail:
   return (
     <section data-shape={shape} data-text-side={textSide} data-rail={rail} data-pinned className="pinned-section">
       <div data-pinned-inner className="pinned-sticky flex items-center px-5 md:px-10">
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-8 lg:grid-cols-2">
+        <div className="relative mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2">
           {textSide === "left" ? (
             <>
               <div className="min-w-0 pt-[24svh] lg:pt-0">{children}</div>
@@ -233,7 +233,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0">
           <ClosingLanterns />
         </div>
-        <div className="relative z-10 mx-auto grid w-full max-w-[1600px] items-center gap-8 lg:grid-cols-2">
+        <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2">
           <div className="min-w-0 pt-[24svh] lg:pt-0">
             <Headline as="h2" text="Faith, once carried only in mosques and texts, is now a conversation away from Ruh, your AI Spiritual Companion." accent="conversation" />
             <Rise className="mt-12">

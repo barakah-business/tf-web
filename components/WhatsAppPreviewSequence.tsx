@@ -39,7 +39,7 @@ const STEPS = [
  */
 export default function WhatsAppPreviewSequence() {
   return (
-    <div data-wa-sequence className="grid w-full items-center gap-6 lg:grid-cols-2 lg:gap-8">
+    <div data-wa-sequence className="mx-auto grid w-full max-w-5xl items-center gap-6 lg:grid-cols-2 lg:gap-8">
       {/* Left: heading + numbered captions */}
       <div className="order-2 min-w-0 lg:order-1">
         <Label className="mb-5 lg:mb-10">TaqwaForever WhatsApp Chat Preview</Label>
