@@ -139,7 +139,7 @@ export default function Navigation() {
               }`}
             >
               <WhatsAppIcon className="h-4 w-4" />
-              Start on WhatsApp
+              Connect with <strong className="italic">Ruh</strong> on WhatsApp
             </a>
             <button
               ref={menuButtonRef}
@@ -194,7 +194,7 @@ export default function Navigation() {
           className="mt-10 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[12px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]"
         >
           <WhatsAppIcon className="h-4 w-4" />
-          Start on WhatsApp
+          Connect with <strong className="italic">Ruh</strong> on WhatsApp
         </a>
       </div>
     </>

@@ -189,7 +189,7 @@ export default function AboutPage() {
         className="relative flex min-h-[55svh] items-center justify-center overflow-hidden px-5 py-20 md:px-10"
       >
         <Rise className="pt-[20svh] text-center lg:pt-0">
-          <WhatsAppButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</WhatsAppButton>
+          <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
         </Rise>
       </section>
       {/* Footer renders from the root layout (shared) */}

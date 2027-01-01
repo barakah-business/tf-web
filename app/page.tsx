@@ -98,7 +98,7 @@ export default function Home() {
             </p>
             <div data-hero-cta>
               <Rise className="mt-8 flex flex-wrap justify-center gap-4">
-                <WhatsAppButton href={WHATSAPP_URL}>Start Your Journey on WhatsApp</WhatsAppButton>
+                <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
                 <GoldButton href="/how-it-works" outline>
                   See How It Works
                 </GoldButton>
@@ -237,7 +237,7 @@ export default function Home() {
           <div className="min-w-0 pt-[24svh] lg:pt-0">
             <Headline as="h2" text="Faith, once carried only in mosques and texts, is now a conversation away from Ruh, your AI Spiritual Companion." accent="conversation" />
             <Rise className="mt-12">
-              <WhatsAppButton href={WHATSAPP_URL}>Begin on WhatsApp</WhatsAppButton>
+              <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
             </Rise>
           </div>
           <div aria-hidden="true" className="hidden lg:block" />

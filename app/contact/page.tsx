@@ -93,7 +93,7 @@ export default function ContactPage() {
                 className="gold-btn group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3 text-[13px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a]"
               >
                 <WhatsAppIcon className="h-[18px] w-[18px]" />
-                <span>Message on WhatsApp</span>
+                <span>Connect with <strong className="italic">Ruh</strong> on WhatsApp</span>
                 <span className="btn-arrow" aria-hidden="true">
                   <span className="btn-arrow-track">
                     <span className="inline-block w-[1.1em] text-center">→</span>
@@ -136,7 +136,7 @@ export default function ContactPage() {
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052e22] transition-colors hover:bg-[#1eb85a]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>Open WhatsApp chat</span>
+                <span>Connect with <strong className="italic">Ruh</strong> on WhatsApp</span>
                 <span aria-hidden="true">→</span>
               </a>
             </ContactCard>

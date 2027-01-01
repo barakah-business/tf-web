@@ -138,7 +138,7 @@ export default function HowItWorksPage() {
         className="relative flex min-h-[70svh] items-center justify-center overflow-hidden px-5 py-28 md:px-10"
       >
         <Rise>
-          <WhatsAppButton href={WHATSAPP_URL}>Try It Now on WhatsApp</WhatsAppButton>
+          <WhatsAppButton href={WHATSAPP_URL}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
         </Rise>
       </section>
       {/* Footer renders from the root layout (shared) */}

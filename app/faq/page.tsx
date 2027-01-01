@@ -70,7 +70,7 @@ export default function FaqPage() {
           <Label className="mb-6">Still have questions?</Label>
           <Headline as="h2" text="We're just one message away." accent="message" />
           <Rise className="mt-12">
-            <WhatsAppButton href={WHATSAPP_FLOWS.general}>REACH US NOW</WhatsAppButton>
+            <WhatsAppButton href={WHATSAPP_FLOWS.general}>Connect with <strong className="italic">Ruh</strong> on WhatsApp</WhatsAppButton>
           </Rise>
         </div>
       </section>

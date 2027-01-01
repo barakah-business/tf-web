@@ -317,7 +317,7 @@ export default function ContactForm() {
           className="gold-btn group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-[13px] font-semibold tracking-[0.04em] text-[#052e22] transition-colors hover:bg-[#1eb85a] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <WhatsAppIcon className="h-4 w-4" />
-          <span>Continue to WhatsApp</span>
+          <span>Connect with <strong className="italic">Ruh</strong> on WhatsApp</span>
           <span className="btn-arrow" aria-hidden="true">
             <span className="btn-arrow-track">
               <span className="inline-block w-[1.1em] text-center">→</span>
