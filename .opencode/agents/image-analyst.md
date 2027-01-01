@@ -1,7 +1,7 @@
 ---
 description: Read-only image analyst — describes images, reads visible text, dimensions, provenance flags and page/section placement
 mode: subagent
-model: freellmapi/free-router
+model: freellmapi/nemotron-3-nano-omni-reasoning
 permissions:
   - action: edit
     resource: "*"
